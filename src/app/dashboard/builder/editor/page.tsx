@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { useQuery } from '@tanstack/react-query';
@@ -27,6 +27,7 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import {
   Monitor,
+  Tablet,
   Smartphone,
   LayoutTemplate,
   Palette,
@@ -47,6 +48,7 @@ import { BlockRenderer } from '@/components/builder/block-renderer';
 import { SortableBlockRow } from '@/components/builder/sortable-block-row';
 import { getSiteSchemaForTenant, createSiteBlock, siteBlockName, type SiteSchema } from '@/lib/site-schemas';
 import { useUIStore } from '@/store/useStore';
+import { DEVICES, MSG, applyTextEdit, canvasUrl, findBlockForType, fitScale, originOf, readSiteMessage, type Device, type EditorBlock } from '@/lib/editor-bridge';
 
 const DEFAULT_THEME = {
   colors: { primary: '#ff8c00', background: '#0a0a0a', surface: '#121212', accent: '#ff6b00' },
@@ -170,7 +172,7 @@ function VisualEditor() {
 
   return (
     <PlanGate feature="themes">
-      <div className="flex h-[calc(100vh-4rem)] -mx-6 -my-6 bg-neutral-950 overflow-hidden">
+      <div className="flex h-[calc(100vh-5.75rem)] -mx-6 -my-6 bg-neutral-950 overflow-hidden">
         {activePage ? (
           <PageWorkspace
             key={activePage.id}
@@ -252,8 +254,9 @@ function PageWorkspace({
   siteSchema: SiteSchema | null;
 }) {
   const [activeTab, setActiveTab] = useState<'sections' | 'theme'>('sections');
-  const [viewMode, setViewMode] = useState<'desktop' | 'mobile'>('desktop');
-  const { siteUrl } = useSiteInfo();
+  const { siteUrl, isLoading: siteUrlLoading } = useSiteInfo();
+  const activeTenantName = useUIStore((s) => s.activeTenantName);
+  const previewUrl = siteSchema?.siteUrl ?? siteUrl ?? null;
   const {
     state: blocks,
     set: setBlocks,
@@ -358,6 +361,79 @@ function PageWorkspace({
     return () => window.removeEventListener('keydown', handler);
   }, [undoBlocks, redoBlocks]);
 
+  // --- Canvas: size, device, and the conversation with the website inside the iframe ---
+  const [device, setDevice] = useState<Device>('desktop');
+  const canvasRef = useRef<HTMLDivElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const [canvasSize, setCanvasSize] = useState({ w: 0, h: 0 });
+  const [editorOrigin, setEditorOrigin] = useState<string | null>(null);
+  const [frameReady, setFrameReady] = useState(false);
+  const pageWidth = DEVICES[device].width;
+  const scale = fitScale(canvasSize.w - 32, pageWidth);
+  const canvasSrc = useMemo(() => (previewUrl && editorOrigin ? canvasUrl(previewUrl, editorOrigin) : null), [previewUrl, editorOrigin]);
+  const siteOrigin = previewUrl ? originOf(previewUrl) : null;
+  const blocksRef = useRef(blocks);
+  blocksRef.current = blocks;
+  const skipHighlight = useRef(false);
+
+  useEffect(() => setEditorOrigin(window.location.origin), []);
+  useEffect(() => setFrameReady(false), [canvasSrc]);
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const measure = () => setCanvasSize({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const sendToSite = (msg: Record<string, unknown>) => {
+    if (siteOrigin) iframeRef.current?.contentWindow?.postMessage(msg, siteOrigin);
+  };
+
+  // The page shows the DRAFT: every change goes to the site as soon as it is made.
+  useEffect(() => {
+    if (!siteSchema || !frameReady) return;
+    const t = setTimeout(() => sendToSite({ type: MSG.draft, blocks }), 80);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [blocks, frameReady, siteSchema]);
+
+  // Clicks and typing on the page.
+  useEffect(() => {
+    if (!siteOrigin) return;
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== siteOrigin || e.source !== iframeRef.current?.contentWindow) return;
+      const msg = readSiteMessage(e.data);
+      if (!msg) return;
+      if (msg.type === 'ready') setFrameReady(true);
+      else if (msg.type === 'select') {
+        const block = msg.block ? findBlockForType(blocksRef.current, msg.block) : undefined;
+        skipHighlight.current = true;
+        setActiveTab('sections');
+        setSelectedBlockId(block?.id ?? null);
+        if (block) requestAnimationFrame(() => {
+          // Scroll only the sections list; scrollIntoView would also move the whole dashboard.
+          const row = document.getElementById(`row-${block.id}`);
+          const list = row?.closest('.custom-scrollbar') as HTMLElement | null;
+          if (row && list) list.scrollTo({ top: row.offsetTop - list.offsetTop - 8, behavior: 'smooth' });
+        });
+      } else if (msg.type === 'edit') {
+        setBlocks((prev) => applyTextEdit(prev as EditorBlock[], msg.path, msg.value) as Block[]);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [siteOrigin, setBlocks]);
+
+  const selectBlockFromPanel = (id: string) => {
+    const next = selectedBlockId === id ? null : id;
+    setSelectedBlockId(next);
+    const type = blocks.find((b) => b.id === id)?.type;
+    if (next && type) sendToSite({ type: MSG.highlight, block: type });
+  };
+
   const handleSave = async (publish?: boolean) => {
     flushBlockHistory();
     setSaving(true);
@@ -386,86 +462,101 @@ function PageWorkspace({
   };
 
   return (
-    <>
-      {/* LEFT SIDEBAR */}
-      <div className="w-96 shrink-0 border-r border-neutral-800 bg-neutral-900/80 flex flex-col z-10 backdrop-blur-xl shadow-2xl">
-        {/* Top bar: back + page picker + undo/redo */}
-        <div className="p-3 border-b border-neutral-800 flex items-center gap-2 bg-neutral-950">
-          <Link href="/dashboard/builder">
-            <Button variant="ghost" size="icon" className="h-8 w-8 text-neutral-400 hover:text-white">
-              <ArrowLeft className="h-4 w-4" />
-            </Button>
-          </Link>
-          <select
-            className="flex-1 bg-neutral-900 border border-neutral-800 rounded-md h-9 text-sm px-2 text-white min-w-0"
-            value={page.id}
-            onChange={(e) => onSelectPage(e.target.value)}
-            disabled={pagesLoading || !pages.length}
-          >
-            {pages.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.title} {p.published ? '' : '(draft)'}
-              </option>
-            ))}
-          </select>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 shrink-0 text-neutral-400 hover:text-white"
-            onClick={() => setNewPageOpen(true)}
-            title="New page"
-          >
-            <Plus className="h-4 w-4" />
+    <div className="flex h-full min-w-0 flex-1 flex-col">
+      {/* TOP BAR: page, device, undo/redo, save and publish: always in view */}
+      <div className="flex h-12 shrink-0 items-center gap-2 border-b border-neutral-800 bg-neutral-950 px-3">
+        <Link href="/dashboard/builder" title="Back">
+          <Button variant="ghost" size="icon" className="h-8 w-8 text-neutral-400 hover:text-white">
+            <ArrowLeft className="h-4 w-4" />
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 shrink-0 text-neutral-400 hover:text-red-400 disabled:opacity-30"
-            onClick={() => {
-              // Never delete the last page — the editor would have nothing to show.
-              if (pages.length <= 1) {
-                toast.error("Can't delete the only page");
-                return;
-              }
-              if (window.confirm(`Delete page "${page.title}"? This cannot be undone.`)) {
-                onDeletePage(page.id);
-              }
-            }}
-            disabled={pages.length <= 1}
-            title="Delete page"
-          >
-            <Trash2 className="h-4 w-4" />
-          </Button>
-          <div className="flex items-center gap-1 shrink-0">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 text-neutral-400 hover:text-white disabled:opacity-30"
-              onClick={() => undoBlocks()}
-              disabled={!canUndo}
-              title="Undo (Cmd/Ctrl+Z)"
-            >
-              <Undo2 className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 text-neutral-400 hover:text-white disabled:opacity-30"
-              onClick={() => redoBlocks()}
-              disabled={!canRedo}
-              title="Redo (Cmd/Ctrl+Shift+Z)"
-            >
-              <Redo2 className="h-4 w-4" />
-            </Button>
-          </div>
+        </Link>
+        <select
+          className="h-8 w-44 min-w-0 rounded-md border border-neutral-800 bg-neutral-900 px-2 text-sm text-white"
+          value={page.id}
+          onChange={(e) => onSelectPage(e.target.value)}
+          disabled={pagesLoading || !pages.length}
+          aria-label="Page"
+        >
+          {pages.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.title} {p.published ? '' : '(draft)'}
+            </option>
+          ))}
+        </select>
+        <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0 text-neutral-400 hover:text-white" onClick={() => setNewPageOpen(true)} title="New page">
+          <Plus className="h-4 w-4" />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 shrink-0 text-neutral-400 hover:text-red-400 disabled:opacity-30"
+          onClick={() => {
+            // Never delete the last page: the editor would have nothing to show.
+            if (pages.length <= 1) {
+              toast.error("Can't delete the only page");
+              return;
+            }
+            if (window.confirm(`Delete page "${page.title}"? This cannot be undone.`)) onDeletePage(page.id);
+          }}
+          disabled={pages.length <= 1}
+          title="Delete page"
+        >
+          <Trash2 className="h-4 w-4" />
+        </Button>
+
+        <div className="mx-auto flex items-center gap-1 rounded-lg border border-white/5 bg-neutral-900 p-0.5" role="group" aria-label="Device">
+          {(Object.keys(DEVICES) as Device[]).map((d) => {
+            const Icon = d === 'desktop' ? Monitor : d === 'tablet' ? Tablet : Smartphone;
+            return (
+              <button
+                key={d}
+                onClick={() => setDevice(d)}
+                title={`${DEVICES[d].label} ${DEVICES[d].width}px`}
+                aria-pressed={device === d}
+                className={cn('flex h-7 w-8 items-center justify-center rounded-md transition-colors', device === d ? 'bg-neutral-700 text-white' : 'text-neutral-500 hover:text-white')}
+              >
+                <Icon className="h-4 w-4" />
+              </button>
+            );
+          })}
+          <span className="px-2 text-[11px] tabular-nums text-neutral-500" data-testid="canvas-zoom">
+            {DEVICES[device].width}px · {Math.round(scale * 100)}%
+          </span>
         </div>
 
+        <Button variant="ghost" size="icon" className="h-8 w-8 text-neutral-400 hover:text-white disabled:opacity-30" onClick={() => undoBlocks()} disabled={!canUndo} title="Undo (Cmd/Ctrl+Z)">
+          <Undo2 className="h-4 w-4" />
+        </Button>
+        <Button variant="ghost" size="icon" className="h-8 w-8 text-neutral-400 hover:text-white disabled:opacity-30" onClick={() => redoBlocks()} disabled={!canRedo} title="Redo (Cmd/Ctrl+Shift+Z)">
+          <Redo2 className="h-4 w-4" />
+        </Button>
+        <a
+          href={previewUrl ?? '/dashboard/settings/site'}
+          target={previewUrl ? '_blank' : undefined}
+          rel="noreferrer"
+          className="flex items-center gap-1.5 px-2 text-xs text-neutral-400 transition-colors hover:text-white"
+          title="Open the live site"
+        >
+          <Eye className="h-3.5 w-3.5" /> {previewUrl ? 'Live site' : 'Connect site'}
+        </a>
+        <Button variant="outline" size="sm" className="h-8 border-neutral-700 text-white hover:bg-neutral-900" onClick={() => handleSave(false)} disabled={saving} data-testid="save-draft">
+          {saving ? 'Saving...' : 'Save Draft'}
+        </Button>
+        <Button size="sm" className="h-8 gap-1.5 bg-brand font-semibold text-black hover:bg-brand/90" onClick={() => handleSave(true)} disabled={saving} data-testid="publish">
+          <UploadCloud className="h-4 w-4" />
+          Publish
+        </Button>
+      </div>
+
+      <div className="flex min-h-0 flex-1">
+        {/* LEFT: sections and theme */}
+        <div className="z-10 flex w-80 shrink-0 flex-col border-r border-neutral-800 bg-neutral-900/80">
         {/* Tabs */}
           <div className="flex p-2 gap-1 bg-neutral-950 border-b border-neutral-800">
             <button
               onClick={() => setActiveTab('sections')}
               className={cn(
-                'flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-md transition-colors',
+                'flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-colors',
                 activeTab === 'sections' ? 'bg-neutral-800 text-white' : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200',
               )}
             >
@@ -474,7 +565,7 @@ function PageWorkspace({
             <button
               onClick={() => setActiveTab('theme')}
               className={cn(
-                'flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-md transition-colors',
+                'flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-colors',
                 activeTab === 'theme' ? 'bg-neutral-800 text-white' : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200',
               )}
             >
@@ -483,7 +574,7 @@ function PageWorkspace({
           </div>
 
           {/* Scrollable content */}
-          <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+          <div className="flex-1 overflow-y-auto p-3 custom-scrollbar">
             {activeTab === 'sections' && (
               <div className="space-y-4">
                 <DndContext
@@ -497,8 +588,8 @@ function PageWorkspace({
                   <SortableContext items={blocks.map((b) => b.id)} strategy={verticalListSortingStrategy}>
                     <div className="space-y-2">
                       {blocks.map((block, i) => (
+                        <div key={block.id} id={`row-${block.id}`}>
                         <SortableBlockRow
-                          key={block.id}
                           block={block}
                           index={i}
                           isLast={i === blocks.length - 1}
@@ -506,19 +597,20 @@ function PageWorkspace({
                           isDropTarget={activeDragId !== null && overId === block.id && activeDragId !== block.id}
                           label={blockLabel(block.type)}
                           fields={fieldSchema[block.type] ?? []}
-                          onSelect={() => setSelectedBlockId(selectedBlockId === block.id ? null : block.id)}
+                          onSelect={() => selectBlockFromPanel(block.id)}
                           onToggleHidden={() => toggleBlockHidden(block.id)}
                           onMoveUp={() => moveBlock(block.id, -1)}
                           onMoveDown={() => moveBlock(block.id, 1)}
                           onRemove={() => removeBlock(block.id)}
                           onFieldChange={(key, value) => updateBlockProp(block.id, key, value)}
                         />
+                        </div>
                       ))}
                     </div>
                   </SortableContext>
                   <DragOverlay>
                     {activeDragId ? (
-                      <div className="rounded-md border border-brand bg-neutral-900 shadow-2xl px-3 py-3 flex items-center gap-3">
+                      <div className="rounded-lg border border-brand bg-neutral-900 shadow-lg px-3 py-3 flex items-center gap-3">
                         <GripVertical className="h-4 w-4 text-neutral-500 shrink-0" />
                         <span className="text-sm font-medium text-white truncate">{blockLabel(blocks.find((b) => b.id === activeDragId)?.type ?? '')}</span>
                       </div>
@@ -532,10 +624,10 @@ function PageWorkspace({
                     className="w-full border-dashed border-neutral-700 text-neutral-300 hover:bg-neutral-900 gap-2"
                     onClick={() => setAddMenuOpen((o) => !o)}
                   >
-                    <Plus className="h-4 w-4" /> Add Section
+                    <Plus className="h-4 w-4" /> Add section
                   </Button>
                   {addMenuOpen && (
-                    <div className="absolute left-0 right-0 mt-2 rounded-md border border-neutral-800 bg-neutral-900 shadow-2xl z-20 max-h-80 overflow-y-auto">
+                    <div className="absolute left-0 right-0 mt-2 rounded-lg border border-neutral-800 bg-neutral-900 shadow-lg z-20 max-h-80 overflow-y-auto">
                       {blockTypeOptions.map((bt) => (
                         <button
                           key={bt.type}
@@ -555,7 +647,7 @@ function PageWorkspace({
             {activeTab === 'theme' && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">Colors</h3>
+                  <h3 className="text-xs font-semibold text-neutral-500 mb-3">Colors</h3>
                   <div className="space-y-3">
                     <ColorPicker label="Primary Brand" value={theme.colors.primary} onChange={(v) => updateThemeColor('primary', v)} />
                     <ColorPicker label="Background" value={theme.colors.background} onChange={(v) => updateThemeColor('background', v)} />
@@ -565,12 +657,12 @@ function PageWorkspace({
                 </div>
 
                 <div className="border-t border-neutral-800 pt-6">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">Typography</h3>
+                  <h3 className="text-xs font-semibold text-neutral-500 mb-3">Typography</h3>
                   <div className="space-y-4">
                     <div className="space-y-1">
-                      <Label className="text-xs text-neutral-400">Headings Font</Label>
+                      <Label className="text-xs text-neutral-400">Headings font</Label>
                       <select
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-md h-9 text-sm px-3 text-white"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg h-9 text-sm px-3 text-white"
                         value={theme.fonts.heading}
                         onChange={(e) => setTheme((t) => ({ ...t, fonts: { ...t.fonts, heading: e.target.value } }))}
                       >
@@ -580,9 +672,9 @@ function PageWorkspace({
                       </select>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs text-neutral-400">Body Font</Label>
+                      <Label className="text-xs text-neutral-400">Body font</Label>
                       <select
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-md h-9 text-sm px-3 text-white"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg h-9 text-sm px-3 text-white"
                         value={theme.fonts.body}
                         onChange={(e) => setTheme((t) => ({ ...t, fonts: { ...t.fonts, body: e.target.value } }))}
                       >
@@ -597,75 +689,43 @@ function PageWorkspace({
             )}
           </div>
 
-          {/* Bottom action bar */}
-          <div className="p-4 bg-neutral-950 border-t border-neutral-800 shadow-[0_-10px_20px_rgba(0,0,0,0.2)] flex gap-2">
-            <Button variant="outline" className="flex-1 border-neutral-800 text-white hover:bg-neutral-900" onClick={() => handleSave(false)} disabled={saving}>
-              {saving ? 'Saving...' : 'Save Draft'}
-            </Button>
-            <Button className="flex-1 gap-2 bg-brand text-brand-foreground hover:bg-brand/90 font-bold" onClick={() => handleSave(true)} disabled={saving}>
-              <UploadCloud className="h-4 w-4" />
-              Publish
-            </Button>
-          </div>
         </div>
 
-        {/* MAIN AREA: preview */}
-        <div className="flex-1 relative flex flex-col bg-[#050505] dot-pattern">
-          <div className="h-14 shrink-0 border-b border-white/5 flex items-center justify-center gap-2 px-4">
-            <div className="flex bg-neutral-900 rounded-lg p-1 border border-white/5">
-              <button
-                onClick={() => setViewMode('desktop')}
-                className={cn('p-2 rounded-md transition-all', viewMode === 'desktop' ? 'bg-neutral-800 text-white shadow-sm' : 'text-neutral-500 hover:text-white')}
-              >
-                <Monitor className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => setViewMode('mobile')}
-                className={cn('p-2 rounded-md transition-all', viewMode === 'mobile' ? 'bg-neutral-800 text-white shadow-sm' : 'text-neutral-500 hover:text-white')}
-              >
-                <Smartphone className="h-4 w-4" />
-              </button>
-            </div>
-
-            {siteSchema && (
-              <span className="ml-auto flex items-center gap-1.5 text-xs text-neutral-500" title="Public visitors only see published content — draft edits here aren't live on the real site yet.">
-                <Link2 className="h-3 w-3" /> Linked to {siteSchema.siteName} · live after Publish
-              </span>
-            )}
-            {/* Falls back to Site Connection when no URL is known, rather than
-                rendering a dead link to a guessed host. */}
-            <a
-              href={siteSchema?.siteUrl ?? siteUrl ?? '/dashboard/settings/site'}
-              target={siteSchema?.siteUrl ?? siteUrl ? '_blank' : undefined}
-              rel="noreferrer"
-              className={cn('text-xs text-neutral-400 hover:text-white flex items-center gap-1.5 transition-colors', !siteSchema && 'ml-auto')}
-            >
-              {siteSchema?.siteUrl ?? siteUrl ? 'Live Site' : 'Connect site'} <Eye className="h-3 w-3" />
-            </a>
-          </div>
-
-          <div className="flex-1 overflow-auto flex items-center justify-center p-8">
-            <div
-              className={cn(
-                'bg-white shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] origin-top ring-1 ring-white/10 rounded-b-xl rounded-t-sm overflow-hidden flex flex-col',
-                viewMode === 'mobile' ? 'w-[375px] h-[812px]' : 'w-full max-w-5xl h-full min-h-[600px]',
-              )}
-            >
-              <div className="h-6 bg-neutral-900 w-full flex items-center gap-1.5 px-3 border-b border-neutral-800 shrink-0">
-                <div className="w-2 h-2 rounded-full bg-red-500/50" />
-                <div className="w-2 h-2 rounded-full bg-amber-500/50" />
-                <div className="w-2 h-2 rounded-full bg-green-500/50" />
-              </div>
-              <div className="flex-1 overflow-y-auto">
-                {siteSchema ? (
-                  <iframe key={page.slug} src={siteSchema.siteUrl} title={siteSchema.siteName} className="w-full h-full border-none bg-white" />
-                ) : (
+        {/* CANVAS: the real site at true width, scaled to fit */}
+        <div className="relative flex min-w-0 flex-1 flex-col bg-[#161616] dot-pattern">
+          <div ref={canvasRef} className="relative min-h-0 flex-1 overflow-hidden" data-testid="canvas">
+            {siteSchema ? (
+              canvasSrc ? (
+                <div className="absolute left-1/2 top-4 -translate-x-1/2 overflow-hidden rounded-md bg-white shadow-2xl ring-1 ring-white/10" style={{ width: pageWidth * scale, height: Math.max(0, canvasSize.h - 32) }}>
+                  <iframe
+                    key={canvasSrc}
+                    ref={iframeRef}
+                    src={canvasSrc}
+                    title={siteSchema.siteName}
+                    data-testid="canvas-frame"
+                    className="block border-none bg-white"
+                    style={{ width: pageWidth, height: Math.max(0, canvasSize.h - 32) / scale, transform: `scale(${scale})`, transformOrigin: 'top left' }}
+                  />
+                </div>
+              ) : (
+                <SiteOfflinePanel siteName={activeTenantName ?? siteSchema.siteName} loading={siteUrlLoading} />
+              )
+            ) : (
+              <div className="absolute inset-4 flex justify-center overflow-y-auto">
+                <div className="h-fit min-h-full overflow-hidden rounded-md bg-white shadow-2xl ring-1 ring-white/10" style={{ width: Math.min(pageWidth, Math.max(0, canvasSize.w - 32)) }}>
                   <BlockRenderer blocks={blocks} theme={theme} products={products} selectedBlockId={selectedBlockId} onSelectBlock={setSelectedBlockId} />
-                )}
+                </div>
               </div>
-            </div>
+            )}
+          </div>
+          <div className="flex h-7 shrink-0 items-center justify-between border-t border-white/5 bg-neutral-950 px-3 text-[11px] text-neutral-500">
+            <span className="flex items-center gap-1.5">
+              <Link2 className="h-3 w-3" /> Editing <span className="font-medium text-neutral-300">{activeTenantName ?? siteSchema?.siteName ?? 'workspace'}</span>
+            </span>
+            <span>{siteSchema ? 'Click a section to select it · double-click text to type · Publish to go live' : 'Click a section to select it'}</span>
           </div>
         </div>
+      </div>
         {newPageOpen && (
           <NewPageModal
             onClose={() => setNewPageOpen(false)}
@@ -677,7 +737,7 @@ function PageWorkspace({
             }}
           />
         )}
-    </>
+    </div>
   );
 }
 
@@ -754,6 +814,36 @@ function NewPageModal({
           </Button>
         </div>
       </form>
+    </div>
+  );
+}
+
+/**
+ * Shown in the preview pane when we have a linked-site schema but no reachable
+ * URL for it — the site isn't running locally and no production domain is set.
+ * Beats a blank white iframe that looks like a broken editor.
+ */
+function SiteOfflinePanel({ siteName, loading }: { siteName: string; loading: boolean }) {
+  return (
+    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-neutral-950 p-10 text-center">
+      {loading ? (
+        <p className="text-sm text-neutral-500">Locating {siteName}…</p>
+      ) : (
+        <>
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-neutral-900 ring-1 ring-white/10">
+            <Eye className="h-5 w-5 text-neutral-600" />
+          </div>
+          <p className="text-sm font-medium text-neutral-300">Can&apos;t reach {siteName}&apos;s site</p>
+          <p className="max-w-sm text-xs leading-relaxed text-neutral-500">
+            Your section and theme edits still save. To see a live preview here, run the
+            site locally or set its production domain in{' '}
+            <Link href="/dashboard/settings/site" className="text-foreground hover:underline">
+              Settings → Site Connection
+            </Link>
+            .
+          </p>
+        </>
+      )}
     </div>
   );
 }
