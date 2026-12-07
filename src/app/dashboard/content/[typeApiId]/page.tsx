@@ -3,12 +3,11 @@
 import { useState, useEffect, use } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
-import { Status } from '@/components/omni/status';
 import { useRouter } from 'next/navigation';
 import { Plus, Search, Edit2, Trash2, ArrowLeft, Layers, RefreshCcw, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { format } from 'date-fns';
 
 type ContentType = {
@@ -152,6 +151,25 @@ export default function ContentEntriesPage({ params }: { params: Promise<{ typeA
 
   const displayField = type.fields.find(f => ['title', 'name', 'heading'].includes(f.apiId))?.apiId || type.fields[0]?.apiId;
 
+  /**
+   * Human label for an entry. Built-in types (Page/Category/Tag) carry no
+   * declared schema fields, so `displayField` is undefined — fall back to the
+   * common data keys, then the slug, before giving up on "Untitled".
+   */
+  const entryLabel = (entry: ContentEntry): string => {
+    const candidates = [
+      displayField ? entry.data[displayField] : undefined,
+      entry.data.title,
+      entry.data.name,
+      entry.data.heading,
+      entry.slug,
+    ];
+    const hit = candidates.find(
+      (v) => typeof v === 'string' && v.trim().length > 0,
+    );
+    return hit ? String(hit) : 'Untitled';
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-4">
@@ -159,7 +177,7 @@ export default function ContentEntriesPage({ params }: { params: Promise<{ typeA
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
-          <h1 className="text-[19px] font-semibold text-foreground tracking-[-0.01em]">{type.name}</h1>
+          <h1 className="text-[32px] leading-tight font-medium text-foreground tracking-tight">{type.name}</h1>
           <p className="text-neutral-400 mt-1">Manage entries for {type.name.toLowerCase()}</p>
         </div>
       </div>
@@ -171,19 +189,19 @@ export default function ContentEntriesPage({ params }: { params: Promise<{ typeA
             <Input 
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Search entries..." 
+              placeholder="Search entries" 
               className="pl-9 bg-surface-2 border-border-strong"
             />
           </div>
           <select 
             value={filter}
             onChange={e => { setFilter(e.target.value); setSelectedIds(new Set()); }}
-            className="flex h-9 rounded-md border border-border-strong bg-surface px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none"
+            className="flex h-9 rounded-lg border border-border-strong bg-surface px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none"
           >
-            <option value="all">All Active</option>
+            <option value="all">All active</option>
             <option value="published">Published</option>
             <option value="draft">Drafts</option>
-            <option value="in_review">In Review</option>
+            <option value="in_review">In review</option>
             <option value="scheduled">Scheduled</option>
             <option value="archived">Archived</option>
             <option value="trash">Trash</option>
@@ -191,18 +209,18 @@ export default function ContentEntriesPage({ params }: { params: Promise<{ typeA
         </div>
         <Link href={`/dashboard/content/${typeApiId}/new`}>
           <Button className="gap-2 bg-brand text-brand-foreground hover:bg-brand/90">
-            <Plus className="h-4 w-4" /> New entry
+            <Plus className="h-4 w-4" /> Create new
           </Button>
         </Link>
       </div>
 
       <div className="bg-surface border border-border rounded-xl overflow-hidden">
         {selectedIds.size > 0 && (
-          <div className="bg-brand/10 border-b border-border-strong px-4 py-2 flex items-center justify-between">
-            <span className="text-sm font-medium text-brand-fg">{selectedIds.size} selected</span>
+          <div className="bg-surface-2 border-b border-border-strong px-4 py-2 flex items-center justify-between">
+            <span className="text-sm font-medium text-foreground">{selectedIds.size} selected</span>
             <div className="flex items-center gap-2">
               {filter === 'trash' ? (
-                <Button size="sm" variant="outline" className="h-7 text-xs border-border-strong text-brand-fg" onClick={() => handleBulkAction('restore')}>Restore Selected</Button>
+                <Button size="sm" variant="outline" className="h-7 text-xs border-border-strong text-foreground" onClick={() => handleBulkAction('restore')}>Restore selected</Button>
               ) : (
                 <>
                   <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => handleBulkAction('publish')}>Publish</Button>
@@ -228,7 +246,7 @@ export default function ContentEntriesPage({ params }: { params: Promise<{ typeA
                 <th className="px-4 py-3 font-medium">Entry</th>
                 <th className="px-4 py-3 font-medium">Slug</th>
                 <th className="px-4 py-3 font-medium">Status</th>
-                <th className="px-4 py-3 font-medium hidden md:table-cell">Last Modified</th>
+                <th className="px-4 py-3 font-medium hidden md:table-cell">Last modified</th>
                 <th className="px-4 py-3 font-medium text-right w-16"></th>
               </tr>
             </thead>
@@ -239,8 +257,8 @@ export default function ContentEntriesPage({ params }: { params: Promise<{ typeA
                   draft: 'bg-neutral-500/10 text-neutral-400',
                   published: 'bg-green-500/10 text-green-400',
                   in_review: 'bg-yellow-500/10 text-yellow-400',
-                  scheduled: 'bg-blue-500/10 text-blue-400',
-                  archived: 'bg-orange-500/10 text-orange-400',
+                  scheduled: 'bg-surface-2 text-neutral-300',
+                  archived: 'bg-surface-2 text-neutral-300',
                 };
                 return (
                   <tr key={entry.id} className="hover:bg-surface-2/30 transition-colors group">
@@ -253,15 +271,15 @@ export default function ContentEntriesPage({ params }: { params: Promise<{ typeA
                       />
                     </td>
                     <td className="px-4 py-3">
-                      <Link href={`/dashboard/content/${typeApiId}/${entry.id}`} className="font-medium text-foreground hover:text-brand-fg transition-colors">
-                        {displayField && entry.data[displayField] ? String(entry.data[displayField]) : 'Untitled'}
+                      <Link href={`/dashboard/content/${typeApiId}/${entry.id}`} className="font-medium text-foreground hover:text-foreground transition-colors">
+                        {entryLabel(entry)}
                       </Link>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-xs text-neutral-500">{entry.slug}</span>
                         {entry.locale && (
-                          <span className="shrink-0 rounded bg-neutral-800 px-1.5 py-0.5 text-[9px] font-medium uppercase text-neutral-400">
+                          <span className="shrink-0 rounded bg-neutral-800 px-1.5 py-0.5 text-[11px] font-medium text-neutral-400">
                             {entry.locale}
                           </span>
                         )}
@@ -269,9 +287,13 @@ export default function ContentEntriesPage({ params }: { params: Promise<{ typeA
                     </td>
                     <td className="px-4 py-3">
                       {isTrash ? (
-                        <Status label="In trash" tone="danger" />
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-500/10 text-red-400">
+                          trashed
+                        </span>
                       ) : (
-                        <Status status={entry.status} />
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${statusColors[entry.status] || statusColors.draft}`}>
+                          {entry.status}
+                        </span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-neutral-500 hidden md:table-cell">

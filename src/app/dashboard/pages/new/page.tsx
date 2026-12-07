@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCreatePage } from '@/hooks/usePages';
 import { PageForm, type PageFormValues } from '@/components/pages/page-form';
 import { Button } from '@/components/ui/button';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
@@ -43,7 +43,7 @@ export default function NewPage() {
         content: parsedContent,
       });
       
-      toast.success('Page created successfully!');
+      toast.success('Page created');
       router.push('/dashboard/pages');
     } catch (error: any) {
       toast.error(error.message || 'Failed to create page');
@@ -59,7 +59,7 @@ export default function NewPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-[19px] font-semibold tracking-[-0.01em]">Create New Content</h1>
+            <h1 className="text-[32px] leading-tight font-medium tracking-tight">Create new content</h1>
             <p className="text-sm text-neutral-400">Add a new page, product, article or event.</p>
           </div>
           <div className="ml-auto flex items-center gap-2">

@@ -22,8 +22,8 @@ type SearchHit = {
 const STATUS_TONE: Record<string, string> = {
   published: 'bg-green-500/10 text-green-400',
   draft: 'bg-amber-500/10 text-amber-400',
-  in_review: 'bg-blue-500/10 text-blue-400',
-  scheduled: 'bg-purple-500/10 text-purple-400',
+  in_review: 'bg-surface-2 text-neutral-300',
+  scheduled: 'bg-surface-2 text-neutral-300',
   archived: 'bg-neutral-500/10 text-neutral-400',
 };
 
@@ -124,11 +124,11 @@ export function GlobalSearch({ open, onOpenChange }: { open: boolean; onOpenChan
     <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[12vh] px-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => onOpenChange(false)} />
 
-      <div className="relative w-full max-w-xl rounded-xl border border-border-strong bg-surface shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-xl rounded-xl border border-border-strong bg-surface shadow-lg overflow-hidden">
         {/* Input */}
         <div className="flex items-center gap-3 border-b border-border px-4">
           {isFetching ? (
-            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-brand-fg" />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-foreground" />
           ) : (
             <Search className="h-4 w-4 shrink-0 text-neutral-500" />
           )}
@@ -137,10 +137,10 @@ export function GlobalSearch({ open, onOpenChange }: { open: boolean; onOpenChan
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
-            placeholder="Search all content…"
+            placeholder="Search all content"
             className="h-12 flex-1 bg-transparent text-sm text-foreground placeholder:text-neutral-500 outline-none"
           />
-          <kbd className="hidden sm:inline-flex items-center rounded border border-border-strong bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-neutral-500">
+          <kbd className="hidden sm:inline-flex items-center rounded border border-border-strong bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-neutral-500">
             ESC
           </kbd>
         </div>
@@ -158,7 +158,7 @@ export function GlobalSearch({ open, onOpenChange }: { open: boolean; onOpenChan
           ) : (
             groups.map(([typeApiId, items]) => (
               <div key={typeApiId} className="py-1.5">
-                <p className="px-4 py-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-500">
+                <p className="px-4 py-1 text-[11px] font-semibold text-neutral-500">
                   {typeApiId}
                 </p>
                 {items.map((hit) => {
@@ -172,23 +172,23 @@ export function GlobalSearch({ open, onOpenChange }: { open: boolean; onOpenChan
                       onClick={() => go(hit)}
                       className={cn(
                         'flex w-full items-start gap-3 px-4 py-2.5 text-left transition-colors',
-                        active ? 'bg-brand/10' : 'hover:bg-surface-2',
+                        active ? 'bg-surface-2' : 'hover:bg-surface-2',
                       )}
                     >
-                      <FileText className={cn('mt-0.5 h-4 w-4 shrink-0', active ? 'text-brand-fg' : 'text-neutral-500')} />
+                      <FileText className={cn('mt-0.5 h-4 w-4 shrink-0', active ? 'text-foreground' : 'text-neutral-500')} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
                           <span className="truncate text-sm font-medium text-foreground">{hit.slug}</span>
-                          <span className={cn('shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase', STATUS_TONE[hit.status] ?? STATUS_TONE.archived)}>
+                          <span className={cn('shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ', STATUS_TONE[hit.status] ?? STATUS_TONE.archived)}>
                             {hit.status.replace('_', ' ')}
                           </span>
-                          <span className="shrink-0 rounded bg-neutral-800 px-1.5 py-0.5 text-[9px] font-medium uppercase text-neutral-400">
+                          <span className="shrink-0 rounded bg-neutral-800 px-1.5 py-0.5 text-[11px] font-medium text-neutral-400">
                             {hit.locale}
                           </span>
                         </div>
                         <p className="mt-0.5 truncate text-xs text-neutral-500">{hit.snippet}</p>
                       </div>
-                      {active && <CornerDownLeft className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-fg" />}
+                      {active && <CornerDownLeft className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />}
                     </button>
                   );
                 })}
@@ -198,7 +198,7 @@ export function GlobalSearch({ open, onOpenChange }: { open: boolean; onOpenChan
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-border bg-surface-2/50 px-4 py-2 text-[10px] text-neutral-500">
+        <div className="flex items-center justify-between border-t border-border bg-surface-2/50 px-4 py-2 text-[11px] text-neutral-500">
           <span>{data?.total ? `${data.total} result${data.total === 1 ? '' : 's'}` : 'Content search'}</span>
           <span className="flex items-center gap-2">
             <kbd className="rounded border border-border-strong bg-surface px-1">↑↓</kbd> navigate

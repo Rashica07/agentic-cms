@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import {
   Globe, Loader2, Check, Copy, Eye, EyeOff, RadioTower, TriangleAlert, ExternalLink, Zap, Laptop,
 } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { createPulseClient } from '@/lib/novus-pulse-client';
 import { useUIStore } from '@/store/useStore';
@@ -23,12 +23,12 @@ type TestResult = { ok: boolean; reason?: string; status?: number; siteUrl?: str
 const SOURCE_META: Record<Exclude<SiteSource, 'none'>, { label: string; tone: string; note: string }> = {
   scanned: {
     label: 'dev · auto-detected',
-    tone: 'bg-blue-500/10 text-blue-400',
+    tone: 'bg-surface-2 text-neutral-300',
     note: 'Found by scanning your workspace for an app declaring this tenant. Auto-detection wins over everything else while it is running.',
   },
   dev: {
     label: 'dev · configured',
-    tone: 'bg-violet-500/10 text-violet-400',
+    tone: 'bg-surface-2 text-neutral-300',
     note: 'Your saved local dev URL. Used because auto-detection found nothing — typical when the app lives outside the scanned workspace.',
   },
   configured: {
@@ -117,7 +117,7 @@ export default function SiteConnectionPage() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="border-b border-border/50 pb-4">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <RadioTower className="h-4 w-4 text-brand-fg" /> Site Connection
+            <RadioTower className="h-4 w-4 text-foreground" /> Site Connection
           </CardTitle>
           <CardDescription>
             Where your site lives, and whether the CMS can push changes to it live.
@@ -130,7 +130,7 @@ export default function SiteConnectionPage() {
               <Loader2 className="h-5 w-5 animate-spin" />
             </div>
           ) : source === 'none' ? (
-            <div className="flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
+            <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
               <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
               <div className="space-y-1">
                 <p className="text-sm font-medium text-amber-400">Not connected</p>
@@ -142,20 +142,20 @@ export default function SiteConnectionPage() {
               </div>
             </div>
           ) : (
-            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-surface-2/40 p-4">
-              <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', isDev ? 'bg-blue-500/10 text-blue-400' : 'bg-green-500/10 text-green-400')}>
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-surface-2/40 p-4">
+              <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-xl', isDev ? 'bg-surface-2 text-neutral-300' : 'bg-green-500/10 text-green-400')}>
                 {isDev ? <Laptop className="h-4 w-4" /> : <Globe className="h-4 w-4" />}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <a href={info!.siteUrl!} target="_blank" rel="noopener noreferrer" className="truncate font-mono text-sm text-foreground hover:text-brand-fg">
+                  <a href={info!.siteUrl!} target="_blank" rel="noopener noreferrer" className="truncate font-mono text-sm text-foreground hover:text-foreground">
                     {info!.siteUrl}
                   </a>
                   <ExternalLink className="h-3 w-3 shrink-0 text-neutral-600" />
                 </div>
                 <p className="mt-0.5 text-[11px] text-neutral-500">{meta?.note}</p>
               </div>
-              <span className={cn('shrink-0 rounded px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider', meta?.tone)}>
+              <span className={cn('shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold', meta?.tone)}>
                 {meta?.label}
               </span>
             </div>
@@ -222,7 +222,7 @@ export default function SiteConnectionPage() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="border-b border-border/50 pb-4">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <Laptop className="h-4 w-4 text-violet-400" /> Local dev URL
+            <Laptop className="h-4 w-4 text-neutral-300" /> Local dev URL
           </CardTitle>
           <CardDescription>
             Where this site runs on your machine. Only needed when auto-detection can&apos;t find it.
@@ -291,13 +291,13 @@ export default function SiteConnectionPage() {
               </Button>
             )}
 
-            <div className="rounded-lg border border-border bg-surface-2/40 p-3">
+            <div className="rounded-xl border border-border bg-surface-2/40 p-3">
               <p className="text-[11px] font-medium text-neutral-300">Wiring an existing site by hand</p>
               <p className="mt-1 text-[11px] text-neutral-500">
                 Apps scaffolded with <span className="font-mono">create-novus-pulse</span> already have this. Otherwise add{' '}
                 <span className="font-mono text-neutral-400">REVALIDATE_SECRET</span> to your env and expose:
               </p>
-              <pre className="mt-2 overflow-x-auto rounded-md border border-border bg-surface p-2.5 font-mono text-[10px] text-neutral-400">
+              <pre className="mt-2 overflow-x-auto rounded-lg border border-border bg-surface p-2.5 font-mono text-[11px] text-neutral-400">
 {`// src/app/api/revalidate/route.ts
 import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';

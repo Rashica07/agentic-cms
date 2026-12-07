@@ -98,7 +98,7 @@ function BlockView({ block, theme, products }: { block: Block; theme: RenderThem
           className="flex items-center justify-between px-8 py-4"
           style={{ backgroundColor: theme.colors.surface, borderBottom: `1px solid ${theme.colors.accent}22` }}
         >
-          <span className="text-lg font-bold" style={{ ...heading, color: theme.colors.primary }}>
+          <span className="text-lg font-semibold" style={{ ...heading, color: theme.colors.primary }}>
             {str(p.logoText, 'Your Brand')}
           </span>
           <nav className="flex gap-6 text-sm opacity-80">
@@ -121,7 +121,7 @@ function BlockView({ block, theme, products }: { block: Block; theme: RenderThem
             color: p.imageUrl ? '#fff' : undefined,
           }}
         >
-          <h1 className="text-[19px] font-semibold max-w-2xl" style={heading}>
+          <h1 className="text-4xl font-semibold max-w-2xl" style={heading}>
             {str(p.heading, 'Welcome')}
           </h1>
           {!!p.subheading && <p className="max-w-xl opacity-90">{str(p.subheading)}</p>}
@@ -140,7 +140,7 @@ function BlockView({ block, theme, products }: { block: Block; theme: RenderThem
       return (
         <div className="px-8 py-16 max-w-3xl mx-auto text-center">
           {!!p.heading && (
-            <h2 className="text-2xl font-bold mb-4" style={heading}>
+            <h2 className="text-2xl font-semibold mb-4" style={heading}>
               {str(p.heading)}
             </h2>
           )}
@@ -165,7 +165,7 @@ function BlockView({ block, theme, products }: { block: Block; theme: RenderThem
           />
           <div style={{ direction: 'ltr' }}>
             {!!p.heading && (
-              <h3 className="text-xl font-bold mb-3" style={heading}>
+              <h3 className="text-xl font-semibold mb-3" style={heading}>
                 {str(p.heading)}
               </h3>
             )}
@@ -179,7 +179,7 @@ function BlockView({ block, theme, products }: { block: Block; theme: RenderThem
       const items = products.slice(0, count);
       return (
         <div className="px-8 py-16 max-w-5xl mx-auto">
-          <h3 className="text-xl font-bold mb-6 text-center" style={heading}>
+          <h3 className="text-xl font-semibold mb-6 text-center" style={heading}>
             {str(p.heading, 'Featured products')}
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -208,7 +208,7 @@ function BlockView({ block, theme, products }: { block: Block; theme: RenderThem
       return (
         <div className="px-8 py-16 text-center" style={{ backgroundColor: theme.colors.surface }}>
           {!!p.heading && (
-            <h3 className="text-2xl font-bold mb-2" style={heading}>
+            <h3 className="text-2xl font-semibold mb-2" style={heading}>
               {str(p.heading)}
             </h3>
           )}
@@ -228,7 +228,7 @@ function BlockView({ block, theme, products }: { block: Block; theme: RenderThem
       return (
         <div className="px-8 py-16 max-w-5xl mx-auto">
           {!!p.heading && (
-            <h3 className="text-xl font-bold mb-6 text-center" style={heading}>
+            <h3 className="text-xl font-semibold mb-6 text-center" style={heading}>
               {str(p.heading)}
             </h3>
           )}

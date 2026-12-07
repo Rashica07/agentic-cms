@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { KeyRound, Plus, X, Loader2, Copy, Check, TriangleAlert, Ban } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { formatDistanceToNow } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useApiKeys, useApiKeyMutations, type ApiKey } from '@/hooks/useApiKeys';
@@ -76,10 +76,10 @@ export default function ApiKeysSettingsPage() {
   return (
     <div className="space-y-6 pb-10 anim-fade-in">
       <Card className="bg-surface border-border shadow-sm">
-        <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 pb-4">
-          <div className="space-y-1">
+        <CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-border/50 pb-4">
+          <div className="min-w-0 flex-1 space-y-1">
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
-              <KeyRound className="h-4 w-4 text-brand-fg" /> API Keys
+              <KeyRound className="h-4 w-4 text-foreground" /> API keys
             </CardTitle>
             <CardDescription>
               Authenticate the public delivery API and unlock draft preview.
@@ -113,11 +113,11 @@ export default function ApiKeysSettingsPage() {
                       <div className="flex items-center gap-2">
                         <p className="truncate text-sm font-medium text-foreground">{key.name}</p>
                         {revoked && (
-                          <span className="rounded bg-red-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-red-400">Revoked</span>
+                          <span className="rounded bg-red-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-red-400">Revoked</span>
                         )}
                       </div>
                       <p className="mt-0.5 font-mono text-[11px] text-neutral-500">{key.prefix}…</p>
-                      <p className="mt-1 text-[10px] text-neutral-600">
+                      <p className="mt-1 text-[11px] text-neutral-600">
                         Created {formatDistanceToNow(new Date(key.createdAt), { addSuffix: true })}
                         {' · '}
                         {key.lastUsedAt
@@ -150,7 +150,7 @@ export default function ApiKeysSettingsPage() {
             Send it as an <span className="font-mono text-neutral-400">X-API-Key</span> header. Add{' '}
             <span className="font-mono text-neutral-400">?preview=true</span> to a public content request to include drafts:
           </p>
-          <pre className="mt-2 overflow-x-auto rounded-md border border-border bg-surface p-2.5 font-mono text-[10px] text-neutral-400">
+          <pre className="mt-2 overflow-x-auto rounded-lg border border-border bg-surface p-2.5 font-mono text-[11px] text-neutral-400">
 {`curl -H "X-API-Key: nvs_…" \\
   "${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}/api/v1/public/<tenant-slug>/content/<type>?preview=true"`}
           </pre>
@@ -161,10 +161,10 @@ export default function ApiKeysSettingsPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={freshKey ? undefined : closeModal} />
-          <div className="relative w-full max-w-lg rounded-xl border border-border-strong bg-surface p-6 shadow-2xl">
+          <div className="relative w-full max-w-lg rounded-xl border border-border-strong bg-surface p-6 shadow-lg">
             {freshKey ? (
               <div className="space-y-4">
-                <div className="flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
+                <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">
                   <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                   <div>
                     <p className="text-sm font-medium text-amber-400">Copy this key now</p>

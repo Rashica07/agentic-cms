@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Users2, Plus, Loader2, X, Search, Building2, Mail, Phone } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import {
   useContacts, useContactMutations, LIFECYCLE_STAGES, STAGE_TONE,
@@ -43,8 +43,8 @@ export default function CrmPage() {
     <div className="max-w-6xl space-y-6 pb-10 anim-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.01em] text-foreground">
-            <Users2 className="h-6 w-6 text-brand-fg" /> CRM
+          <h1 className="flex items-center gap-2 text-[32px] leading-tight font-medium tracking-tight text-foreground">
+            CRM
           </h1>
           <p className="mt-1 text-sm text-neutral-400">Contacts, notes, and pipeline — {data?.total ?? 0} total.</p>
         </div>
@@ -56,16 +56,16 @@ export default function CrmPage() {
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative w-full max-w-xs">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-500" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, email, company…" className="bg-surface-2 pl-8 text-sm" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, email, company" className="bg-surface-2 pl-8 text-sm" />
         </div>
 
-        <div className="flex gap-1 rounded-lg border border-border bg-surface-2 p-1">
+        <div className="flex gap-1 rounded-xl border border-border bg-surface-2 p-1">
           {(['all', ...LIFECYCLE_STAGES] as const).map((s) => (
             <button
               key={s}
               onClick={() => setStage(s)}
               className={cn(
-                'rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors',
+                'rounded-lg px-2.5 py-1 text-xs font-medium capitalize transition-colors',
                 stage === s ? 'bg-brand text-foreground' : 'text-neutral-400 hover:text-neutral-200',
               )}
             >
@@ -102,7 +102,7 @@ export default function CrmPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <p className="truncate text-sm font-medium text-foreground">{c.name}</p>
-                      <span className={cn('shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase', STAGE_TONE[c.lifecycleStage])}>
+                      <span className={cn('shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ', STAGE_TONE[c.lifecycleStage])}>
                         {c.lifecycleStage}
                       </span>
                     </div>
@@ -153,7 +153,7 @@ function NewContactModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-2xl">
+      <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-lg">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold text-foreground">New contact</h3>
           <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={onClose}><X className="h-4 w-4" /></Button>

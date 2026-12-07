@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ArrowLeft, Loader2, Mail, Phone, Building2, Trash2, Send, StickyNote, CalendarCheck } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { useContact, useContactMutations, LIFECYCLE_STAGES, STAGE_TONE, type ContactLifecycleStage } from '@/hooks/useCrm';
 
@@ -82,7 +82,7 @@ export default function ContactDetailPage() {
             {contact.name.slice(0, 1).toUpperCase()}
           </div>
           <div>
-            <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-foreground">{contact.name}</h1>
+            <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground">{contact.name}</h1>
             <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-neutral-400">
               {contact.email && <span className="flex items-center gap-1"><Mail className="h-3.5 w-3.5" /> {contact.email}</span>}
               {contact.phone && <span className="flex items-center gap-1"><Phone className="h-3.5 w-3.5" /> {contact.phone}</span>}
@@ -92,15 +92,15 @@ export default function ContactDetailPage() {
         </div>
 
         {/* Stage pipeline control */}
-        <div className="flex gap-1 rounded-lg border border-border bg-surface-2 p-1">
+        <div className="flex gap-1 rounded-xl border border-border bg-surface-2 p-1">
           {LIFECYCLE_STAGES.map((s) => (
             <button
               key={s}
               onClick={() => setStage(s)}
               disabled={update.isPending}
               className={cn(
-                'rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors',
-                contact.lifecycleStage === s ? cn(STAGE_TONE[s], 'font-bold') : 'text-neutral-400 hover:text-neutral-200',
+                'rounded-lg px-2.5 py-1 text-xs font-medium capitalize transition-colors',
+                contact.lifecycleStage === s ? cn(STAGE_TONE[s], 'font-semibold') : 'text-neutral-400 hover:text-neutral-200',
               )}
             >
               {s}
@@ -122,7 +122,7 @@ export default function ContactDetailPage() {
             {contact.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 pt-2">
                 {contact.tags.map((t) => (
-                  <span key={t} className="rounded bg-surface-2 px-2 py-0.5 text-[10px] text-neutral-400">{t}</span>
+                  <span key={t} className="rounded bg-surface-2 px-2 py-0.5 text-[11px] text-neutral-400">{t}</span>
                 ))}
               </div>
             )}
@@ -134,7 +134,7 @@ export default function ContactDetailPage() {
           <Card className="bg-surface border-border shadow-sm lg:col-span-3">
             <CardHeader className="border-b border-border/50 pb-4">
               <CardTitle className="flex items-center gap-2 text-base font-semibold">
-                <CalendarCheck className="h-4 w-4 text-brand-fg" /> Reservations
+                <CalendarCheck className="h-4 w-4 text-foreground" /> Reservations
               </CardTitle>
             </CardHeader>
             <CardContent className="divide-y divide-border/50 p-0">
@@ -153,12 +153,12 @@ export default function ContactDetailPage() {
         <Card className="bg-surface border-border shadow-sm lg:col-span-2">
           <CardHeader className="border-b border-border/50 pb-4">
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
-              <StickyNote className="h-4 w-4 text-brand-fg" /> Notes
+              <StickyNote className="h-4 w-4 text-foreground" /> Notes
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 pt-5">
             <form onSubmit={submitNote} className="flex gap-2">
-              <Input value={noteBody} onChange={(e) => setNoteBody(e.target.value)} placeholder="Add a note…" className="bg-surface-2 text-sm" />
+              <Input value={noteBody} onChange={(e) => setNoteBody(e.target.value)} placeholder="Add a note" className="bg-surface-2 text-sm" />
               <Button type="submit" size="icon" disabled={addNote.isPending || !noteBody.trim()} className="shrink-0">
                 {addNote.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </Button>
@@ -169,9 +169,9 @@ export default function ContactDetailPage() {
             ) : (
               <div className="space-y-3">
                 {contact.notes.map((n) => (
-                  <div key={n.id} className="rounded-lg border border-border/50 bg-surface-2/50 p-3">
+                  <div key={n.id} className="rounded-xl border border-border/50 bg-surface-2/50 p-3">
                     <p className="text-sm text-neutral-200">{n.body}</p>
-                    <p className="mt-1.5 text-[10px] text-neutral-500">{timeAgo(n.createdAt)}</p>
+                    <p className="mt-1.5 text-[11px] text-neutral-500">{timeAgo(n.createdAt)}</p>
                   </div>
                 ))}
               </div>

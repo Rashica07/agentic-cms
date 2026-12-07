@@ -1,37 +1,41 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
-const uiFont = Instrument_Sans({
-  variable: "--font-ui",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  display: "swap",
 });
 
-const dataFont = JetBrains_Mono({
-  variable: "--font-data",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3002"),
-  ),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3002"),
   title: {
-    default: "OMNI CMS",
-    template: "%s · OMNI CMS",
+    default: "OMNI Pulse",
+    template: "%s · OMNI Pulse",
   },
   description:
-    "OMNI CMS — structured content, pages, media and publishing for your sites, with a visual editor and an AI copilot.",
-  applicationName: "OMNI CMS",
+    "The agentic CMS — pages, structured content, and media for multi-tenant sites, with a visual editor, AI copilot, and live realtime sync.",
+  applicationName: "OMNI Pulse",
   openGraph: {
     type: "website",
-    siteName: "OMNI CMS",
-    title: "OMNI CMS",
-    description: "Structured content, pages, media and publishing for your sites.",
+    siteName: "OMNI Pulse",
+    title: "OMNI Pulse",
+    description:
+      "The agentic CMS — pages, structured content, and media with a live pulse.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "OMNI Pulse" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OMNI Pulse",
+    description:
+      "The agentic CMS — pages, structured content, and media with a live pulse.",
+    images: ["/og.png"],
   },
   robots: { index: false, follow: false },
 };
@@ -42,7 +46,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${uiFont.variable} ${dataFont.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* No-flash theme: apply the saved theme class before first paint.
+            Dark is the default; light only when explicitly chosen. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem('np-theme')!=='light'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="antialiased">
         <Providers>{children}</Providers>
       </body>

@@ -72,11 +72,11 @@ export default function AgentPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand-fg">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 text-foreground">
           <Sparkles className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">AI Agent</h1>
+          <h1 className="text-[32px] leading-tight font-medium tracking-tight">AI Agent</h1>
           <p className="text-sm text-neutral-400">
             Describe what you want done. The agent uses your CMS tools and asks before
             it changes anything.
@@ -93,7 +93,7 @@ export default function AgentPage() {
               onChange={(e) => setMessage(e.target.value)}
               placeholder='e.g. "Create an About page, then publish it."'
               rows={3}
-              className="w-full resize-none rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-neutral-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="w-full resize-none rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-neutral-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-sm">
@@ -101,7 +101,7 @@ export default function AgentPage() {
                 <select
                   value={mode ?? ''}
                   onChange={(e) => setMode((e.target.value || undefined) as AgentMode | undefined)}
-                  className="rounded-md border border-border bg-surface px-2 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="rounded-lg border border-border bg-surface px-2 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                 >
                   <option value="">Auto (by plan)</option>
                   {MODES.map((m) => (
@@ -133,7 +133,7 @@ export default function AgentPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle className="text-base">Result</CardTitle>
-              <span className="text-xs uppercase tracking-wide text-neutral-500">
+              <span className="text-xs text-neutral-500">
                 {current.run.mode} · {current.run.status}
               </span>
             </div>
@@ -148,13 +148,13 @@ export default function AgentPage() {
           </CardHeader>
           {current.actions.length > 0 && (
             <CardContent className="space-y-3">
-              <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">
+              <p className="text-xs font-medium text-neutral-500">
                 Actions
               </p>
               {current.actions.map((action) => (
                 <div
                   key={action.id}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-border bg-surface px-3 py-2.5"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface px-3 py-2.5"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm text-foreground">{action.summary}</p>
@@ -198,7 +198,7 @@ export default function AgentPage() {
       {/* Recent runs */}
       {recent.data && recent.data.length > 0 && (
         <div className="space-y-2">
-          <p className="px-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+          <p className="px-1 text-xs font-medium text-neutral-500">
             Recent
           </p>
           {recent.data.map((run) => (
@@ -206,7 +206,7 @@ export default function AgentPage() {
               key={run.id}
               onClick={() => setRunId(run.id)}
               className={cn(
-                'flex w-full items-center justify-between gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-left transition-colors hover:bg-surface-2',
+                'flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 text-left transition-colors hover:bg-surface-2',
                 run.id === runId && 'border-brand/40',
               )}
             >

@@ -3,12 +3,14 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SessionProvider, useSession, signOut } from 'next-auth/react';
 import { useState, useEffect } from 'react';
-import { Toaster, toast } from 'sonner';
-import { useTheme } from '@/hooks/useTheme';
+import { Toaster } from 'sileo';
+import 'sileo/styles.css';
+import { toast } from '@/lib/toast';
 import { installDemoApi, DEMO_FLAG } from '@/demo/mock-api';
 
 // Must run before any query fires. No-op during SSR.
 if (DEMO_FLAG) installDemoApi();
+import { useTheme } from '@/hooks/useTheme';
 
 /**
  * Watches the session for a failed token refresh and forces a clean
@@ -47,7 +49,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <SessionGuard>
         <QueryClientProvider client={queryClient}>
           {children}
-          <Toaster theme={theme} richColors position="top-right" />
+          <Toaster theme={theme} position="top-right" />
         </QueryClientProvider>
       </SessionGuard>
     </SessionProvider>

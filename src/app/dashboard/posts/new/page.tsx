@@ -6,7 +6,7 @@ import { usePages, useCreatePage } from '@/hooks/usePages';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { ArrowLeft, Save, Paintbrush } from 'lucide-react';
 import Link from 'next/link';
 import { Switch } from '@/components/ui/switch';
@@ -46,7 +46,7 @@ export default function NewPost() {
         },
       });
       
-      toast.success('Post created successfully!');
+      toast.success('Post created');
       // Prompt user to enter Visual Editor
       router.push(`/dashboard/posts/${page.id}`);
     } catch (error: any) {
@@ -64,7 +64,7 @@ export default function NewPost() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-foreground">Create New Post</h1>
+            <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground">Create new post</h1>
             <p className="text-sm text-neutral-400">Set up the metadata before designing the content.</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -73,8 +73,8 @@ export default function NewPost() {
                 Cancel
               </Button>
             </Link>
-            <Button type="submit" isLoading={isPending} className="bg-brand text-brand-foreground hover:bg-brand-hover gap-2">
-              <Save className="h-4 w-4" /> Save Post
+            <Button type="submit" isLoading={isPending} className="bg-brand text-black hover:bg-brand-hover gap-2">
+              <Save className="h-4 w-4" /> Save post
             </Button>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function NewPost() {
           <CardContent className="pt-6 space-y-6">
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-neutral-300 mb-1.5 block">Post Title</label>
+                <label className="text-sm font-medium text-neutral-300 mb-1.5 block">Post title</label>
                 <Input 
                   placeholder="e.g. 5 Ways to Improve UX" 
                   value={title} 
@@ -94,7 +94,7 @@ export default function NewPost() {
 
               <div>
                 <label className="text-sm font-medium text-neutral-300 mb-1.5 block">URL Slug</label>
-                <div className="flex rounded-md shadow-sm">
+                <div className="flex rounded-lg shadow-sm">
                   <span className="inline-flex items-center rounded-l-md border border-r-0 border-border-strong bg-surface-2 px-3 text-neutral-500 sm:text-sm">
                     /posts/
                   </span>
@@ -109,7 +109,7 @@ export default function NewPost() {
               <div>
                 <label className="text-sm font-medium text-neutral-300 mb-1.5 block">Category</label>
                 <select 
-                  className="w-full h-10 rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
+                  className="w-full h-10 rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
                   value={categoryId}
                   onChange={e => setCategoryId(e.target.value)}
                 >
@@ -120,9 +120,9 @@ export default function NewPost() {
                 </select>
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-border-strong bg-surface-2/50 p-4">
+              <div className="flex items-center justify-between rounded-xl border border-border-strong bg-surface-2/50 p-4">
                 <div>
-                  <h4 className="text-sm font-medium text-foreground">Publish Status</h4>
+                  <h4 className="text-sm font-medium text-foreground">Publish status</h4>
                   <p className="text-[13px] text-neutral-400 mt-0.5">Make this post visible to the public.</p>
                 </div>
                 <Switch 

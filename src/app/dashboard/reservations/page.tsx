@@ -9,7 +9,7 @@ import {
   CalendarCheck, Plus, Loader2, X, ChevronLeft, ChevronRight, Users, Clock, Trash2,
   Settings2, Armchair, Globe, MessageCircle, PencilLine,
 } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import {
   useReservations, useResources, useAvailabilityRules, useReservationMutations,
@@ -83,7 +83,8 @@ export default function ReservationsPage() {
     <div className="max-w-6xl space-y-6 pb-10 anim-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.01em] text-foreground"> Reservations
+          <h1 className="flex items-center gap-2 text-[32px] leading-tight font-medium tracking-tight text-foreground">
+            Reservations
           </h1>
           <p className="mt-1 text-sm text-neutral-400">Bookings, tables, and opening hours.</p>
         </div>
@@ -97,7 +98,7 @@ export default function ReservationsPage() {
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={cn('relative px-4 py-2 text-sm font-medium transition-colors', tab === id ? 'text-brand-fg' : 'text-neutral-400 hover:text-neutral-200')}
+            className={cn('relative px-4 py-2 text-sm font-medium transition-colors', tab === id ? 'text-foreground' : 'text-neutral-400 hover:text-neutral-200')}
           >
             {label}
             {tab === id && <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-brand" />}
@@ -120,7 +121,7 @@ export default function ReservationsPage() {
               <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5" /> {covers} covers</span>
               {(['pending', 'confirmed', 'seated'] as const).map((s) =>
                 counts[s] ? (
-                  <span key={s} className={cn('rounded px-1.5 py-0.5 text-[10px] font-bold uppercase', STATUS_TONE[s])}>
+                  <span key={s} className={cn('rounded px-1.5 py-0.5 text-[11px] font-semibold ', STATUS_TONE[s])}>
                     {counts[s]} {s}
                   </span>
                 ) : null,
@@ -151,13 +152,13 @@ export default function ReservationsPage() {
                       <div key={r.id} className="group flex flex-wrap items-center gap-4 p-4 transition-colors hover:bg-surface-2/30">
                         <div className="w-14 shrink-0 text-center">
                           <p className="font-mono text-sm font-semibold text-foreground">{time(r.startsAt)}</p>
-                          <p className="text-[10px] text-neutral-600">{time(r.endsAt)}</p>
+                          <p className="text-[11px] text-neutral-600">{time(r.endsAt)}</p>
                         </div>
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <p className="truncate text-sm font-medium text-foreground">{r.customerName}</p>
-                            <span className={cn('shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase', STATUS_TONE[r.status])}>
+                            <span className={cn('shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ', STATUS_TONE[r.status])}>
                               {r.status.replace('_', ' ')}
                             </span>
                             <SourceIcon className="h-3 w-3 shrink-0 text-neutral-600" aria-label={r.source} />
@@ -235,7 +236,7 @@ function SetupTab() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="border-b border-border/50 pb-4">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <Armchair className="h-4 w-4 text-brand-fg" /> Tables
+            <Armchair className="h-4 w-4 text-foreground" /> Tables
           </CardTitle>
           <CardDescription>What can be booked, and how many it seats.</CardDescription>
         </CardHeader>
@@ -255,18 +256,18 @@ function SetupTab() {
           ) : (
             <div className="space-y-1">
               {resources.map((r) => (
-                <div key={r.id} className={cn('group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface-2/50', !r.active && 'opacity-50')}>
+                <div key={r.id} className={cn('group flex items-center gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-surface-2/50', !r.active && 'opacity-50')}>
                   <Armchair className="h-3.5 w-3.5 shrink-0 text-neutral-500" />
                   <span className="flex-1 truncate text-sm text-foreground">{r.name}</span>
                   <span className="shrink-0 text-[11px] text-neutral-500">seats {r.capacity}</span>
                   <button
                     onClick={() => updateResource.mutate({ id: r.id, data: { active: !r.active } })}
-                    className="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase text-neutral-400 hover:text-foreground"
+                    className="shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold text-neutral-400 hover:text-foreground"
                     title={r.active ? 'Take out of service' : 'Return to service'}
                   >
                     {r.active ? 'active' : 'off'}
                   </button>
-                  <button onClick={() => removeResource.mutate(r.id)} className="shrink-0 rounded p-1 text-neutral-500 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100">
+                  <button onClick={() => removeResource.mutate(r.id)} className="shrink-0 rounded p-1 text-neutral-500 opacity-0 transition-[color,background-color,border-color,opacity,transform] hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100">
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -280,7 +281,7 @@ function SetupTab() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="border-b border-border/50 pb-4">
           <CardTitle className="flex items-center gap-2 text-base font-semibold">
-            <Clock className="h-4 w-4 text-brand-fg" /> Opening hours
+            <Clock className="h-4 w-4 text-foreground" /> Opening hours
           </CardTitle>
           <CardDescription>Add several per day for split shifts (lunch and dinner).</CardDescription>
         </CardHeader>
@@ -288,7 +289,7 @@ function SetupTab() {
           <div className="grid grid-cols-2 gap-2">
             <div className="col-span-2 space-y-1.5">
               <Label className="text-xs">Day</Label>
-              <select value={ruleDay} onChange={(e) => setRuleDay(Number(e.target.value))} className="h-9 w-full rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none">
+              <select value={ruleDay} onChange={(e) => setRuleDay(Number(e.target.value))} className="h-9 w-full rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none">
                 {DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}
               </select>
             </div>
@@ -318,11 +319,11 @@ function SetupTab() {
           ) : (
             <div className="space-y-1">
               {rules.map((rule) => (
-                <div key={rule.id} className="group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface-2/50">
+                <div key={rule.id} className="group flex items-center gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-surface-2/50">
                   <span className="w-20 shrink-0 text-xs font-medium text-foreground">{DAYS[rule.dayOfWeek]}</span>
                   <span className="flex-1 font-mono text-xs text-neutral-400">{rule.openTime}–{rule.closeTime}</span>
-                  <span className="shrink-0 text-[10px] text-neutral-600">{rule.durationMinutes}m sitting · /{rule.slotMinutes}m</span>
-                  <button onClick={() => removeRule.mutate(rule.id)} className="shrink-0 rounded p-1 text-neutral-500 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100">
+                  <span className="shrink-0 text-[11px] text-neutral-600">{rule.durationMinutes}m sitting · /{rule.slotMinutes}m</span>
+                  <button onClick={() => removeRule.mutate(rule.id)} className="shrink-0 rounded p-1 text-neutral-500 opacity-0 transition-[color,background-color,border-color,opacity,transform] hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100">
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -374,7 +375,7 @@ function BookingModal({ date, onClose }: { date: string; onClose: () => void }) 
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-2xl">
+      <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-lg">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold text-foreground">New booking · {date}</h3>
           <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={onClose}><X className="h-4 w-4" /></Button>
@@ -403,7 +404,7 @@ function BookingModal({ date, onClose }: { date: string; onClose: () => void }) 
           </div>
           <div className="col-span-2 space-y-1.5">
             <Label htmlFor="rs">Table</Label>
-            <select id="rs" value={form.resourceId} onChange={(e) => setForm({ ...form, resourceId: e.target.value })} className="h-9 w-full rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none">
+            <select id="rs" value={form.resourceId} onChange={(e) => setForm({ ...form, resourceId: e.target.value })} className="h-9 w-full rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none">
               <option value="">Leave unassigned</option>
               {/* Only tables big enough are listed — the server rejects the rest anyway. */}
               {fitting.map((r) => <option key={r.id} value={r.id}>{r.name} (seats {r.capacity})</option>)}
@@ -414,7 +415,7 @@ function BookingModal({ date, onClose }: { date: string; onClose: () => void }) 
           </div>
           <div className="col-span-2 space-y-1.5">
             <Label htmlFor="nt">Notes</Label>
-            <Input id="nt" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Allergies, occasion, seating preference…" className="bg-surface-2" />
+            <Input id="nt" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Allergies, occasion, seating preference" className="bg-surface-2" />
           </div>
         </div>
 

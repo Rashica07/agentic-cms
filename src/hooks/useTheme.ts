@@ -19,15 +19,15 @@ function applyTheme(theme: Theme) {
 /**
  * Light/dark theme control. The actual class is set pre-paint by the inline
  * script in the root layout (no flash); this hook mirrors that state for the
- * toggle UI and flips it on demand. Light is the default.
+ * toggle UI and flips it on demand. Dark is the default.
  */
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>('light');
+  const [theme, setThemeState] = useState<Theme>('dark');
 
   useEffect(() => {
-    let stored: Theme = 'light';
+    let stored: Theme = 'dark';
     try {
-      stored = (localStorage.getItem(STORAGE_KEY) as Theme) || 'light';
+      stored = (localStorage.getItem(STORAGE_KEY) as Theme) || 'dark';
     } catch {
       /* ignore */
     }

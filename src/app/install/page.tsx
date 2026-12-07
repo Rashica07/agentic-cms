@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { fetchInstallStatus, InstallApiError, runInstall } from './api';
@@ -90,7 +90,7 @@ export default function InstallPage() {
       setInstallPhase(steps.length > 0 ? 'revealing' : result.success ? 'success' : 'failed');
     } catch (err) {
       if (err instanceof InstallApiError && err.status === 403) {
-        toast.error('OMNI is already installed.');
+        toast.error('OMNI Pulse is already installed.');
         router.replace('/login');
         return;
       }
@@ -171,8 +171,8 @@ export default function InstallPage() {
     <div className="flex min-h-screen flex-col items-center justify-center p-4">
       <div className="w-full max-w-lg space-y-8">
         <div className="text-center">
-          <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-brand-fg">OMNI</h1>
-          <p className="mt-2 text-sm text-neutral-400">Install Wizard</p>
+          <h1 className="text-3xl font-medium tracking-tight text-brand">OMNI Pulse</h1>
+          <p className="mt-2 text-sm text-neutral-400">Install wizard</p>
         </div>
 
         <Card>

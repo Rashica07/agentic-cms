@@ -19,9 +19,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const TYPE_META: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  page: { label: 'Page', icon: FileText, color: 'text-brand-fg bg-brand/15' },
-  product: { label: 'Product', icon: Package, color: 'text-blue-400 bg-blue-500/15' },
-  article: { label: 'Article', icon: Newspaper, color: 'text-purple-400 bg-purple-500/15' },
+  page: { label: 'Page', icon: FileText, color: 'text-foreground bg-surface-2' },
+  product: { label: 'Product', icon: Package, color: 'text-neutral-300 bg-surface-2' },
+  article: { label: 'Article', icon: Newspaper, color: 'text-neutral-300 bg-surface-2' },
   event: { label: 'Event', icon: CalendarDays, color: 'text-amber-400 bg-amber-500/15' },
 };
 
@@ -82,7 +82,7 @@ export default function PagesList() {
       {/* ─── HEADER ───────────────────────────────────────── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-2">
         <div>
-          <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-foreground">Pages & Content</h1>
+          <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground">Pages</h1>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="outline" className="gap-2 hidden sm:flex text-neutral-300 border-border-strong hover:bg-surface-2 hover:text-foreground">
@@ -92,8 +92,8 @@ export default function PagesList() {
             <Upload className="h-4 w-4" /> Import
           </Button>
           <Link href="/dashboard/pages/new">
-            <Button className="gap-2 shadow-md bg-brand text-brand-foreground hover:bg-brand-hover">
-              <Plus className="h-4 w-4" /> Add Content
+            <Button className="gap-2 shadow-md bg-brand text-black hover:bg-brand-hover">
+              <Plus className="h-4 w-4" /> Add content
             </Button>
           </Link>
         </div>
@@ -105,7 +105,7 @@ export default function PagesList() {
           type="button"
           onClick={() => setActiveType('all')}
           className={cn(
-            'rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors',
+            'rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors',
             activeType === 'all' ? 'bg-surface-2 text-foreground border border-border-strong' : 'bg-transparent border border-transparent text-neutral-400 hover:text-foreground hover:bg-surface-2/50'
           )}
         >
@@ -119,7 +119,7 @@ export default function PagesList() {
               type="button"
               onClick={() => setActiveType(type)}
               className={cn(
-                'flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors',
+                'flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors',
                 activeType === type ? 'bg-surface-2 text-foreground border border-border-strong' : 'bg-transparent border border-transparent text-neutral-400 hover:text-foreground hover:bg-surface-2/50'
               )}
             >
@@ -139,7 +139,7 @@ export default function PagesList() {
             <div className="relative max-w-sm w-full">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
               <Input
-                placeholder="Search content..."
+                placeholder="Search content"
                 className="pl-9 h-9 bg-surface border-border-strong focus-visible:ring-brand"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -153,14 +153,14 @@ export default function PagesList() {
 
         {/* Bulk Actions Toolbar (shows when items selected) */}
         {selectedIds.size > 0 && (
-          <div className="bg-brand/10 border-b border-border-strong px-4 py-2 flex items-center justify-between text-sm anim-fade-in">
+          <div className="bg-surface-2 border-b border-border-strong px-4 py-2 flex items-center justify-between text-sm anim-fade-in">
             <div className="flex items-center gap-3">
-              <span className="font-semibold text-brand-fg">{selectedIds.size} selected</span>
-              <Button variant="ghost" size="sm" className="h-7 text-xs text-brand-fg hover:bg-brand/20">Bulk edit</Button>
-              <Button variant="ghost" size="sm" className="h-7 text-xs text-brand-fg hover:bg-brand/20">Change status</Button>
+              <span className="font-semibold text-foreground">{selectedIds.size} selected</span>
+              <Button variant="ghost" size="sm" className="h-7 text-xs text-foreground hover:bg-surface-2">Bulk edit</Button>
+              <Button variant="ghost" size="sm" className="h-7 text-xs text-foreground hover:bg-surface-2">Change status</Button>
               <Button variant="ghost" size="sm" className="h-7 text-xs text-red-400 hover:bg-red-500/10 hover:text-red-300">Delete files</Button>
             </div>
-            <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-brand-fg" onClick={() => setSelectedIds(new Set())}>
+            <Button variant="ghost" size="sm" className="h-7 w-7 p-0 text-foreground" onClick={() => setSelectedIds(new Set())}>
               <Plus className="h-4 w-4 rotate-45" />
             </Button>
           </div>
@@ -174,7 +174,7 @@ export default function PagesList() {
                 <th className="px-4 py-3 w-12 text-center font-medium">
                   <button onClick={toggleSelectAll} className="text-neutral-500 hover:text-foreground transition-colors">
                     {selectedIds.size === filteredPages.length && filteredPages.length > 0 ? (
-                      <CheckSquare className="h-4 w-4 text-brand-fg" />
+                      <CheckSquare className="h-4 w-4 text-foreground" />
                     ) : (
                       <Square className="h-4 w-4" />
                     )}
@@ -208,13 +208,13 @@ export default function PagesList() {
                       key={page.id} 
                       className={cn(
                         "group transition-colors",
-                        isSelected ? "bg-surface-2/50 hover:bg-brand/10" : "hover:bg-surface-2/30"
+                        isSelected ? "bg-surface-2 hover:bg-surface-2" : "hover:bg-surface-2/30"
                       )}
                     >
                       <td className="px-4 py-3 text-center">
                         <button onClick={() => toggleSelect(page.id)} className="text-neutral-500 hover:text-foreground transition-colors">
                           {isSelected ? (
-                            <CheckSquare className="h-4 w-4 text-brand-fg" />
+                            <CheckSquare className="h-4 w-4 text-foreground" />
                           ) : (
                             <Square className="h-4 w-4" />
                           )}
@@ -222,7 +222,7 @@ export default function PagesList() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border/50 bg-surface-2 shadow-sm", meta.color)}>
+                          <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border/50 bg-surface-2 shadow-sm", meta.color)}>
                             <meta.icon className="h-3.5 w-3.5" />
                           </div>
                           <div>
@@ -242,7 +242,7 @@ export default function PagesList() {
                         <button
                           onClick={() => togglePublish(page.id, page.published)}
                           className={cn(
-                            'inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors',
+                            'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors',
                             page.published
                               ? 'bg-green-500/10 text-green-400 border border-green-500/20 hover:bg-green-500/20'
                               : 'bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500/20'
@@ -263,10 +263,10 @@ export default function PagesList() {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-40">
                             <DropdownMenuItem asChild>
-                              <Link href={`/dashboard/pages/${page.id}`}>Edit Metadata</Link>
+                              <Link href={`/dashboard/pages/${page.id}`}>Edit metadata</Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem asChild>
-                              <Link href={`/dashboard/builder/editor?page=${page.id}`}>Visual Editor</Link>
+                              <Link href={`/dashboard/builder/editor?page=${page.id}`}>Visual editor</Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem>Duplicate</DropdownMenuItem>
@@ -287,7 +287,7 @@ export default function PagesList() {
                     </p>
                     {!searchQuery && (
                       <Link href="/dashboard/pages/new">
-                        <Button className="bg-brand text-brand-foreground hover:bg-brand-hover">Add Content</Button>
+                        <Button className="bg-brand text-black hover:bg-brand-hover">Add content</Button>
                       </Link>
                     )}
                   </td>

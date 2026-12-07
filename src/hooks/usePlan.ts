@@ -31,9 +31,16 @@ export function usePlan() {
   // Real plan from the database (via session), default to starter
   const realPlan: Plan = isPlan(sessionPlan) ? sessionPlan : 'starter';
 
-  // Preview plan only applies for super_admins
+  // The plan actually in effect:
+  //  - super_admin previewing a tier  → that tier (see the product as a customer would)
+  //  - super_admin, not previewing     → 'agency' (internal operator, full product access)
+  //  - everyone else                   → their real plan
   const effectivePlan: Plan =
-    isSuperAdmin && isPlan(previewPlan) ? previewPlan : realPlan;
+    isSuperAdmin && isPlan(previewPlan)
+      ? previewPlan
+      : isSuperAdmin
+        ? 'agency'
+        : realPlan;
 
   const isPreviewing = isSuperAdmin && previewPlan !== null;
 

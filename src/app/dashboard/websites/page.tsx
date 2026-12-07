@@ -8,7 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { Globe, Paintbrush, Building2, ExternalLink, Lock, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { usePlan } from '@/hooks/usePlan';
@@ -76,7 +76,7 @@ export default function TenantWebsitesPage() {
     try {
       const pulse = createPulseClient(session?.accessToken);
       await pulse.createTenant({ name, slug, plan: planSelection });
-      toast.success('Website connected successfully!');
+      toast.success('Website connected');
       queryClient.invalidateQueries({ queryKey: ['tenants'] });
       setIsModalOpen(false);
       setName('');
@@ -93,8 +93,8 @@ export default function TenantWebsitesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-[19px] font-semibold tracking-[-0.01em] flex items-center gap-2">
-          <Building2 className="h-7 w-7 text-brand-fg" /> Tenant Websites
+        <h1 className="text-[32px] leading-tight font-medium tracking-tight flex items-center gap-3">
+          Tenant websites
         </h1>
         <p className="text-sm text-neutral-400 mt-1">
           Every website connected to this workspace — open it live or jump straight into editing.
@@ -113,16 +113,16 @@ export default function TenantWebsitesPage() {
             <Card key={t.id} className="group hover:border-brand/40 transition-colors">
               <CardContent className="p-5 space-y-4">
                 <div className="flex items-start justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/15 text-brand-fg">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-2 text-foreground">
                     <Globe className="h-5 w-5" />
                   </div>
                   <div className="flex items-center gap-1.5">
                     {isRecentInstall(t.createdAt) && (
-                      <span className="flex items-center gap-1 rounded-full bg-brand/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-fg">
+                      <span className="flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-0.5 text-[11px] font-semibold text-foreground">
                         <Sparkles className="h-2.5 w-2.5" /> New
                       </span>
                     )}
-                    <span className="rounded-full bg-green-500/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-green-400">
+                    <span className="rounded-full bg-green-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-green-400">
                       Live
                     </span>
                   </div>
@@ -172,29 +172,29 @@ export default function TenantWebsitesPage() {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="flex h-full min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border text-neutral-500 hover:border-brand/40 hover:text-brand-fg transition-colors"
+              className="flex h-full min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border text-neutral-500 hover:border-brand/40 hover:text-foreground transition-colors"
             >
               <Globe className="h-6 w-6" />
               <span className="text-sm font-medium">Connect another website</span>
-              <span className="text-[10px] text-brand-fg uppercase tracking-wider font-semibold">Admin Tool</span>
+              <span className="text-[11px] text-foreground font-semibold">Admin tool</span>
             </button>
           ) : (
             <button
               type="button"
-              className="flex h-full min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border text-neutral-500 hover:border-brand/40 hover:text-brand-fg transition-colors cursor-not-allowed"
+              className="flex h-full min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border text-neutral-500 hover:border-brand/40 hover:text-foreground transition-colors cursor-not-allowed"
               title={can('multisite') ? "Multi-site support is on the roadmap" : `Requires ${PLAN_LABEL[requiredPlan('multisite')]} plan`}
             >
               {can('multisite') ? (
                 <>
                   <Globe className="h-6 w-6" />
                   <span className="text-sm font-medium">Connect another website</span>
-                  <span className="text-[10px] uppercase tracking-wider">Coming soon</span>
+                  <span className="text-[11px]">Coming soon</span>
                 </>
               ) : (
                 <>
                   <Lock className="h-6 w-6 text-neutral-600 mb-1" />
                   <span className="text-sm font-medium text-neutral-400">Connect another website</span>
-                  <span className="rounded-full bg-neutral-800/80 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-500">
+                  <span className="rounded-full bg-neutral-800/80 px-2.5 py-0.5 text-[11px] font-semibold text-neutral-500">
                     {PLAN_LABEL[requiredPlan('multisite')]}
                   </span>
                 </>
@@ -207,9 +207,9 @@ export default function TenantWebsitesPage() {
       {/* Connection Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-card border border-border rounded-xl p-6 shadow-xl space-y-6">
+          <div className="w-full max-w-md bg-card border border-border rounded-xl p-6 shadow-lg space-y-6">
             <div>
-              <h3 className="text-xl font-bold text-foreground">Connect a New Website</h3>
+              <h3 className="text-xl font-semibold text-foreground">Connect a New Website</h3>
               <p className="text-sm text-muted-foreground mt-1">
                 Register a new tenant website on this CMS network.
               </p>
@@ -253,7 +253,7 @@ export default function TenantWebsitesPage() {
 
               <div className="space-y-2">
                 <Label className="text-xs font-semibold text-muted-foreground">
-                  Select Plan Tier
+                  Select plan tier
                 </Label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['starter', 'studio', 'agency'] as const).map((tier) => (
@@ -261,9 +261,9 @@ export default function TenantWebsitesPage() {
                       key={tier}
                       type="button"
                       onClick={() => setPlanSelection(tier)}
-                      className={`py-2 px-3 rounded-lg text-xs font-semibold border capitalize transition-colors ${
+                      className={`py-2 px-3 rounded-xl text-xs font-semibold border capitalize transition-colors ${
                         planSelection === tier
-                          ? 'bg-brand/20 border-brand text-brand-fg'
+                          ? 'bg-surface-2 border-brand text-foreground'
                           : 'bg-background border-border text-muted-foreground hover:border-neutral-500'
                       }`}
                     >
@@ -286,7 +286,7 @@ export default function TenantWebsitesPage() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-brand text-brand-foreground hover:bg-brand/90 font-semibold"
+                  className="bg-brand text-black hover:bg-brand/90 font-semibold"
                 >
                   {isSubmitting ? 'Creating...' : 'Connect Website'}
                 </Button>

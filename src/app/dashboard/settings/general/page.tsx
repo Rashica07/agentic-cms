@@ -6,11 +6,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Save } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 
 export default function GeneralSettingsPage() {
   const [values, setValues] = useState({
-    storeName: 'My Store',
+    storeName: 'OMNI Store',
     description: '',
     email: 'hello@example.com',
     timezone: 'UTC',
@@ -52,7 +52,7 @@ export default function GeneralSettingsPage() {
       {/* ─── STORE INFORMATION ────────────────────────────────────────────── */}
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="pb-4 border-b border-border/50">
-          <CardTitle className="text-lg font-semibold">Store Information</CardTitle>
+          <CardTitle className="text-lg font-semibold">Store information</CardTitle>
         </CardHeader>
         <CardContent className="pt-6 space-y-6">
           <div className="space-y-2">
@@ -76,7 +76,7 @@ export default function GeneralSettingsPage() {
             </div>
             <div className="space-y-2">
               <Label className="text-sm font-medium text-neutral-300">Store industry</Label>
-              <select className="flex h-10 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
+              <select className="flex h-10 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
                 <option>Fashion & Apparel</option>
                 <option>Electronics</option>
                 <option>Home & Garden</option>
@@ -91,7 +91,7 @@ export default function GeneralSettingsPage() {
               <select 
                 value={values.currency}
                 onChange={(e) => updateValue('currency', e.target.value)}
-                className="flex h-10 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none"
+                className="flex h-10 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none"
               >
                 <option value="USD">US Dollar (USD)</option>
                 <option value="EUR">Euro (EUR)</option>
@@ -103,7 +103,7 @@ export default function GeneralSettingsPage() {
               <select 
                 value={values.timezone}
                 onChange={(e) => updateValue('timezone', e.target.value)}
-                className="flex h-10 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none"
+                className="flex h-10 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none"
               >
                 <option value="UTC">UTC</option>
                 <option value="EST">Eastern Time (US & Canada)</option>
@@ -117,7 +117,7 @@ export default function GeneralSettingsPage() {
       {/* ─── STORE ADDRESS ────────────────────────────────────────────────── */}
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="pb-4 border-b border-border/50">
-          <CardTitle className="text-lg font-semibold">Store Address</CardTitle>
+          <CardTitle className="text-lg font-semibold">Store address</CardTitle>
           <p className="text-sm text-neutral-400 mt-1">This address will appear on your invoices.</p>
         </CardHeader>
         <CardContent className="pt-6 space-y-6">
@@ -127,7 +127,7 @@ export default function GeneralSettingsPage() {
               <select 
                 value={values.country}
                 onChange={(e) => updateValue('country', e.target.value)}
-                className="flex h-10 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none"
+                className="flex h-10 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none"
               >
                 <option value="US">United States</option>
                 <option value="GB">United Kingdom</option>
@@ -186,7 +186,7 @@ export default function GeneralSettingsPage() {
       {/* ─── DANGER ZONE ──────────────────────────────────────────────────── */}
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="pb-4 border-b border-border/50">
-          <CardTitle className="text-lg font-semibold text-red-400">Store Status</CardTitle>
+          <CardTitle className="text-lg font-semibold text-red-400">Store status</CardTitle>
         </CardHeader>
         <CardContent className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -202,15 +202,15 @@ export default function GeneralSettingsPage() {
       {/* ─── FLOATING SAVE BAR ────────────────────────────────────────────── */}
       {hasUnsavedChanges && (
         <div className="fixed bottom-6 left-1/2 md:left-[calc(50%+110px)] -translate-x-1/2 z-50 w-full max-w-2xl px-4 anim-fade-up">
-          <div className="bg-card flex items-center justify-between rounded-xl p-3 pl-6 pr-3 shadow-2xl border border-border">
+          <div className="bg-card flex items-center justify-between rounded-xl p-3 pl-6 pr-3 shadow-lg border border-border">
             <span className="text-sm font-medium text-foreground flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-brand animate-pulse" /> Unsaved changes
+              <span className="h-2 w-2 rounded-full bg-brand" /> Unsaved changes
             </span>
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="sm" className="hover:bg-muted text-muted-foreground" onClick={handleDiscard}>
                 Discard
               </Button>
-              <Button size="sm" className="gap-2 bg-brand text-brand-foreground hover:bg-brand-hover" onClick={handleSave} disabled={saving}>
+              <Button size="sm" className="gap-2 bg-brand text-black hover:bg-brand-hover" onClick={handleSave} disabled={saving}>
                 <Save className="h-4 w-4" /> Save
               </Button>
             </div>

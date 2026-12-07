@@ -11,7 +11,7 @@ import {
   ArrowLeft, Loader2, Send, CalendarClock, Trash2, Users2, Save,
   AlertTriangle, CheckCircle2, XCircle, Eye, Code2, FileText, X,
 } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import {
   useCampaign, useCampaignMutations, useAudiencePreview, useEmailTemplates,
@@ -104,8 +104,8 @@ export default function CampaignPage() {
           <Link href="/dashboard/email" className="text-neutral-400 hover:text-foreground"><ArrowLeft className="h-5 w-5" /></Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-foreground">{campaign.name}</h1>
-              <span className={cn('rounded px-1.5 py-0.5 text-[9px] font-bold uppercase', CAMPAIGN_STATUS_TONE[campaign.status])}>
+              <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground">{campaign.name}</h1>
+              <span className={cn('rounded px-1.5 py-0.5 text-[11px] font-semibold ', CAMPAIGN_STATUS_TONE[campaign.status])}>
                 {campaign.status}
               </span>
             </div>
@@ -138,7 +138,7 @@ export default function CampaignPage() {
       </div>
 
       {campaign.status === 'failed' && campaign.lastError && (
-        <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/5 p-3 text-sm text-red-300">
+        <div className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/5 p-3 text-sm text-red-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
             <p className="font-medium">Last send failed</p>
@@ -194,8 +194,8 @@ export default function CampaignPage() {
             </CardHeader>
             <CardContent className="p-4">
               {preview ? (
-                <div className="min-h-[380px] rounded-lg border border-border bg-white">
-                  <iframe title="Email preview" srcDoc={form.html} sandbox="" className="h-[380px] w-full rounded-lg" />
+                <div className="min-h-[380px] rounded-xl border border-border bg-white">
+                  <iframe title="Email preview" srcDoc={form.html} sandbox="" className="h-[380px] w-full rounded-xl" />
                 </div>
               ) : (
                 <textarea
@@ -204,7 +204,7 @@ export default function CampaignPage() {
                   onChange={(e) => { setForm({ ...form, html: e.target.value }); setDirty(true); }}
                   placeholder="<h1>Hello!</h1>\n<p>Write your email HTML here…</p>"
                   spellCheck={false}
-                  className="min-h-[380px] w-full resize-y rounded-lg border border-border bg-surface-2 p-3 font-mono text-xs text-neutral-200 outline-none focus:border-brand/50 disabled:opacity-60"
+                  className="min-h-[380px] w-full resize-y rounded-xl border border-border bg-surface-2 p-3 font-mono text-xs text-neutral-200 outline-none focus:border-brand/50 disabled:opacity-60"
                 />
               )}
               <p className="mt-2 text-[11px] text-neutral-500">
@@ -219,7 +219,7 @@ export default function CampaignPage() {
           <Card className="bg-surface border-border">
             <CardHeader className="p-4 pb-2">
               <CardTitle className="flex items-center gap-2 text-sm text-neutral-300">
-                <Users2 className="h-4 w-4 text-brand-fg" /> Audience
+                <Users2 className="h-4 w-4 text-foreground" /> Audience
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 p-4 pt-0">
@@ -235,7 +235,7 @@ export default function CampaignPage() {
                         setDirty(true);
                       }}
                       className={cn(
-                        'rounded-md px-2 py-1 text-[11px] font-medium capitalize transition-colors disabled:opacity-60',
+                        'rounded-lg px-2 py-1 text-[11px] font-medium capitalize transition-colors disabled:opacity-60',
                         (audience.stage ?? 'all') === s ? 'bg-brand text-foreground' : 'bg-surface-2 text-neutral-400 hover:text-neutral-200',
                       )}
                     >
@@ -252,12 +252,12 @@ export default function CampaignPage() {
                   className="bg-surface-2 text-sm" />
               </div>
 
-              <div className="rounded-lg border border-border bg-surface-2/50 p-3 text-center">
+              <div className="rounded-xl border border-border bg-surface-2/50 p-3 text-center">
                 {audiencePreview.isLoading ? (
                   <Loader2 className="mx-auto h-4 w-4 animate-spin text-neutral-500" />
                 ) : (
                   <>
-                    <p className="text-xl font-bold text-foreground">{audiencePreview.data?.total ?? 0}</p>
+                    <p className="text-xl font-semibold text-foreground">{audiencePreview.data?.total ?? 0}</p>
                     <p className="text-[11px] text-neutral-500">subscribed contacts will receive this</p>
                   </>
                 )}
@@ -333,9 +333,9 @@ export default function CampaignPage() {
 
 function Stat({ label, value, tone }: { label: string; value: number; tone?: string }) {
   return (
-    <div className="rounded-lg border border-border bg-surface-2/50 p-2">
-      <p className={cn('text-lg font-bold text-foreground', tone)}>{value}</p>
-      <p className="text-[10px] text-neutral-500">{label}</p>
+    <div className="rounded-xl border border-border bg-surface-2/50 p-2">
+      <p className={cn('text-lg font-semibold text-foreground', tone)}>{value}</p>
+      <p className="text-[11px] text-neutral-500">{label}</p>
     </div>
   );
 }
@@ -350,7 +350,7 @@ function ScheduleModal({ onClose, onSchedule, pending }: {
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-sm space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-2xl">
+      <div className="relative w-full max-w-sm space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-lg">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold text-foreground">Schedule send</h3>
           <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={onClose}><X className="h-4 w-4" /></Button>
@@ -383,7 +383,7 @@ function TemplatePickerModal({ onClose, onPick }: {
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-md space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-2xl">
+      <div className="relative w-full max-w-md space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-lg">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold text-foreground">Apply a template</h3>
           <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={onClose}><X className="h-4 w-4" /></Button>
@@ -398,7 +398,7 @@ function TemplatePickerModal({ onClose, onPick }: {
               <button
                 key={t.id}
                 onClick={() => onPick(t)}
-                className="w-full rounded-lg border border-border bg-surface-2/50 p-3 text-left transition-colors hover:border-brand/40"
+                className="w-full rounded-xl border border-border bg-surface-2/50 p-3 text-left transition-colors hover:border-brand/40"
               >
                 <p className="text-sm font-medium text-foreground">{t.name}</p>
                 {t.subject && <p className="mt-0.5 truncate text-[11px] text-neutral-500">{t.subject}</p>}

@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -65,7 +65,7 @@ function LoginForm() {
       // A fresh login must never inherit the previous user's active tenant
       // (the store is persisted in localStorage on this browser).
       resetTenant();
-      toast.success('Welcome back!');
+      toast.success('Signed in');
       router.push('/dashboard');
       router.refresh();
     } catch (error) {
@@ -89,7 +89,7 @@ function LoginForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl">Log In</CardTitle>
+        <CardTitle className="text-2xl">Log in</CardTitle>
         <CardDescription>Enter your credentials to access your dashboard.</CardDescription>
       </CardHeader>
       <CardContent>
@@ -102,7 +102,7 @@ function LoginForm() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="password">Password</Label>
-              <Link href="/forgot-password" className="text-xs text-brand-fg hover:underline">
+              <Link href="/forgot-password" className="text-xs text-brand hover:underline">
                 Forgot password?
               </Link>
             </div>
@@ -110,14 +110,14 @@ function LoginForm() {
             {errors.password && <p className="text-xs text-red-500">{errors.password.message}</p>}
           </div>
           <Button type="submit" className="w-full" isLoading={isLoading}>
-            Log In
+            Log in
           </Button>
         </form>
       </CardContent>
       <CardFooter className="flex justify-center border-t border-border pt-4">
         <p className="text-sm text-neutral-400">
           Don't have a tenant yet?{' '}
-          <Link href="/register" className="text-brand-fg hover:underline">
+          <Link href="/register" className="text-brand hover:underline">
             Register your business
           </Link>
         </p>
