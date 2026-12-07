@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 
 const STEPS = [
   { id: 'store', title: 'Store details', icon: Store },
-  { id: 'location', title: 'Location & Currency', icon: MapPin },
+  { id: 'location', title: 'Location and currency', icon: MapPin },
   { id: 'products', title: 'First Product', icon: FileText },
   { id: 'theme', title: 'Choose Theme', icon: Palette },
 ];
@@ -44,7 +44,7 @@ export default function SetupWizard() {
         <div className="h-24 w-24 rounded-full bg-green-500/20 flex items-center justify-center mb-8">
           <CheckCircle2 className="h-12 w-12 text-green-500" />
         </div>
-        <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-foreground mb-4">Your store is ready!</h1>
+        <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground mb-4">Your store is ready</h1>
         <p className="text-neutral-400 max-w-md text-center mb-10">
           We've set up your workspace. You can always change these settings later in your dashboard.
         </p>
@@ -63,12 +63,12 @@ export default function SetupWizard() {
             <p className="text-xs text-neutral-400">Configure your gateway</p>
           </Link>
           <Link href="/dashboard/builder" className="block p-4 rounded-xl border border-border bg-surface hover:bg-surface-2 transition-colors">
-            <h3 className="font-semibold text-foreground mb-1">Visual Editor</h3>
+            <h3 className="font-semibold text-foreground mb-1">Visual editor</h3>
             <p className="text-xs text-neutral-400">Design your storefront</p>
           </Link>
         </div>
 
-        <Button size="lg" onClick={handleComplete} className="bg-brand text-brand-foreground hover:bg-brand-hover px-12">
+        <Button size="lg" onClick={handleComplete} className="bg-brand text-black hover:bg-brand-hover px-12">
           Go to Dashboard
         </Button>
       </div>
@@ -81,7 +81,7 @@ export default function SetupWizard() {
       {/* ─── LEFT SIDEBAR (Progress) ────────────────────────────────────────── */}
       <div className="md:w-64 shrink-0 space-y-6">
         <div>
-          <h2 className="text-xl font-bold text-foreground">Setup Guide</h2>
+          <h2 className="text-xl font-semibold text-foreground">Setup guide</h2>
           <p className="text-sm text-neutral-400 mt-1">~5 minutes remaining</p>
         </div>
         
@@ -92,8 +92,8 @@ export default function SetupWizard() {
             
             return (
               <div key={step.id} className={cn("flex items-center gap-3 transition-colors", isActive ? "text-foreground" : isCompleted ? "text-neutral-500" : "text-neutral-600")}>
-                <div className={cn("flex items-center justify-center h-6 w-6 rounded-full border text-xs font-bold", 
-                  isCompleted ? "bg-brand border-brand text-brand-foreground" : isActive ? "border-brand text-brand-fg" : "border-neutral-700 text-neutral-600"
+                <div className={cn("flex items-center justify-center h-6 w-6 rounded-full border text-xs font-semibold", 
+                  isCompleted ? "bg-brand border-brand text-black" : isActive ? "border-brand text-foreground" : "border-neutral-700 text-neutral-600"
                 )}>
                   {isCompleted ? <CheckCircle2 className="h-3 w-3" /> : idx + 1}
                 </div>
@@ -112,11 +112,11 @@ export default function SetupWizard() {
 
       {/* ─── MAIN CONTENT WIZARD ────────────────────────────────────────────── */}
       <div className="flex-1">
-        <Card className="bg-surface border-border-strong shadow-xl overflow-hidden anim-fade-in relative min-h-[500px] flex flex-col">
+        <Card className="bg-surface border-border-strong shadow-lg overflow-hidden anim-fade-in relative min-h-[500px] flex flex-col">
           
           {/* Progress Bar */}
           <div className="h-1 w-full bg-muted absolute top-0 left-0">
-            <div className="h-full bg-brand transition-all duration-500" style={{ width: `${((currentStep) / STEPS.length) * 100}%` }} />
+            <div className="h-full bg-brand transition-[color,background-color,border-color,opacity,transform] duration-500" style={{ width: `${((currentStep) / STEPS.length) * 100}%` }} />
           </div>
 
           <CardContent className="p-8 sm:p-12 flex-1 flex flex-col">
@@ -125,7 +125,7 @@ export default function SetupWizard() {
             {currentStep === 0 && (
               <div className="space-y-8 anim-fade-up flex-1">
                 <div className="space-y-2">
-                  <h2 className="text-2xl font-bold text-foreground">Let's set up your store</h2>
+                  <h2 className="text-2xl font-semibold text-foreground">Let's set up your store</h2>
                   <p className="text-neutral-400">Tell us a bit about your business so we can configure your workspace.</p>
                 </div>
                 
@@ -136,12 +136,12 @@ export default function SetupWizard() {
                   </div>
                   <div className="space-y-2">
                     <Label className="text-neutral-300">Industry / Niche</Label>
-                    <select className="flex h-11 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
+                    <select className="flex h-11 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
                       <option>Fashion & Apparel</option>
                       <option>Electronics</option>
                       <option>Health & Beauty</option>
                       <option>Home & Garden</option>
-                      <option>Digital Products</option>
+                      <option>Digital products</option>
                       <option>Other</option>
                     </select>
                   </div>
@@ -153,14 +153,14 @@ export default function SetupWizard() {
             {currentStep === 1 && (
               <div className="space-y-8 anim-fade-up flex-1">
                 <div className="space-y-2">
-                  <h2 className="text-2xl font-bold text-foreground">Where are you located?</h2>
+                  <h2 className="text-2xl font-semibold text-foreground">Where are you located?</h2>
                   <p className="text-neutral-400">This helps us set your default currency, shipping rates, and tax calculations.</p>
                 </div>
                 
                 <div className="space-y-5">
                   <div className="space-y-2">
                     <Label className="text-neutral-300">Country / Region</Label>
-                    <select className="flex h-11 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
+                    <select className="flex h-11 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
                       <option>United States</option>
                       <option>United Kingdom</option>
                       <option>Albania</option>
@@ -171,7 +171,7 @@ export default function SetupWizard() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label className="text-neutral-300">Currency</Label>
-                      <select className="flex h-11 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
+                      <select className="flex h-11 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
                         <option>USD ($)</option>
                         <option>EUR (€)</option>
                         <option>GBP (£)</option>
@@ -180,7 +180,7 @@ export default function SetupWizard() {
                     </div>
                     <div className="space-y-2">
                       <Label className="text-neutral-300">Timezone</Label>
-                      <select className="flex h-11 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
+                      <select className="flex h-11 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none">
                         <option>UTC-5 (EST)</option>
                         <option>UTC+0 (GMT)</option>
                         <option>UTC+1 (CET)</option>
@@ -195,16 +195,16 @@ export default function SetupWizard() {
             {currentStep === 2 && (
               <div className="space-y-8 anim-fade-up flex-1">
                 <div className="space-y-2 text-center">
-                  <div className="h-16 w-16 bg-surface-2 rounded-2xl border border-border-strong flex items-center justify-center mx-auto mb-6 shadow-xl">
-                    <Package className="h-8 w-8 text-brand-fg" />
+                  <div className="h-16 w-16 bg-surface-2 rounded-2xl border border-border-strong flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <Package className="h-8 w-8 text-foreground" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">Add your first product</h2>
+                  <h2 className="text-2xl font-semibold text-foreground">Add your first product</h2>
                   <p className="text-neutral-400 max-w-sm mx-auto">Get your store started by adding a product to sell, or import your existing catalog.</p>
                 </div>
                 
                 <div className="grid sm:grid-cols-2 gap-4 mt-8">
                   <div className="rounded-xl border border-border-strong bg-surface-2 p-6 flex flex-col items-center text-center gap-4 hover:border-brand/50 transition-colors cursor-pointer group">
-                    <div className="h-12 w-12 rounded-full bg-brand/10 text-brand-fg flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div className="h-12 w-12 rounded-full bg-surface-2 text-foreground flex items-center justify-center transition-transform">
                       <Plus className="h-6 w-6" />
                     </div>
                     <div>
@@ -214,7 +214,7 @@ export default function SetupWizard() {
                   </div>
                   
                   <div className="rounded-xl border border-border-strong bg-surface-2 p-6 flex flex-col items-center text-center gap-4 hover:border-brand/50 transition-colors cursor-pointer group">
-                    <div className="h-12 w-12 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div className="h-12 w-12 rounded-full bg-surface-2 text-neutral-300 flex items-center justify-center transition-transform">
                       <Upload className="h-6 w-6" />
                     </div>
                     <div>
@@ -236,14 +236,14 @@ export default function SetupWizard() {
             {currentStep === 3 && (
               <div className="space-y-6 anim-fade-up flex-1">
                 <div className="space-y-2">
-                  <h2 className="text-2xl font-bold text-foreground">Choose a starting theme</h2>
+                  <h2 className="text-2xl font-semibold text-foreground">Choose a starting theme</h2>
                   <p className="text-neutral-400">You can always customize it later in the Visual Editor.</p>
                 </div>
                 
                 <div className="grid sm:grid-cols-2 gap-4">
                   {/* Theme 1 */}
                   <div className="rounded-xl border-2 border-brand overflow-hidden relative cursor-pointer">
-                    <div className="absolute top-2 right-2 bg-brand text-brand-foreground text-[10px] font-bold px-2 py-0.5 rounded-full z-10">Selected</div>
+                    <div className="absolute top-2 right-2 bg-brand text-black text-[11px] font-semibold px-2 py-0.5 rounded-full z-10">Selected</div>
                     <div className="h-32 bg-neutral-800 w-full relative">
                       {/* Abstract theme representation */}
                       <div className="absolute inset-0 p-4 flex flex-col gap-2">
@@ -282,7 +282,7 @@ export default function SetupWizard() {
               <Button variant="ghost" className="text-neutral-400 hover:text-foreground" onClick={handleBack} disabled={currentStep === 0}>
                 <ArrowLeft className="h-4 w-4 mr-2" /> Back
               </Button>
-              <Button className="bg-brand text-brand-foreground hover:bg-brand-hover px-8" onClick={handleNext}>
+              <Button className="bg-brand text-black hover:bg-brand-hover px-8" onClick={handleNext}>
                 {currentStep === STEPS.length - 1 ? 'Finish Setup' : 'Next'} <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
             </div>

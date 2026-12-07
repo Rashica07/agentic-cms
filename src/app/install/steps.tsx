@@ -33,8 +33,8 @@ export function StepIndicator({ current }: { current: number }) {
               <div
                 className={cn(
                   'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors',
-                  isComplete && 'border-brand bg-brand text-brand-foreground',
-                  isActive && !isComplete && 'border-brand text-brand-fg',
+                  isComplete && 'border-brand bg-brand text-black',
+                  isActive && !isComplete && 'border-brand text-brand',
                   !isActive && !isComplete && 'border-border text-neutral-500'
                 )}
               >
@@ -87,9 +87,9 @@ export function WelcomeStep({
   return (
     <div className="space-y-5">
       <div className="space-y-1.5">
-        <h2 className="text-lg font-semibold text-white">Welcome to OMNI</h2>
+        <h2 className="text-lg font-semibold text-white">Welcome to OMNI Pulse</h2>
         <p className="text-sm text-neutral-400">
-          This wizard sets up your OMNI installation: it verifies your environment, creates
+          This wizard sets up your OMNI Pulse installation: it verifies your environment, creates
           your administrator account, and configures your first website. It only takes a few
           minutes.
         </p>
@@ -103,7 +103,7 @@ export function WelcomeStep({
       )}
 
       {!loading && error && (
-        <div className="space-y-3 rounded-md border border-red-900/50 bg-red-950/30 p-4">
+        <div className="space-y-3 rounded-lg border border-red-900/50 bg-red-950/30 p-4">
           <p className="text-sm text-red-400">{error}</p>
           <Button type="button" variant="outline" size="sm" onClick={onRetry}>
             <RefreshCw className="mr-2 h-3.5 w-3.5" />
@@ -113,8 +113,8 @@ export function WelcomeStep({
       )}
 
       {!loading && !error && status && (
-        <div className="space-y-3 rounded-md border border-border bg-surface-2 p-4">
-          <h3 className="text-xs font-medium uppercase tracking-wide text-neutral-500">Requirements</h3>
+        <div className="space-y-3 rounded-lg border border-border bg-surface-2 p-4">
+          <h3 className="text-xs font-medium text-neutral-500">Requirements</h3>
           <dl className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
               <dt className="text-neutral-400">Node.js version</dt>
@@ -137,11 +137,11 @@ export function WelcomeStep({
   );
 }
 
-const LICENSE_TEXT = `OMNI is provided for use in configuring and operating your own
+const LICENSE_TEXT = `OMNI Pulse is provided for use in configuring and operating your own
 instance of the platform. By continuing, you agree to use this software in
 accordance with your organization's license agreement, to keep administrator
 credentials confidential, and to comply with applicable data protection laws
-for any content you manage through this installation. OMNI is provided
+for any content you manage through this installation. OMNI Pulse is provided
 without warranty of any kind, express or implied.`;
 
 export function LicenseStep({
@@ -154,10 +154,10 @@ export function LicenseStep({
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <h2 className="text-lg font-semibold text-white">License Agreement</h2>
+        <h2 className="text-lg font-semibold text-white">License agreement</h2>
         <p className="text-sm text-neutral-400">Please read and accept the terms below to continue.</p>
       </div>
-      <div className="max-h-48 overflow-y-auto rounded-md border border-border bg-surface-2 p-4 text-sm leading-relaxed whitespace-pre-line text-neutral-300">
+      <div className="max-h-48 overflow-y-auto rounded-lg border border-border bg-surface-2 p-4 text-sm leading-relaxed whitespace-pre-line text-neutral-300">
         {LICENSE_TEXT}
       </div>
       <div className="flex items-center gap-2">
@@ -190,11 +190,11 @@ export function DatabaseStep({
       <div className="space-y-1.5">
         <h2 className="text-lg font-semibold text-white">Database</h2>
         <p className="text-sm text-neutral-400">
-          OMNI needs a reachable database before it can install. Verify the connection below.
+          OMNI Pulse needs a reachable database before it can install. Verify the connection below.
         </p>
       </div>
 
-      <div className="flex items-center justify-between rounded-md border border-border bg-surface-2 p-4">
+      <div className="flex items-center justify-between rounded-lg border border-border bg-surface-2 p-4">
         <div>
           <p className="text-sm font-medium text-white">Connection status</p>
           <p className="text-xs text-neutral-500">
@@ -237,13 +237,13 @@ export function AdminStep({
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <h2 className="text-lg font-semibold text-white">Administrator Account</h2>
-        <p className="text-sm text-neutral-400">This account will have full access to manage OMNI.</p>
+        <h2 className="text-lg font-semibold text-white">Administrator account</h2>
+        <p className="text-sm text-neutral-400">This account will have full access to manage OMNI Pulse.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="firstName">First Name</Label>
+          <Label htmlFor="firstName">First name</Label>
           <Input
             id="firstName"
             placeholder="Jane"
@@ -253,7 +253,7 @@ export function AdminStep({
           {errors.firstName && <p className="text-xs text-red-500">{errors.firstName}</p>}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="lastName">Last Name</Label>
+          <Label htmlFor="lastName">Last name</Label>
           <Input
             id="lastName"
             placeholder="Doe"
@@ -300,7 +300,7 @@ export function AdminStep({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="admin-confirm-password">Confirm Password</Label>
+        <Label htmlFor="admin-confirm-password">Confirm password</Label>
         <Input
           id="admin-confirm-password"
           type="password"
@@ -331,12 +331,12 @@ export function WebsiteStep({
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <h2 className="text-lg font-semibold text-white">Your Website</h2>
-        <p className="text-sm text-neutral-400">Set up the first tenant workspace OMNI will manage.</p>
+        <h2 className="text-lg font-semibold text-white">Your website</h2>
+        <p className="text-sm text-neutral-400">Set up the first tenant workspace OMNI Pulse will manage.</p>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="siteName">Site Name</Label>
+        <Label htmlFor="siteName">Site name</Label>
         <Input
           id="siteName"
           placeholder="Acme Corp"
@@ -347,7 +347,7 @@ export function WebsiteStep({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="tenantSlug">Tenant Slug</Label>
+        <Label htmlFor="tenantSlug">Tenant slug</Label>
         <Input
           id="tenantSlug"
           placeholder="acme-corp"
@@ -359,12 +359,12 @@ export function WebsiteStep({
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="defaultLanguage">Default Language</Label>
+        <Label htmlFor="defaultLanguage">Default language</Label>
         <select
           id="defaultLanguage"
           value={value.defaultLanguage}
           onChange={(e) => onChange({ defaultLanguage: e.target.value as SupportedLanguage })}
-          className="flex h-9 w-full rounded-md border border-border bg-surface-2 px-3 py-1 text-sm text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="flex h-9 w-full rounded-lg border border-border bg-surface-2 px-3 py-1 text-sm text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
           {LANGUAGE_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -408,7 +408,7 @@ export function InstallStep({
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <h2 className="text-lg font-semibold text-white">Installing OMNI</h2>
+        <h2 className="text-lg font-semibold text-white">Installing OMNI Pulse</h2>
         <p className="text-sm text-neutral-400">
           {phase === 'success'
             ? 'Installation complete.'
@@ -419,7 +419,7 @@ export function InstallStep({
       </div>
 
       {showChecklist && (
-        <ul className="space-y-2 rounded-md border border-border bg-surface-2 p-4">
+        <ul className="space-y-2 rounded-lg border border-border bg-surface-2 p-4">
           {visibleSteps.length === 0 && (
             <li className="flex items-center gap-2 text-sm text-neutral-400">
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -439,13 +439,13 @@ export function InstallStep({
       )}
 
       {phase === 'networkError' && (
-        <div className="rounded-md border border-red-900/50 bg-red-950/30 p-4">
+        <div className="rounded-lg border border-red-900/50 bg-red-950/30 p-4">
           <p className="text-sm text-red-400">{errorMessage}</p>
         </div>
       )}
 
       {phase === 'failed' && (
-        <div className="rounded-md border border-red-900/50 bg-red-950/30 p-4">
+        <div className="rounded-lg border border-red-900/50 bg-red-950/30 p-4">
           <p className="text-sm text-red-400">
             {errorMessage || 'One or more steps failed. Review the details above and retry.'}
           </p>

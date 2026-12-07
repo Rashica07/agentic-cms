@@ -6,7 +6,6 @@ import { useQuery } from '@tanstack/react-query';
 import { createPulseClient } from '@/lib/novus-pulse-client';
 import { useUIStore } from '@/store/useStore';
 import { PlanGate } from '@/components/plan-gate';
-import { FigureStrip } from '@/components/omni/traffic-chart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -49,15 +48,34 @@ const DEVICE_ICONS: Record<string, React.ElementType> = {
 };
 
 const BAR_COLORS = [
-  'bg-brand',
-  'bg-emerald-500',
-  'bg-violet-500',
-  'bg-sky-500',
-  'bg-rose-500',
-  'bg-amber-500',
+  'bg-[#6cb4f0]',
+  'bg-neutral-400',
+  'bg-neutral-500',
+  'bg-neutral-600',
+  'bg-neutral-700',
+  'bg-neutral-800',
 ];
 
 // ── Component ────────────────────────────────────────────
+
+/**
+ * A real period-over-period trend from the daily series: second half vs
+ * first half. Returns null when there isn't enough data to be meaningful,
+ * so the card just shows the number with no badge.
+ */
+function computeTrend(
+  daily: { views: number }[] | undefined,
+): { trend: string; trendUp: boolean } | null {
+  if (!daily || daily.length < 4) return null;
+  const mid = Math.floor(daily.length / 2);
+  const first = daily.slice(0, mid).reduce((s, d) => s + d.views, 0);
+  const second = daily.slice(mid).reduce((s, d) => s + d.views, 0);
+  if (first === 0 && second === 0) return null;
+  if (first === 0) return { trend: 'new', trendUp: true };
+  const pct = Math.round(((second - first) / first) * 100);
+  if (pct === 0) return null;
+  return { trend: `${pct > 0 ? '+' : ''}${pct}%`, trendUp: pct > 0 };
+}
 
 export default function AnalyticsPage() {
   const { data: session } = useSession();
@@ -81,8 +99,8 @@ export default function AnalyticsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-[19px] font-semibold tracking-[-0.01em] flex items-center gap-2">
-              <BarChart3 className="h-7 w-7 text-brand-fg" /> Analytics & Reports
+            <h1 className="text-[32px] leading-tight font-medium tracking-tight flex items-center gap-3">
+              Analytics
             </h1>
             <p className="text-sm text-neutral-400 mt-2">
               Track your website traffic and visitor behavior in real-time.
@@ -95,12 +113,12 @@ export default function AnalyticsPage() {
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "text-sm px-5 py-1.5 rounded-lg font-medium transition-all",
-                  range === d ? "bg-surface-3 text-foreground" : "text-neutral-400 hover:text-foreground hover:bg-neutral-800"
+                  "text-sm px-5 py-1.5 rounded-xl font-medium transition-[color,background-color,border-color,opacity,transform]",
+                  range === d ? "bg-white text-black shadow-sm" : "text-neutral-400 hover:text-foreground hover:bg-neutral-800"
                 )}
                 onClick={() => setRange(d)}
               >
-                {d} Days
+                {d} days
               </Button>
             ))}
           </div>
@@ -117,20 +135,61 @@ export default function AnalyticsPage() {
           </div>
         ) : (
           <>
-            {/* Key figures — computed only from the API response; no invented trends. */}
-            <FigureStrip
-              items={[
-                { label: 'Total views', value: formatNum(stats?.totalViews ?? 0), hint: `last ${range} days` },
-                { label: 'Unique visitors', value: formatNum(stats?.uniqueVisitors ?? 0), hint: 'distinct visitor ids' },
-                { label: 'Avg. daily views', value: formatNum(stats?.dailyViews?.length ? Math.round(stats.dailyViews.reduce((s: number, d: any) => s + d.views, 0) / stats.dailyViews.length) : 0), hint: 'per day in range' },
-                { label: 'Top referrer', value: <span className="text-[17px]">{stats?.referrers?.[0]?.referrer ?? 'direct'}</span>, hint: `${formatNum(stats?.referrers?.[0]?.count ?? 0)} visits` },
-              ]}
-            />
+            {/* Stat Cards */}
+            <div className="grid gap-2 rounded-3xl bg-surface-2 p-2 sm:grid-cols-2 lg:grid-cols-4 anim-fade-up stagger-1">
+              <StatCard
+                icon={Eye}
+                label="Total views"
+                value={formatNum(stats?.totalViews ?? 0)}
+                hint="Page views in the period"
+                trend={computeTrend(stats?.dailyViews)?.trend}
+                trendUp={computeTrend(stats?.dailyViews)?.trendUp}
+                accent="text-foreground"
+                accentBg="bg-surface-2"
+                accentBorder="border-border-strong"
+              />
+              <StatCard
+                icon={Users}
+                label="Unique visitors"
+                value={formatNum(stats?.uniqueVisitors ?? 0)}
+                hint="Unique sessions"
+                accent="text-emerald-400"
+                accentBg="bg-emerald-500/10"
+                accentBorder="border-emerald-500/20"
+              />
+              <StatCard
+                icon={MousePointerClick}
+                label="Top referrer"
+                value={stats?.referrers?.[0]?.referrer ?? 'Direct'}
+                hint={`${formatNum(stats?.referrers?.[0]?.count ?? 0)} visits`}
+                accent="text-neutral-300"
+                accentBg="bg-surface-2"
+                accentBorder="border-border-strong"
+              />
+              <StatCard
+                icon={TrendingUp}
+                label="Average daily views"
+                value={formatNum(
+                  stats?.dailyViews?.length
+                    ? Math.round(
+                        stats.dailyViews.reduce((s: number, d: any) => s + d.views, 0) /
+                          stats.dailyViews.length,
+                      )
+                    : 0,
+                )}
+                hint="Per day, in the period"
+                trend={computeTrend(stats?.dailyViews)?.trend}
+                trendUp={computeTrend(stats?.dailyViews)?.trendUp}
+                accent="text-neutral-300"
+                accentBg="bg-surface-2"
+                accentBorder="border-border-strong"
+              />
+            </div>
 
             {/* Daily Views Area Chart */}
             <Card className="np-surface overflow-hidden anim-fade-up stagger-2">
-              <CardHeader className="bg-surface-2/30 border-b border-border/50 pb-5">
-                <CardTitle className="text-xl">Traffic Overview</CardTitle>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-xl">Traffic overview</CardTitle>
               </CardHeader>
               <CardContent className="pt-8 pb-4 pl-0">
                 {stats?.dailyViews?.length > 0 ? (
@@ -139,25 +198,25 @@ export default function AnalyticsPage() {
                       <AreaChart data={stats.dailyViews} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <defs>
                           <linearGradient id="colorViews" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="var(--brand-orange)" stopOpacity={0.4}/>
-                            <stop offset="95%" stopColor="var(--brand-orange)" stopOpacity={0}/>
+                            <stop offset="5%" stopColor="#6cb4f0" stopOpacity={0.14}/>
+                            <stop offset="95%" stopColor="#6cb4f0" stopOpacity={0.14}/>
                           </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(128,128,138,0.18)" />
                         <XAxis 
                           dataKey="date" 
                           tickFormatter={(val) => {
                             const date = new Date(val);
                             return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
                           }}
-                          stroke="rgba(255,255,255,0.4)" 
+                          stroke="#8a8a93" 
                           fontSize={12} 
                           tickLine={false}
                           axisLine={false}
                           dy={10}
                         />
                         <YAxis 
-                          stroke="rgba(255,255,255,0.4)" 
+                          stroke="#8a8a93" 
                           fontSize={12} 
                           tickLine={false}
                           axisLine={false}
@@ -168,7 +227,7 @@ export default function AnalyticsPage() {
                         <Area 
                           type="monotone" 
                           dataKey="views" 
-                          stroke="var(--brand-orange)" 
+                          stroke="#6cb4f0" 
                           strokeWidth={3}
                           fillOpacity={1} 
                           fill="url(#colorViews)" 
@@ -187,8 +246,8 @@ export default function AnalyticsPage() {
               
               {/* Top Pages */}
               <Card className="np-surface overflow-hidden lg:col-span-2">
-                <CardHeader className="bg-surface-2/30 border-b border-border/50 pb-5">
-                  <CardTitle className="text-lg">Top Pages</CardTitle>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg">Top pages</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-6">
                   {stats?.topPages?.length > 0 ? (
@@ -204,7 +263,7 @@ export default function AnalyticsPage() {
                             </div>
                             <div className="h-2.5 rounded-full bg-surface-2 border border-border overflow-hidden">
                               <div
-                                className={cn('h-full rounded-full transition-all duration-1000 ease-out', BAR_COLORS[i % BAR_COLORS.length])}
+                                className={cn('h-full rounded-full transition-[color,background-color,border-color,opacity,transform] duration-1000 ease-out', BAR_COLORS[i % BAR_COLORS.length])}
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
@@ -230,8 +289,8 @@ export default function AnalyticsPage() {
                         {stats.devices.map((d: any) => {
                           const Icon = DEVICE_ICONS[d.device.toLowerCase()] ?? Globe;
                           return (
-                            <div key={d.device} className="flex items-center gap-4 px-3 py-2.5 rounded-lg hover:bg-surface-2 transition-colors">
-                              <div className="h-8 w-8 rounded-md bg-brand/10 border border-border-strong flex items-center justify-center text-brand-fg">
+                            <div key={d.device} className="flex items-center gap-4 px-3 py-2.5 rounded-xl hover:bg-surface-2 transition-colors">
+                              <div className="h-8 w-8 rounded-lg bg-surface-2 border border-border-strong flex items-center justify-center text-foreground">
                                 <Icon className="h-4 w-4 shrink-0" />
                               </div>
                               <span className="text-sm font-medium text-neutral-200 flex-1 capitalize">{d.device}</span>
@@ -264,7 +323,7 @@ export default function AnalyticsPage() {
                               </div>
                               <div className="h-1.5 rounded-full bg-surface-2 overflow-hidden border border-border">
                                 <div
-                                  className={cn('h-full rounded-full transition-all duration-1000 ease-out', BAR_COLORS[i % BAR_COLORS.length])}
+                                  className={cn('h-full rounded-full transition-[color,background-color,border-color,opacity,transform] duration-1000 ease-out', BAR_COLORS[i % BAR_COLORS.length])}
                                   style={{ width: `${pct}%` }}
                                 />
                               </div>
@@ -289,50 +348,36 @@ export default function AnalyticsPage() {
 // ── Sub-components ───────────────────────────────────────
 
 function StatCard({
-  icon: Icon,
   label,
   value,
   hint,
   trend,
   trendUp,
-  accent,
-  accentBg,
-  accentBorder
 }: {
-  icon: React.ElementType;
+  icon?: React.ElementType;
   label: string;
   value: string;
   hint: string;
   trend?: string;
   trendUp?: boolean;
-  accent: string;
-  accentBg: string;
-  accentBorder: string;
+  accent?: string;
+  accentBg?: string;
+  accentBorder?: string;
 }) {
   return (
-    <Card className="np-surface hover:np-surface-hover group overflow-hidden relative transition-all">
-      <div className={cn("absolute top-0 right-0 w-32 h-32 blur-[50px] rounded-full opacity-20 -mr-10 -mt-10 pointer-events-none transition-opacity group-hover:opacity-40", accentBg)} />
-      <CardContent className="p-6 relative z-10">
-        <div className="flex items-start justify-between">
-          <div className={cn('flex h-12 w-12 items-center justify-center rounded-2xl shadow-sm border', accentBg, accentBorder, accent)}>
-            <Icon className="h-6 w-6" />
-          </div>
-          {trend && (
-            <div className={cn("flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full", trendUp ? "text-green-400 bg-green-500/10" : "text-rose-400 bg-rose-500/10")}>
-              {trendUp ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-              {trend}
-            </div>
-          )}
-        </div>
-        <div className="mt-6">
-          <p className="text-3xl font-bold tracking-tight text-foreground">{value}</p>
-          <div className="flex items-center gap-2 mt-1">
-            <p className="text-sm font-medium text-neutral-400">{label}</p>
-            <span className="text-neutral-600 font-mono text-[10px] uppercase tracking-wider">{hint}</span>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+    <div className="flex flex-col rounded-2xl bg-surface p-5">
+      <p className="text-sm text-neutral-400">{label}</p>
+      <div className="mt-4 flex items-end gap-3">
+        <p className="text-[44px] font-medium leading-none tracking-tight tabular-nums text-foreground">{value}</p>
+        {trend && (
+          <span className={cn('mb-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium', trendUp ? 'bg-[#4cc38a]/15 text-green-400' : 'bg-[#e5484d]/15 text-rose-400')}>
+            {trendUp ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+            {trend}
+          </span>
+        )}
+      </div>
+      <p className="mt-3 text-xs text-neutral-500">{hint}</p>
+    </div>
   );
 }
 
@@ -340,9 +385,9 @@ function CustomTooltip({ active, payload, label }: any) {
   if (active && payload && payload.length) {
     const date = new Date(label).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     return (
-      <div className="bg-surface border border-border-strong rounded-xl p-4 shadow-xl">
-        <p className="text-xs text-neutral-400 mb-2 font-medium uppercase tracking-wider">{date}</p>
-        <p className="text-lg font-bold text-foreground flex items-center gap-2">
+      <div className="bg-surface border border-border-strong rounded-xl p-4 shadow-lg">
+        <p className="text-xs text-neutral-400 mb-2 font-medium">{date}</p>
+        <p className="text-lg font-semibold text-foreground flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-brand"></span>
           {formatNum(payload[0].value)} <span className="text-sm font-normal text-neutral-400">views</span>
         </p>

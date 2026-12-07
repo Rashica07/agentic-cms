@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Image as ImageIcon, Plus, Trash2, Copy, ExternalLink, Link as LinkIcon, Loader2, UploadCloud, Folder, FolderOpen, ChevronRight, HardDrive, Globe, FileWarning } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { formatDistanceToNow } from 'date-fns';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -151,7 +151,8 @@ export default function MediaPage() {
       
       <div className="flex items-center justify-between mb-8 shrink-0">
         <div>
-          <h1 className="text-[19px] font-semibold tracking-[-0.01em] flex items-center gap-2"> Media Library
+          <h1 className="text-[32px] leading-tight font-medium tracking-tight flex items-center gap-3">
+            Media library
           </h1>
           <p className="text-sm text-neutral-400 mt-2">Manage your images, videos, and uploaded assets.</p>
         </div>
@@ -160,11 +161,11 @@ export default function MediaPage() {
           <Dialog open={isFolderOpen} onOpenChange={setIsFolderOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" className="gap-2 rounded-full px-5 shadow-sm bg-surface hover:bg-surface-2 border-border-strong text-white">
-                <Folder className="h-4 w-4" /> New Folder
+                <Folder className="h-4 w-4" /> New folder
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-sm">
-              <DialogTitle>Create Folder</DialogTitle>
+              <DialogTitle>Create folder</DialogTitle>
               <form onSubmit={handleCreateFolder} className="space-y-4 pt-2">
                 <Input
                   placeholder="Folder Name"
@@ -175,7 +176,7 @@ export default function MediaPage() {
                 />
                 <div className="flex justify-end gap-2">
                   <Button type="button" variant="ghost" onClick={() => setIsFolderOpen(false)}>Cancel</Button>
-                  <Button type="submit" className="bg-brand text-brand-foreground hover:bg-brand-hover" disabled={isCreatingFolder}>
+                  <Button type="submit" className="bg-brand text-black hover:bg-brand-hover" disabled={isCreatingFolder}>
                     {isCreatingFolder ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Create'}
                   </Button>
                 </div>
@@ -185,28 +186,28 @@ export default function MediaPage() {
 
           <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-brand text-brand-foreground hover:bg-brand-hover gap-2 rounded-full px-5 font-semibold shadow-sm">
+              <Button className="bg-brand text-black hover:bg-brand-hover gap-2 rounded-full px-5 font-semibold shadow-sm">
                 <Plus className="h-4 w-4" /> Upload
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-lg gap-0 p-0 overflow-hidden">
-              <div className="bg-brand/10 border-b border-border/50 p-6 flex flex-col items-center justify-center text-center">
-                <div className="h-14 w-14 rounded-full bg-brand/20 border border-brand/40 flex items-center justify-center mb-4">
-                  <UploadCloud className="h-6 w-6 text-brand-fg" />
+              <div className="bg-surface-2 border-b border-border/50 p-6 flex flex-col items-center justify-center text-center">
+                <div className="h-14 w-14 rounded-full bg-surface-2 border border-border-strong flex items-center justify-center mb-4">
+                  <UploadCloud className="h-6 w-6 text-foreground" />
                 </div>
-                <DialogTitle className="text-xl font-bold text-white">Upload Asset</DialogTitle>
+                <DialogTitle className="text-xl font-semibold text-white">Upload asset</DialogTitle>
                 <DialogDescription className="mt-1">Select a file to upload to the library.</DialogDescription>
               </div>
               <form onSubmit={handleAddMedia} className="p-6 space-y-5">
                 <div className="space-y-2">
-                  <Label htmlFor="file" className="text-sm font-medium text-neutral-300">Select File</Label>
+                  <Label htmlFor="file" className="text-sm font-medium text-neutral-300">Select file</Label>
                   <Input
                     id="file"
                     type="file"
                     accept={ALLOWED_UPLOAD_ACCEPT}
                     onChange={handleFileInputChange}
                     ref={fileInputRef}
-                    className="h-11 bg-surface-2 border-border-strong rounded-lg focus-visible:ring-brand px-4 text-sm pt-2"
+                    className="h-11 bg-surface-2 border-border-strong rounded-xl focus-visible:ring-brand px-4 text-sm pt-2"
                   />
                   <p className="text-[11px] text-neutral-500">Webp, jpg, jpe, png, gif, or avif only.</p>
                 </div>
@@ -217,7 +218,7 @@ export default function MediaPage() {
                     placeholder="A description for screen readers"
                     value={newAltText}
                     onChange={(e) => setNewAltText(e.target.value)}
-                    className="h-11 bg-surface-2 border-border-strong rounded-lg focus-visible:ring-brand px-4 text-sm"
+                    className="h-11 bg-surface-2 border-border-strong rounded-xl focus-visible:ring-brand px-4 text-sm"
                   />
                 </div>
                 <div className="space-y-2">
@@ -227,12 +228,12 @@ export default function MediaPage() {
                     placeholder="Display caption for the image"
                     value={newCaption}
                     onChange={(e) => setNewCaption(e.target.value)}
-                    className="h-11 bg-surface-2 border-border-strong rounded-lg focus-visible:ring-brand px-4 text-sm"
+                    className="h-11 bg-surface-2 border-border-strong rounded-xl focus-visible:ring-brand px-4 text-sm"
                   />
                 </div>
                 <div className="flex justify-end gap-3 pt-4">
                   <Button type="button" variant="ghost" className="rounded-full px-6 hover:bg-neutral-800 text-neutral-300" onClick={() => setIsAddOpen(false)}>Cancel</Button>
-                  <Button type="submit" disabled={isUploading} className="rounded-full px-8 bg-brand text-brand-foreground hover:bg-brand-hover font-semibold">
+                  <Button type="submit" disabled={isUploading} className="rounded-full px-8 bg-brand text-black hover:bg-brand-hover font-semibold">
                     {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <UploadCloud className="mr-2 h-4 w-4" />}
                     Upload
                   </Button>
@@ -248,11 +249,11 @@ export default function MediaPage() {
         <div className="mb-6 shrink-0 rounded-xl border border-border-strong bg-surface p-5">
           <div className="flex items-center justify-between mb-4 gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-lg bg-brand/10 border border-border-strong flex items-center justify-center shrink-0">
-                <Globe className="h-4 w-4 text-brand-fg" />
+              <div className="h-8 w-8 rounded-xl bg-surface-2 border border-border-strong flex items-center justify-center shrink-0">
+                <Globe className="h-4 w-4 text-foreground" />
               </div>
               <div>
-                <h2 className="text-sm font-semibold text-white">Site Files</h2>
+                <h2 className="text-sm font-semibold text-white">Site files</h2>
                 <p className="text-xs text-neutral-500">Read-only — already living in {siteFiles.siteUrl}/public</p>
               </div>
             </div>
@@ -268,7 +269,7 @@ export default function MediaPage() {
                 {siteImages.map((file) => (
                   <div
                     key={file.relPath}
-                    className="group relative aspect-square rounded-lg border border-border-strong bg-surface-2 overflow-hidden"
+                    className="group relative aspect-square rounded-xl border border-border-strong bg-surface-2 overflow-hidden"
                   >
                     <img src={file.url} alt={file.filename} className="w-full h-full object-cover" loading="lazy" />
                     <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2">
@@ -283,8 +284,8 @@ export default function MediaPage() {
                         </button>
                       </div>
                       <div>
-                        <p className="text-[10px] font-medium text-white truncate" title={file.filename}>{file.filename}</p>
-                        <p className="text-[9px] text-neutral-400 font-mono">{humanFileSize(file.sizeBytes)}</p>
+                        <p className="text-[11px] font-medium text-white truncate" title={file.filename}>{file.filename}</p>
+                        <p className="text-[11px] text-neutral-400 font-mono">{humanFileSize(file.sizeBytes)}</p>
                       </div>
                     </div>
                   </div>
@@ -297,14 +298,14 @@ export default function MediaPage() {
                 {siteAssets.map((file) => (
                   <div
                     key={file.relPath}
-                    className="flex items-center gap-2 rounded-lg border border-border-strong bg-surface-2 px-2.5 py-1.5"
+                    className="flex items-center gap-2 rounded-xl border border-border-strong bg-surface-2 px-2.5 py-1.5"
                   >
                     <FileWarning className="h-3.5 w-3.5 text-amber-400 shrink-0" />
                     <span className="text-xs text-neutral-300 truncate max-w-[140px]" title={file.filename}>{file.filename}</span>
-                    <span className="text-[9px] font-semibold uppercase tracking-wide text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded-full shrink-0">
+                    <span className="text-[11px] font-semibold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded-full shrink-0">
                       asset — not a photo
                     </span>
-                    <span className="text-[10px] text-neutral-500 shrink-0">{humanFileSize(file.sizeBytes)}</span>
+                    <span className="text-[11px] text-neutral-500 shrink-0">{humanFileSize(file.sizeBytes)}</span>
                     <button
                       type="button"
                       onClick={() => copyToClipboard(file.url)}
@@ -326,8 +327,8 @@ export default function MediaPage() {
         <div className="w-64 shrink-0 flex flex-col gap-2 bg-surface rounded-xl border border-border-strong p-4 overflow-y-auto custom-scrollbar">
           <button 
             className={cn(
-              "flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left",
-              selectedFolderId === null ? "bg-brand/10 text-brand-fg" : "text-neutral-300 hover:bg-surface-2"
+              "flex items-center gap-3 w-full p-2 rounded-xl text-sm font-medium transition-colors text-left",
+              selectedFolderId === null ? "bg-surface-2 text-foreground" : "text-neutral-300 hover:bg-surface-2"
             )}
             onClick={() => setSelectedFolderId(null)}
           >
@@ -346,8 +347,8 @@ export default function MediaPage() {
                 <button
                   key={folder.id}
                   className={cn(
-                    "flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left",
-                    selectedFolderId === folder.id ? "bg-brand/10 text-brand-fg" : "text-neutral-300 hover:bg-surface-2"
+                    "flex items-center gap-3 w-full p-2 rounded-xl text-sm font-medium transition-colors text-left",
+                    selectedFolderId === folder.id ? "bg-surface-2 text-foreground" : "text-neutral-300 hover:bg-surface-2"
                   )}
                   onClick={() => setSelectedFolderId(folder.id)}
                 >
@@ -375,7 +376,7 @@ export default function MediaPage() {
               <div className="h-20 w-20 bg-surface-2 border border-border-strong rounded-full flex items-center justify-center mb-6 shadow-sm">
                 <ImageIcon className="h-10 w-10 text-neutral-600" />
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">No assets here</h2>
+              <h2 className="text-xl font-semibold text-white mb-2">No assets here</h2>
               <p className="text-sm text-neutral-400 max-w-md">Upload an image or asset to this folder.</p>
             </div>
           ) : (
@@ -390,13 +391,13 @@ export default function MediaPage() {
                   <img 
                     src={photo.url.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}${photo.url}` : photo.url} 
                     alt={photo.filename} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500"
                     loading="lazy"
                   />
                   
                   {/* Glassmorphic Overlay */}
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-4 backdrop-blur-[2px]">
-                    <div className="flex justify-end gap-2 translate-y-[-10px] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-4">
+                    <div className="flex justify-end gap-2 translate-y-[-10px] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-[color,background-color,border-color,opacity,transform] duration-300">
                       <Button 
                         size="icon" 
                         variant="outline" 
@@ -417,9 +418,9 @@ export default function MediaPage() {
                       </Button>
                     </div>
                     
-                    <div className="translate-y-[10px] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-75">
+                    <div className="translate-y-[10px] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-[color,background-color,border-color,opacity,transform] duration-300 delay-75">
                       <p className="text-sm font-medium text-white truncate">{photo.filename}</p>
-                      <p className="text-[10px] text-neutral-300 mt-1 font-mono uppercase tracking-widest">{formatDistanceToNow(new Date(photo.createdAt), { addSuffix: true })}</p>
+                      <p className="text-[11px] text-neutral-300 mt-1 font-mono">{formatDistanceToNow(new Date(photo.createdAt), { addSuffix: true })}</p>
                     </div>
                   </div>
                 </div>
@@ -433,11 +434,11 @@ export default function MediaPage() {
       <RadixDialog.Root open={!!selectedPhoto} onOpenChange={(open) => !open && setSelectedPhoto(null)}>
         <RadixDialog.Portal>
           <RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-          <RadixDialog.Content className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md border-l border-border bg-surface shadow-2xl duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:w-[400px] flex flex-col">
+          <RadixDialog.Content className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md border-l border-border bg-surface shadow-lg duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:w-[400px] flex flex-col">
             {selectedPhoto && (
               <>
                 <div className="flex items-center justify-between p-6 border-b border-border/50 shrink-0">
-                  <RadixDialog.Title className="text-lg font-bold text-white">Asset Details</RadixDialog.Title>
+                  <RadixDialog.Title className="text-lg font-semibold text-white">Asset details</RadixDialog.Title>
                   <RadixDialog.Close asChild>
                     <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-neutral-800">
                       <XIcon className="h-4 w-4" />
@@ -456,14 +457,14 @@ export default function MediaPage() {
                   
                   <div className="space-y-6">
                     <div>
-                      <h4 className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-2">Filename</h4>
-                      <p className="text-sm font-medium text-white bg-surface-2 border border-border px-3 py-2 rounded-lg break-all">
+                      <h4 className="text-[11px] font-semibold text-neutral-500 mb-2">Filename</h4>
+                      <p className="text-sm font-medium text-white bg-surface-2 border border-border px-3 py-2 rounded-xl break-all">
                         {selectedPhoto.filename}
                       </p>
                     </div>
 
                     <div>
-                      <h4 className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-2">Public URL</h4>
+                      <h4 className="text-[11px] font-semibold text-neutral-500 mb-2">Public URL</h4>
                       <div className="flex items-center gap-2">
                         <Input 
                           value={selectedPhoto.url.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}${selectedPhoto.url}` : selectedPhoto.url} 
@@ -484,7 +485,7 @@ export default function MediaPage() {
 
                     <div className="space-y-4 pt-4 border-t border-border/50">
                       <div>
-                        <Label htmlFor="editAltText" className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-2 block">Alt Text</Label>
+                        <Label htmlFor="editAltText" className="text-[11px] font-semibold text-neutral-500 mb-2 block">Alt text</Label>
                         <Input 
                           id="editAltText" 
                           value={editAltText} 
@@ -493,7 +494,7 @@ export default function MediaPage() {
                         />
                       </div>
                       <div>
-                        <Label htmlFor="editCaption" className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-2 block">Caption</Label>
+                        <Label htmlFor="editCaption" className="text-[11px] font-semibold text-neutral-500 mb-2 block">Caption</Label>
                         <Input 
                           id="editCaption" 
                           value={editCaption} 
@@ -503,12 +504,12 @@ export default function MediaPage() {
                       </div>
                       <Button onClick={handleUpdateMetadata} disabled={isUpdating} className="w-full bg-surface-2 text-white border border-border-strong hover:bg-neutral-800">
                         {isUpdating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                        Save Metadata
+                        Save metadata
                       </Button>
                     </div>
 
                     <div>
-                      <h4 className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-2">Uploaded</h4>
+                      <h4 className="text-[11px] font-semibold text-neutral-500 mb-2">Uploaded</h4>
                       <p className="text-sm text-neutral-300">
                         {new Date(selectedPhoto.createdAt).toLocaleString()}
                       </p>

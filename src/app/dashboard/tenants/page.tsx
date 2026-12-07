@@ -33,7 +33,7 @@ export default async function TenantsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-[19px] font-semibold text-foreground tracking-[-0.01em]">Tenants</h1>
+          <h1 className="text-[32px] leading-tight font-medium text-foreground tracking-tight">Tenants</h1>
           <p className="text-neutral-400 mt-1">Manage all platform tenants and subscriptions.</p>
         </div>
       </div>
@@ -42,13 +42,13 @@ export default async function TenantsPage() {
         {tenants.length === 0 ? (
           <div className="p-12 text-center">
             <Building2 className="h-12 w-12 text-neutral-600 mx-auto mb-3" />
-            <h3 className="text-lg font-medium text-foreground mb-2">No Tenants Found</h3>
+            <h3 className="text-lg font-medium text-foreground mb-2">No tenants found</h3>
             <p className="text-neutral-400">There are no tenants registered on the platform yet.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-neutral-400">
-              <thead className="text-xs text-neutral-500 uppercase bg-surface-2/50 border-b border-border">
+              <thead className="text-xs text-neutral-500 bg-surface-2/50 border-b border-border">
                 <tr>
                   <th className="px-6 py-4 font-medium">Name</th>
                   <th className="px-6 py-4 font-medium">Slug</th>
@@ -66,7 +66,7 @@ export default async function TenantsPage() {
                     </td>
                     <td className="px-6 py-4 font-mono text-neutral-300">{tenant.slug}</td>
                     <td className="px-6 py-4">
-                      <span className="px-2 py-1 rounded bg-neutral-800 text-neutral-300 text-xs uppercase tracking-wider font-semibold">
+                      <span className="px-2 py-1 rounded bg-neutral-800 text-neutral-300 text-xs font-semibold">
                         {tenant.plan}
                       </span>
                     </td>

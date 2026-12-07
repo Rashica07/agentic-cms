@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Check, X, Minus, Loader2, ShieldCheck } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 
 type ContentType = { id: string; apiId: string; name: string };
@@ -106,7 +106,7 @@ export function PermissionMatrix() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
-              <ShieldCheck className="h-4 w-4 text-brand-fg" /> Content permissions
+              <ShieldCheck className="h-4 w-4 text-foreground" /> Content permissions
             </CardTitle>
             <CardDescription>
               Override what each role can do, per content type. Admins always have full access.
@@ -117,7 +117,7 @@ export function PermissionMatrix() {
             <select
               value={selected}
               onChange={(e) => setSelected(e.target.value)}
-              className="h-9 shrink-0 rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
+              className="h-9 shrink-0 rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
             >
               {types.map((t) => (
                 <option key={t.id} value={t.apiId}>{t.name}</option>
@@ -154,7 +154,7 @@ export function PermissionMatrix() {
                       <td className="px-4 py-3">
                         <p className="text-sm font-medium capitalize text-foreground">{role}</p>
                         {role === 'author' && (
-                          <p className="text-[10px] text-neutral-500">own content only</p>
+                          <p className="text-[11px] text-neutral-500">own content only</p>
                         )}
                       </td>
                       {ACTIONS.map((action) => {
@@ -175,7 +175,7 @@ export function PermissionMatrix() {
                                   : `Default: ${grants ? 'allowed' : 'denied'} — click to override`
                               }
                               className={cn(
-                                'mx-auto flex h-7 w-7 items-center justify-center rounded-md border transition-all',
+                                'mx-auto flex h-7 w-7 items-center justify-center rounded-lg border transition-[color,background-color,border-color,opacity,transform]',
                                 isOverride && grants && 'border-green-500/40 bg-green-500/15 text-green-400',
                                 isOverride && !grants && 'border-red-500/40 bg-red-500/15 text-red-400',
                                 !isOverride && grants && 'border-transparent bg-surface-2 text-neutral-600 hover:border-border-strong',
@@ -202,7 +202,7 @@ export function PermissionMatrix() {
             </div>
 
             {/* Legend */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/50 px-4 py-3 text-[10px] text-neutral-500">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/50 px-4 py-3 text-[11px] text-neutral-500">
               <span className="flex items-center gap-1.5">
                 <span className="flex h-4 w-4 items-center justify-center rounded border border-transparent bg-surface-2 text-neutral-600"><Check className="h-2.5 w-2.5" /></span>
                 default allow

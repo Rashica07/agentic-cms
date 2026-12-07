@@ -6,7 +6,7 @@ import { usePage, useUpdatePage, useDeletePage } from '@/hooks/usePages';
 import { PageForm, type PageFormValues } from '@/components/pages/page-form';
 import { PageRevisionsPanel } from '@/components/pages/page-revisions';
 import { Button } from '@/components/ui/button';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { ArrowLeft, Trash2, ExternalLink, History, Paintbrush, Save } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
@@ -84,7 +84,7 @@ export default function EditPage() {
         },
       });
       
-      toast.success('Content saved successfully!');
+      toast.success('Content saved');
     } catch (error: any) {
       toast.error(error.message || 'Failed to update content');
     }
@@ -115,7 +115,7 @@ export default function EditPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-foreground">{page.title}</h1>
+          <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground">{page.title}</h1>
         </div>
         
         <div className="ml-auto flex items-center gap-2">
@@ -132,7 +132,7 @@ export default function EditPage() {
               Visual Editor
             </Button>
           </Link>
-          <Button type="submit" form="page-form" isLoading={isUpdating} className="gap-2 bg-brand text-brand-foreground hover:bg-brand-hover">
+          <Button type="submit" form="page-form" isLoading={isUpdating} className="gap-2 bg-brand text-black hover:bg-brand-hover">
             <Save className="h-4 w-4" /> Save
           </Button>
         </div>

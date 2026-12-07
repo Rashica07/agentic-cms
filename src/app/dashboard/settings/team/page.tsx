@@ -5,7 +5,7 @@ import { useSession } from 'next-auth/react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Plus, ShieldCheck, UserCog, Send, Check } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { PermissionMatrix } from '@/components/settings/permission-matrix';
 
 export default function TeamSettingsPage() {
@@ -75,10 +75,10 @@ export default function TeamSettingsPage() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="pb-4 border-b border-border/50 flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="text-lg font-semibold">Team Members</CardTitle>
+            <CardTitle className="text-lg font-semibold">Team members</CardTitle>
             <CardDescription className="text-neutral-400 mt-1">Manage who has access to your workspace.</CardDescription>
           </div>
-          <Button onClick={() => setShowInviteForm(!showInviteForm)} className="bg-brand text-brand-foreground hover:bg-brand-hover gap-2">
+          <Button onClick={() => setShowInviteForm(!showInviteForm)} className="bg-brand text-black hover:bg-brand-hover gap-2">
             <Plus className="h-4 w-4" /> Invite member
           </Button>
         </CardHeader>
@@ -87,14 +87,14 @@ export default function TeamSettingsPage() {
           <div className="p-6 border-b border-border/50 bg-surface-2/30">
             <form onSubmit={handleInvite} className="flex gap-4 items-end">
               <div className="flex-1 space-y-2">
-                <label className="text-sm font-medium text-foreground">Email Address</label>
+                <label className="text-sm font-medium text-foreground">Email address</label>
                 <input
                   type="email"
                   required
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="colleague@example.com"
-                  className="w-full bg-surface border border-border rounded-md px-3 py-2 text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
+                  className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
                 />
               </div>
               <div className="w-48 space-y-2">
@@ -102,7 +102,7 @@ export default function TeamSettingsPage() {
                 <select
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value)}
-                  className="w-full bg-surface border border-border rounded-md px-3 py-2 text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
+                  className="w-full bg-surface border border-border rounded-lg px-3 py-2 text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
                 >
                   <option value="admin">Admin</option>
                   <option value="editor">Editor</option>
@@ -110,7 +110,7 @@ export default function TeamSettingsPage() {
                   <option value="viewer">Viewer</option>
                 </select>
               </div>
-              <Button type="submit" disabled={inviting} className="bg-brand text-brand-foreground hover:bg-brand-hover">
+              <Button type="submit" disabled={inviting} className="bg-brand text-black hover:bg-brand-hover">
                 {inviting ? 'Sending...' : 'Send Invite'}
               </Button>
             </form>
@@ -134,7 +134,7 @@ export default function TeamSettingsPage() {
                     <p className="text-xs text-neutral-500 mt-0.5">{member.email}</p>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand/10 text-brand-fg">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-2 text-foreground">
                       {member.role}
                     </span>
                   </td>
@@ -154,7 +154,7 @@ export default function TeamSettingsPage() {
       {invites.length > 0 && (
         <Card className="bg-surface border-border shadow-sm">
           <CardHeader className="pb-4 border-b border-border/50">
-            <CardTitle className="text-lg font-semibold">Pending Invites</CardTitle>
+            <CardTitle className="text-lg font-semibold">Pending invites</CardTitle>
           </CardHeader>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
@@ -162,7 +162,7 @@ export default function TeamSettingsPage() {
                 <tr>
                   <th className="px-6 py-3 font-medium">Email</th>
                   <th className="px-6 py-3 font-medium">Role</th>
-                  <th className="px-6 py-3 font-medium">Invited By</th>
+                  <th className="px-6 py-3 font-medium">Invited by</th>
                   <th className="px-6 py-3 font-medium">Expires</th>
                   <th className="px-6 py-3 font-medium">Token (Mocking email)</th>
                 </tr>
@@ -172,7 +172,7 @@ export default function TeamSettingsPage() {
                   <tr key={invite.id} className="hover:bg-surface-2/30">
                     <td className="px-6 py-4 font-medium text-foreground">{invite.email}</td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-neutral-800 text-neutral-300">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-neutral-800 text-neutral-300">
                         {invite.role}
                       </span>
                     </td>
@@ -196,15 +196,15 @@ export default function TeamSettingsPage() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="pb-4 border-b border-border/50">
           <CardTitle className="text-lg font-semibold flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-brand-fg" />
-            Roles & Permissions Guide
+            <ShieldCheck className="h-5 w-5 text-foreground" />
+            Roles and permissions guide
           </CardTitle>
           <CardDescription className="text-neutral-400 mt-1">What each role can do in your workspace.</CardDescription>
         </CardHeader>
         <CardContent className="pt-6 space-y-4">
           <div className="flex items-center justify-between p-4 rounded-xl border border-border-strong bg-surface-2">
             <div className="flex items-center gap-4">
-              <div className="h-10 w-10 rounded-full bg-brand/10 flex items-center justify-center text-brand-fg">
+              <div className="h-10 w-10 rounded-full bg-surface-2 flex items-center justify-center text-foreground">
                 <UserCog className="h-5 w-5" />
               </div>
               <div>
@@ -216,7 +216,7 @@ export default function TeamSettingsPage() {
           
           <div className="flex items-center justify-between p-4 rounded-xl border border-border-strong bg-surface-2">
             <div className="flex items-center gap-4">
-              <div className="h-10 w-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500">
+              <div className="h-10 w-10 rounded-full bg-surface-2 flex items-center justify-center text-neutral-300">
                 <UserCog className="h-5 w-5" />
               </div>
               <div>
@@ -240,7 +240,7 @@ export default function TeamSettingsPage() {
 
           <div className="flex items-center justify-between p-4 rounded-xl border border-border-strong bg-surface-2">
             <div className="flex items-center gap-4">
-              <div className="h-10 w-10 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-500">
+              <div className="h-10 w-10 rounded-full bg-surface-2 flex items-center justify-center text-neutral-300">
                 <UserCog className="h-5 w-5" />
               </div>
               <div>

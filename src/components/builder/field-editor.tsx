@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { useUploadMedia } from '@/hooks/useMedia';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import type { FieldDef } from '@/lib/blocks';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
@@ -75,9 +75,9 @@ export function FieldEditor({ field, value, onChange }: { field: FieldDef; value
         <Label className="text-xs text-neutral-400">{field.label}</Label>
         <div className="space-y-2">
           {items.map((item, idx) => (
-            <div key={idx} className="rounded-md border border-neutral-800 bg-neutral-900/60 p-2.5 space-y-2">
+            <div key={idx} className="rounded-lg border border-neutral-800 bg-neutral-900/60 p-2.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-wide text-neutral-500">Item {idx + 1}</span>
+                <span className="text-[11px] text-neutral-500">Item {idx + 1}</span>
                 <div className="flex items-center gap-1">
                   <button type="button" onClick={() => moveItem(idx, -1)} disabled={idx === 0} className="p-1 rounded text-neutral-500 hover:text-white disabled:opacity-30">
                     <ChevronUp className="h-3.5 w-3.5" />
@@ -135,7 +135,7 @@ export function FieldEditor({ field, value, onChange }: { field: FieldDef; value
         <div className="flex items-center gap-2">
           {hasValue && (
             <div
-              className="h-9 w-9 shrink-0 rounded-md border border-neutral-800 bg-neutral-900 bg-cover bg-center"
+              className="h-9 w-9 shrink-0 rounded-lg border border-neutral-800 bg-neutral-900 bg-cover bg-center"
               style={{ backgroundImage: `url(${String(scalar)})` }}
             />
           )}
@@ -171,13 +171,13 @@ export function FieldEditor({ field, value, onChange }: { field: FieldDef; value
           onChange={(e) => onChange(e.target.value)}
           placeholder={field.placeholder}
           rows={3}
-          className="w-full bg-neutral-900 border border-neutral-800 rounded-md text-sm px-3 py-2 text-white resize-none"
+          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg text-sm px-3 py-2 text-white resize-none"
         />
       ) : field.type === 'select' ? (
         <select
           value={String(scalar || field.options?.[0] || '')}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full bg-neutral-900 border border-neutral-800 rounded-md h-9 text-sm px-3 text-white"
+          className="w-full bg-neutral-900 border border-neutral-800 rounded-lg h-9 text-sm px-3 text-white"
         >
           {field.options?.map((opt) => (
             <option key={opt} value={opt}>

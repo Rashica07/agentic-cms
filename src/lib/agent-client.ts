@@ -55,12 +55,17 @@ async function request<T>(
   method: string,
   path: string,
   body?: unknown,
+  tenantId?: string | null,
 ): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers: {
       'Content-Type': 'application/json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      // Super-admin requests carry no tenant in the JWT — TenantGuard needs
+      // x-tenant-id to know which tenant to act as. Regular users can send it
+      // too; the guard ignores it and uses their own tenant.
+      ...(tenantId ? { 'x-tenant-id': tenantId } : {}),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
@@ -81,13 +86,30 @@ async function request<T>(
 }
 
 export const agentApi = {
-  run: (token: string | undefined, message: string, mode?: AgentMode) =>
-    request<RunResult>(token, 'POST', '/agent/run', { message, mode }),
-  listRuns: (token: string | undefined) => request<AgentRun[]>(token, 'GET', '/agent/runs'),
-  getRun: (token: string | undefined, id: string) =>
-    request<RunResult>(token, 'GET', `/agent/runs/${id}`),
-  approveAction: (token: string | undefined, id: string) =>
-    request<AgentAction>(token, 'POST', `/agent/actions/${id}/approve`),
-  rejectAction: (token: string | undefined, id: string) =>
-    request<AgentAction>(token, 'POST', `/agent/actions/${id}/reject`),
+  run: (
+    token: string | undefined,
+    message: string,
+    mode?: AgentMode,
+    tenantId?: string | null,
+  ) => request<RunResult>(token, 'POST', '/agent/run', { message, mode }, tenantId),
+  listRuns: (token: string | undefined, tenantId?: string | null) =>
+    request<AgentRun[]>(token, 'GET', '/agent/runs', undefined, tenantId),
+  getRun: (token: string | undefined, id: string, tenantId?: string | null) =>
+    request<RunResult>(token, 'GET', `/agent/runs/${id}`, undefined, tenantId),
+  approveAction: (token: string | undefined, id: string, tenantId?: string | null) =>
+    request<AgentAction>(
+      token,
+      'POST',
+      `/agent/actions/${id}/approve`,
+      undefined,
+      tenantId,
+    ),
+  rejectAction: (token: string | undefined, id: string, tenantId?: string | null) =>
+    request<AgentAction>(
+      token,
+      'POST',
+      `/agent/actions/${id}/reject`,
+      undefined,
+      tenantId,
+    ),
 };

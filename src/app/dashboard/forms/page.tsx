@@ -7,7 +7,7 @@ import { createPulseClient } from '@/lib/novus-pulse-client';
 import { PlanGate } from '@/components/plan-gate';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { Mail, CheckCircle2, Circle, Clock, Trash2, ArrowLeft, MailOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
@@ -70,19 +70,20 @@ export default function FormsInboxPage() {
         {/* Header */}
         <div className="mb-8 shrink-0 flex items-end justify-between">
           <div>
-            <h1 className="text-[19px] font-semibold tracking-[-0.01em] flex items-center gap-2"> Forms Inbox
+            <h1 className="text-[32px] leading-tight font-medium tracking-tight flex items-center gap-3">
+              Forms inbox
             </h1>
             <p className="text-sm text-neutral-400 mt-2">
               View and manage submissions from your storefront's contact and intake forms.
             </p>
           </div>
           <div className="flex items-center gap-3 text-sm font-medium">
-            <span className={cn("flex items-center gap-2 px-3 py-1.5 rounded-full", unreadCount > 0 ? "bg-brand/10 text-brand-fg border border-border-strong" : "bg-surface-2 text-neutral-400 border border-border")}>
-              {unreadCount > 0 && <span className="h-2 w-2 rounded-full bg-brand animate-pulse" />}
-              {unreadCount} Unread
+            <span className={cn("flex items-center gap-2 px-3 py-1.5 rounded-full", unreadCount > 0 ? "bg-surface-2 text-foreground border border-border-strong" : "bg-surface-2 text-neutral-400 border border-border")}>
+              {unreadCount > 0 && <span className="h-2 w-2 rounded-full bg-brand" />}
+              {unreadCount} unread
             </span>
             <span className="text-neutral-500">
-              {submissions?.length || 0} Total
+              {submissions?.length || 0} total
             </span>
           </div>
         </div>
@@ -96,7 +97,7 @@ export default function FormsInboxPage() {
             <Card className="lg:col-span-4 flex flex-col h-full np-surface border-border overflow-hidden anim-fade-up stagger-1">
               <CardHeader className="border-b border-border-strong/50 py-4 px-5 bg-surface-2/30 shrink-0">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <MailOpen className="h-4 w-4 text-neutral-500" /> All Messages
+                  <MailOpen className="h-4 w-4 text-neutral-500" /> All messages
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0 overflow-y-auto flex-1 custom-scrollbar">
@@ -114,7 +115,7 @@ export default function FormsInboxPage() {
                           key={sub.id}
                           onClick={() => setActiveSubId(sub.id)}
                           className={cn(
-                            "group w-full text-left p-4 transition-all flex gap-3 relative",
+                            "group w-full text-left p-4 transition-[color,background-color,border-color,opacity,transform] flex gap-3 relative",
                             isActive 
                               ? "bg-surface-2/80" 
                               : "hover:bg-surface-2/40"
@@ -130,21 +131,21 @@ export default function FormsInboxPage() {
                               <CheckCircle2 className={cn("h-4 w-4 transition-colors", isActive ? "text-neutral-500" : "text-neutral-600")} />
                             ) : (
                               <div className="relative flex h-4 w-4 items-center justify-center">
-                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-20"></span>
-                                <Circle className="relative h-4 w-4 text-brand-fg fill-brand" />
+                                <span className="absolute inline-flex h-full w-full rounded-full bg-brand opacity-20"></span>
+                                <Circle className="relative h-4 w-4 text-foreground fill-brand" />
                               </div>
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between mb-1">
-                              <p className={cn("text-sm truncate pr-2 transition-colors", !sub.read ? "font-bold text-foreground" : "font-semibold text-neutral-300", isActive && "text-brand-fg")}>
+                              <p className={cn("text-sm truncate pr-2 transition-colors", !sub.read ? "font-semibold text-foreground" : "font-semibold text-neutral-300", isActive && "text-foreground")}>
                                 {sub.data.name || sub.data.email || 'Anonymous Submission'}
                               </p>
-                              <span className={cn("text-[10px] shrink-0 whitespace-nowrap", !sub.read ? "text-brand-fg font-medium" : "text-neutral-500")}>
+                              <span className={cn("text-[11px] shrink-0 whitespace-nowrap", !sub.read ? "text-foreground font-medium" : "text-neutral-500")}>
                                 {formatDistanceToNow(new Date(sub.createdAt), { addSuffix: true }).replace('about ', '')}
                               </span>
                             </div>
-                            <p className={cn("text-[11px] font-mono mb-1 uppercase tracking-wider", isActive ? "text-brand-fg/80" : "text-neutral-500")}>
+                            <p className={cn("text-[11px] font-mono mb-1", isActive ? "text-foreground/80" : "text-neutral-500")}>
                               {sub.formName}
                             </p>
                             <p className={cn("text-xs truncate", !sub.read ? "text-neutral-300 font-medium" : "text-neutral-500")}>
@@ -185,7 +186,7 @@ export default function FormsInboxPage() {
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <div className="flex items-center gap-3 mb-2">
-                          <span className="bg-brand/10 text-brand-fg text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-border-strong">
+                          <span className="bg-surface-2 text-foreground text-[11px] font-semibold px-2.5 py-1 rounded-full border border-border-strong">
                             {activeSub.formName}
                           </span>
                           <span className="flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
@@ -193,7 +194,7 @@ export default function FormsInboxPage() {
                             {new Date(activeSub.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}
                           </span>
                         </div>
-                        <CardTitle className="text-2xl font-bold tracking-tight text-foreground mb-2">
+                        <CardTitle className="text-2xl font-semibold tracking-tight text-foreground mb-2">
                           {activeSub.data.subject || `New submission from ${activeSub.data.name || 'Anonymous'}`}
                         </CardTitle>
                         <CardDescription className="text-base flex items-center gap-2">
@@ -230,7 +231,7 @@ export default function FormsInboxPage() {
 
                       {/* Other fields */}
                       <div>
-                        <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-widest mb-5 flex items-center gap-3">
+                        <h4 className="text-xs font-semibold text-neutral-500 mb-5 flex items-center gap-3">
                           Submission Details
                           <div className="h-px bg-border-strong flex-1" />
                         </h4>
@@ -239,7 +240,7 @@ export default function FormsInboxPage() {
                             if (key === 'message') return null; // already shown above
                             return (
                               <div key={key} className="bg-surface-2/30 border border-border rounded-xl p-4 transition-colors hover:border-neutral-700">
-                                <dt className="text-[10px] text-brand-fg uppercase tracking-wider mb-2 font-bold">{key}</dt>
+                                <dt className="text-[11px] text-foreground mb-2 font-semibold">{key}</dt>
                                 <dd className="text-sm font-medium text-neutral-200 break-words">
                                   {typeof val === 'object' ? JSON.stringify(val) : String(val)}
                                 </dd>

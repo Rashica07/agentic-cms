@@ -16,6 +16,8 @@ export interface SiteBlockTypeDef {
  */
 export interface SiteSchema {
   tenantSlug: string;
+  /** Other workspaces that use the same site, e.g. a local development copy. */
+  aliases?: string[];
   siteName: string;
   siteUrl: string;
   blockTypes: SiteBlockTypeDef[];

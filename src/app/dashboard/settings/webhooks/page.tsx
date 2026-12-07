@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Switch } from '@/components/ui/switch';
 import { Webhook as WebhookIcon, Plus, Trash2, Edit2, X, Loader2, ShieldCheck, ShieldAlert } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { formatDistanceToNow } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useWebhooks, useWebhookMutations, WEBHOOK_EVENTS, type Webhook } from '@/hooks/useWebhooks';
@@ -91,10 +91,10 @@ export default function WebhooksSettingsPage() {
   return (
     <div className="space-y-6 pb-10 anim-fade-in">
       <Card className="bg-surface border-border shadow-sm">
-        <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 pb-4">
-          <div className="space-y-1">
+        <CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-border/50 pb-4">
+          <div className="min-w-0 flex-1 space-y-1">
             <CardTitle className="flex items-center gap-2 text-base font-semibold">
-              <WebhookIcon className="h-4 w-4 text-brand-fg" /> Webhooks
+              <WebhookIcon className="h-4 w-4 text-foreground" /> Webhooks
             </CardTitle>
             <CardDescription>
               POST a signed payload to your systems whenever content changes.
@@ -126,11 +126,11 @@ export default function WebhooksSettingsPage() {
                     <div className="flex items-center gap-2">
                       <p className="truncate text-sm font-medium text-foreground">{hook.name}</p>
                       {hook.secret ? (
-                        <span title="Payloads are HMAC-signed" className="inline-flex items-center gap-1 rounded bg-green-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-green-400">
+                        <span title="Payloads are HMAC-signed" className="inline-flex items-center gap-1 rounded bg-green-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-green-400">
                           <ShieldCheck className="h-2.5 w-2.5" /> Signed
                         </span>
                       ) : (
-                        <span title="No signing secret set" className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-amber-400">
+                        <span title="No signing secret set" className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-amber-400">
                           <ShieldAlert className="h-2.5 w-2.5" /> Unsigned
                         </span>
                       )}
@@ -138,13 +138,13 @@ export default function WebhooksSettingsPage() {
                     <p className="truncate font-mono text-[11px] text-neutral-500">{hook.url}</p>
                     <div className="flex flex-wrap items-center gap-1">
                       {(hook.events ?? []).map((ev) => (
-                        <span key={ev} className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[9px] text-neutral-400">
+                        <span key={ev} className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-neutral-400">
                           {ev}
                         </span>
                       ))}
                     </div>
                     {hook.lastTriggeredAt && (
-                      <p className="text-[10px] text-neutral-600">
+                      <p className="text-[11px] text-neutral-600">
                         Last fired {formatDistanceToNow(new Date(hook.lastTriggeredAt), { addSuffix: true })}
                         {hook.lastStatus && (
                           <span className={cn('ml-1.5 font-medium', hook.lastStatus.startsWith('2') ? 'text-green-400' : 'text-red-400')}>
@@ -175,7 +175,7 @@ export default function WebhooksSettingsPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setModalOpen(false)} />
-          <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-2xl">
+          <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-lg">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-foreground">{editing ? 'Edit webhook' : 'New webhook'}</h3>
               <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => setModalOpen(false)}>
@@ -197,7 +197,7 @@ export default function WebhooksSettingsPage() {
               <Label>Events</Label>
               <div className="grid grid-cols-2 gap-2">
                 {WEBHOOK_EVENTS.map((ev) => (
-                  <label key={ev.value} className="flex cursor-pointer items-center gap-2 rounded-md border border-border bg-surface-2 px-2.5 py-2">
+                  <label key={ev.value} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5 py-2">
                     <Checkbox
                       checked={form.events.includes(ev.value)}
                       onCheckedChange={(c) =>

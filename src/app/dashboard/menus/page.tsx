@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { GripVertical, Plus, Trash2, LayoutList, Check, X, Navigation } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -60,7 +60,8 @@ export default function MenusPage() {
     <PlanGate feature="menus">
       <div className="space-y-6">
         <div>
-          <h1 className="text-[19px] font-semibold tracking-[-0.01em] flex items-center gap-2"> Navigation & Menus
+          <h1 className="text-[32px] leading-tight font-medium tracking-tight flex items-center gap-3">
+            Navigation and menus
           </h1>
           <p className="text-sm text-neutral-400 mt-1">
             Build and manage your site's navigation structures.
@@ -75,17 +76,17 @@ export default function MenusPage() {
             {/* Sidebar: Menu List */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">All Menus</h3>
+                <h3 className="font-medium">All menus</h3>
                 <Button variant="ghost" size="icon" onClick={() => setIsCreating(true)}>
                   <Plus className="h-4 w-4" />
                 </Button>
               </div>
 
               {isCreating && (
-                <Card className="border-brand border-dashed bg-surface-2/50">
+                <Card className="border-brand border-dashed bg-surface-2">
                   <CardContent className="p-3 space-y-3">
-                    <Input id="new-menu-name" placeholder="Menu Name (e.g. Footer)" className="h-8 text-sm" />
-                    <Input id="new-menu-slug" placeholder="slug (e.g. footer-nav)" className="h-8 text-sm" />
+                    <Input id="new-menu-name" placeholder="Menu name, e.g. Footer" className="h-8 text-sm" />
+                    <Input id="new-menu-slug" placeholder="Slug, e.g. footer-nav" className="h-8 text-sm" />
                     <div className="flex gap-2">
                       <Button 
                         size="sm" 
@@ -112,7 +113,7 @@ export default function MenusPage() {
                     key={menu.id}
                     onClick={() => setActiveMenuId(menu.id)}
                     className={cn(
-                      "w-full flex items-center justify-between p-3 rounded-lg border transition-all text-left",
+                      "w-full flex items-center justify-between p-3 rounded-xl border transition-[color,background-color,border-color,opacity,transform] text-left",
                       (activeMenuId === menu.id || (!activeMenuId && activeMenu?.id === menu.id))
                         ? "bg-muted border-border shadow-sm"
                         : "bg-transparent border-transparent hover:bg-muted"
@@ -120,7 +121,7 @@ export default function MenusPage() {
                   >
                     <div>
                       <p className="text-sm font-medium">{menu.name}</p>
-                      <p className="text-[10px] text-neutral-500 font-mono">{menu.slug}</p>
+                      <p className="text-[11px] text-neutral-500 font-mono">{menu.slug}</p>
                     </div>
                     <Navigation className="h-4 w-4 text-neutral-600" />
                   </button>
@@ -198,7 +199,7 @@ function MenuBuilder({ menu }: { menu: Menu }) {
             <p className="text-xs text-neutral-400 font-mono mt-1">slug: {menu.slug}</p>
           </div>
           <Button onClick={saveMenu} disabled={saving} className="gap-2">
-            <Check className="h-4 w-4" /> Save Menu
+            <Check className="h-4 w-4" /> Save menu
           </Button>
         </div>
       </CardHeader>
@@ -206,13 +207,13 @@ function MenuBuilder({ menu }: { menu: Menu }) {
       <CardContent className="p-6 flex-1 bg-muted/50">
         <div className="space-y-3">
           {items.map((item, i) => (
-            <div key={item.id} className="flex items-center gap-3 bg-card border border-border p-3 rounded-lg group">
+            <div key={item.id} className="flex items-center gap-3 bg-card border border-border p-3 rounded-xl group">
               <div className="cursor-grab p-1 text-neutral-600 hover:text-neutral-300 active:cursor-grabbing">
                 <GripVertical className="h-5 w-5" />
               </div>
               <div className="grid grid-cols-2 gap-4 flex-1">
                 <div className="space-y-1">
-                  <Label className="text-[10px] text-neutral-500 uppercase tracking-wider">Label</Label>
+                  <Label className="text-[11px] text-neutral-500">Label</Label>
                   <Input 
                     value={item.label} 
                     onChange={e => updateItem(item.id, 'label', e.target.value)}
@@ -220,7 +221,7 @@ function MenuBuilder({ menu }: { menu: Menu }) {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-[10px] text-neutral-500 uppercase tracking-wider">URL</Label>
+                  <Label className="text-[11px] text-neutral-500">URL</Label>
                   <Input 
                     value={item.url} 
                     onChange={e => updateItem(item.id, 'url', e.target.value)}
@@ -235,13 +236,13 @@ function MenuBuilder({ menu }: { menu: Menu }) {
           ))}
 
           {items.length === 0 && (
-            <div className="py-8 text-center text-sm text-neutral-500 border border-dashed border-border rounded-lg">
+            <div className="py-8 text-center text-sm text-neutral-500 border border-dashed border-border rounded-xl">
               No links in this menu. Add one below.
             </div>
           )}
 
           <Button variant="outline" className="w-full border-dashed gap-2 text-neutral-400 hover:text-foreground" onClick={addItem}>
-            <Plus className="h-4 w-4" /> Add Link
+            <Plus className="h-4 w-4" /> Add link
           </Button>
         </div>
       </CardContent>

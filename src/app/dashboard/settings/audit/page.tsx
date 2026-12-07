@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ScrollText, Activity } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 
 export default function AuditSettingsPage() {
   const { data: session } = useSession();
@@ -35,8 +35,8 @@ export default function AuditSettingsPage() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="pb-4 border-b border-border/50">
           <CardTitle className="text-lg font-semibold flex items-center gap-2">
-            <ScrollText className="h-5 w-5 text-brand-fg" />
-            Activity & Audit Log
+            <ScrollText className="h-5 w-5 text-foreground" />
+            Activity log
           </CardTitle>
           <CardDescription className="text-neutral-400 mt-1">Review actions taken across your workspace.</CardDescription>
         </CardHeader>
@@ -55,7 +55,7 @@ export default function AuditSettingsPage() {
               {logs.map((log) => (
                 <tr key={log.id} className="hover:bg-surface-2/30">
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-neutral-800 text-neutral-300">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-neutral-800 text-neutral-300">
                       {log.action}
                     </span>
                   </td>

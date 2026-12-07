@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { Lock, CreditCard, ShieldCheck, CheckCircle2, Loader2 } from 'lucide-react';
 
 const PLANS: Record<string, { price: number; name: string }> = {
@@ -54,7 +54,7 @@ export default function MockStripePage() {
       // showing "Payment Required" even though the payment succeeded.
       await update();
       setSuccess(true);
-      toast.success('Payment submitted successfully!');
+      toast.success('Payment submitted');
 
       // Wait a bit, then take them to a pending state page or dashboard
       setTimeout(() => {
@@ -75,7 +75,7 @@ export default function MockStripePage() {
           <div className="mx-auto w-20 h-20 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mb-6">
             <CheckCircle2 className="h-10 w-10" />
           </div>
-          <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-foreground">Payment Received!</h1>
+          <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground">Payment received</h1>
           <p className="text-neutral-400 max-w-md mx-auto">
             Your payment is currently pending admin approval. You will receive an email once your workspace is fully activated.
           </p>
@@ -92,14 +92,14 @@ export default function MockStripePage() {
       {/* Stripe-like Header */}
       <div className="w-full max-w-3xl flex justify-between items-center mb-8">
         <div className="flex items-center gap-2 text-foreground">
-          <div className="h-8 w-8 bg-brand rounded-lg flex items-center justify-center">
+          <div className="h-8 w-8 bg-brand rounded-xl flex items-center justify-center shadow-lg">
             <ShieldCheck className="h-5 w-5 text-foreground" />
           </div>
-          <span className="font-bold text-xl tracking-tight">OMNI</span>
+          <span className="font-semibold text-xl tracking-tight">OMNI Pulse</span>
         </div>
         <div className="text-right">
-          <p className="text-sm text-neutral-400">Total Due</p>
-          <p className="text-2xl font-bold text-foreground">${planDetails.price}.00</p>
+          <p className="text-sm text-neutral-400">Total due</p>
+          <p className="text-2xl font-semibold text-foreground">${planDetails.price}.00</p>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ export default function MockStripePage() {
         {/* Left Col: Order Summary */}
         <div className="md:col-span-2 space-y-6">
           <div>
-            <h2 className="text-neutral-400 text-sm font-semibold uppercase tracking-wider mb-4">Order Summary</h2>
+            <h2 className="text-neutral-400 text-sm font-semibold mb-4">Order summary</h2>
             <div className="space-y-4">
               <div className="flex justify-between items-start">
                 <div>
@@ -118,7 +118,7 @@ export default function MockStripePage() {
                 <p className="text-foreground font-medium">${planDetails.price}.00</p>
               </div>
               <div className="h-px bg-neutral-800 w-full" />
-              <div className="flex justify-between items-start font-bold">
+              <div className="flex justify-between items-start font-semibold">
                 <p className="text-foreground">Total</p>
                 <p className="text-foreground">${planDetails.price}.00</p>
               </div>
@@ -130,23 +130,23 @@ export default function MockStripePage() {
             <p className="text-xs text-neutral-400 leading-relaxed">
               This is a secure 256-bit SSL encrypted payment. 
               <br/><br/>
-              <em>Note: This is a mock payment page for OMNI. Your card will not be charged. Admin approval is required to activate the account.</em>
+              <em>Note: This is a mockup payment page for the OMNI Pulse platform. Your card will not be charged. Admin approval is required to activate the account.</em>
             </p>
           </div>
         </div>
 
         {/* Right Col: Payment Form */}
         <div className="md:col-span-3">
-          <Card className="bg-neutral-900 border-neutral-800 shadow-2xl">
+          <Card className="bg-neutral-900 border-neutral-800 shadow-lg">
             <CardHeader className="border-b border-neutral-800/50 pb-6">
-              <CardTitle className="text-xl">Payment Details</CardTitle>
+              <CardTitle className="text-xl">Payment details</CardTitle>
               <CardDescription>Enter your card information below.</CardDescription>
             </CardHeader>
             <CardContent className="pt-6">
               <form id="payment-form" onSubmit={handleSubmit} className="space-y-5">
                 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-neutral-400">Email Address</Label>
+                  <Label htmlFor="email" className="text-neutral-400">Email address</Label>
                   <Input 
                     id="email"
                     type="email" 
@@ -169,7 +169,7 @@ export default function MockStripePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="card" className="text-neutral-400">Card Information</Label>
+                  <Label htmlFor="card" className="text-neutral-400">Card information</Label>
                   <div className="relative">
                     <Input 
                       id="card"
@@ -204,7 +204,7 @@ export default function MockStripePage() {
               <Button 
                 type="submit" 
                 form="payment-form" 
-                className="w-full h-12 text-base font-bold bg-brand hover:bg-brand/90"
+                className="w-full h-12 text-base font-semibold bg-brand hover:bg-brand/90"
                 disabled={loading}
               >
                 {loading ? (

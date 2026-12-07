@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { ArrowRightLeft, Plus, Trash2, Edit2, X, Loader2, ArrowLeft, ArrowRight } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { useRedirects, useRedirectMutations, type Redirect } from '@/hooks/useRedirects';
 
@@ -88,7 +88,8 @@ export default function RedirectsPage() {
           <Button variant="ghost" size="icon"><ArrowLeft className="h-4 w-4" /></Button>
         </Link>
         <div>
-          <h1 className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.01em] text-foreground"> Redirects
+          <h1 className="flex items-center gap-2 text-[32px] leading-tight font-medium tracking-tight text-foreground">
+            Redirects
           </h1>
           <p className="mt-1 text-sm text-neutral-400">
             Send old URLs to new ones so links and search rankings survive a restructure.
@@ -97,8 +98,8 @@ export default function RedirectsPage() {
       </div>
 
       <Card className="bg-surface border-border shadow-sm">
-        <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 pb-4">
-          <div className="space-y-1">
+        <CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-border/50 pb-4">
+          <div className="min-w-0 flex-1 space-y-1">
             <CardTitle className="text-base font-semibold">Rules</CardTitle>
             <CardDescription>
               {redirects?.length ? `${redirects.length} rule${redirects.length === 1 ? '' : 's'}` : 'No rules yet'}
@@ -143,13 +144,13 @@ export default function RedirectsPage() {
                         <div className="flex items-center gap-2 font-mono text-xs">
                           <span className="text-neutral-300">{r.fromPath}</span>
                           <ArrowRight className="h-3 w-3 shrink-0 text-neutral-600" />
-                          <span className="text-brand-fg">{r.toPath}</span>
+                          <span className="text-foreground">{r.toPath}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <span className={cn(
-                          'rounded px-1.5 py-0.5 text-[10px] font-bold',
-                          r.statusCode === 301 ? 'bg-blue-500/10 text-blue-400' : 'bg-purple-500/10 text-purple-400',
+                          'rounded px-1.5 py-0.5 text-[11px] font-semibold',
+                          r.statusCode === 301 ? 'bg-surface-2 text-neutral-300' : 'bg-surface-2 text-neutral-300',
                         )}>
                           {r.statusCode}
                         </span>
@@ -182,7 +183,7 @@ export default function RedirectsPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setModalOpen(false)} />
-          <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-2xl">
+          <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-lg">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-foreground">{editing ? 'Edit redirect' : 'New redirect'}</h3>
               <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => setModalOpen(false)}>
@@ -206,7 +207,7 @@ export default function RedirectsPage() {
                 id="code"
                 value={form.statusCode}
                 onChange={(e) => setForm({ ...form, statusCode: Number(e.target.value) })}
-                className="flex h-9 w-full rounded-md border border-border-strong bg-surface-2 px-3 py-1 text-sm shadow-sm focus-visible:outline-none"
+                className="flex h-9 w-full rounded-lg border border-border-strong bg-surface-2 px-3 py-1 text-sm shadow-sm focus-visible:outline-none"
               >
                 <option value={301}>301 — Permanent (passes SEO ranking)</option>
                 <option value={302}>302 — Temporary</option>

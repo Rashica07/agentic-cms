@@ -6,7 +6,7 @@ import { usePage, usePages, useUpdatePage, useDeletePage } from '@/hooks/usePage
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { ArrowLeft, Save, Paintbrush, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { Switch } from '@/components/ui/switch';
@@ -64,7 +64,7 @@ export default function EditPost() {
         },
       });
       
-      toast.success('Post saved successfully!');
+      toast.success('Post saved');
     } catch (error: any) {
       toast.error(error.message || 'Failed to save post');
     }
@@ -99,7 +99,7 @@ export default function EditPost() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-foreground">{page.title}</h1>
+            <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground">{page.title}</h1>
             <p className="text-sm text-neutral-400">Manage post metadata and categories.</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -111,8 +111,8 @@ export default function EditPost() {
                 <Paintbrush className="h-4 w-4" /> Visual Editor
               </Button>
             </Link>
-            <Button type="submit" isLoading={isUpdating} className="bg-brand text-brand-foreground hover:bg-brand-hover gap-2">
-              <Save className="h-4 w-4" /> Save Changes
+            <Button type="submit" isLoading={isUpdating} className="bg-brand text-black hover:bg-brand-hover gap-2">
+              <Save className="h-4 w-4" /> Save changes
             </Button>
           </div>
         </div>
@@ -121,7 +121,7 @@ export default function EditPost() {
           <CardContent className="pt-6 space-y-6">
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-neutral-300 mb-1.5 block">Post Title</label>
+                <label className="text-sm font-medium text-neutral-300 mb-1.5 block">Post title</label>
                 <Input 
                   value={title} 
                   onChange={handleTitleChange}
@@ -131,7 +131,7 @@ export default function EditPost() {
 
               <div>
                 <label className="text-sm font-medium text-neutral-300 mb-1.5 block">URL Slug</label>
-                <div className="flex rounded-md shadow-sm">
+                <div className="flex rounded-lg shadow-sm">
                   <span className="inline-flex items-center rounded-l-md border border-r-0 border-border-strong bg-surface-2 px-3 text-neutral-500 sm:text-sm">
                     /posts/
                   </span>
@@ -146,7 +146,7 @@ export default function EditPost() {
               <div>
                 <label className="text-sm font-medium text-neutral-300 mb-1.5 block">Category</label>
                 <select 
-                  className="w-full h-10 rounded-md border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
+                  className="w-full h-10 rounded-lg border border-border-strong bg-surface-2 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand"
                   value={categoryId}
                   onChange={e => setCategoryId(e.target.value)}
                 >
@@ -157,9 +157,9 @@ export default function EditPost() {
                 </select>
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-border-strong bg-surface-2/50 p-4">
+              <div className="flex items-center justify-between rounded-xl border border-border-strong bg-surface-2/50 p-4">
                 <div>
-                  <h4 className="text-sm font-medium text-foreground">Publish Status</h4>
+                  <h4 className="text-sm font-medium text-foreground">Publish status</h4>
                   <p className="text-[13px] text-neutral-400 mt-0.5">Make this post visible to the public.</p>
                 </div>
                 <Switch 
@@ -173,16 +173,16 @@ export default function EditPost() {
         </Card>
       </form>
 
-      <div className="mt-8 p-6 rounded-xl border border-border-strong bg-gradient-to-br from-brand/5 to-transparent flex items-center justify-between">
+      <div className="mt-8 p-6 rounded-xl border border-border-strong bg-surface flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-bold text-foreground mb-1">Design this post</h3>
+          <h3 className="text-lg font-semibold text-foreground mb-1">Design this post</h3>
           <p className="text-sm text-neutral-400 max-w-md">
             The post content is managed through the Visual Editor. You can add text blocks, images, headers, and completely customize the layout.
           </p>
         </div>
         <Link href={`/dashboard/builder/editor?page=${id}`}>
-          <Button size="lg" className="bg-brand text-brand-foreground hover:bg-brand-hover gap-2">
-            <Paintbrush className="h-5 w-5" /> Open Visual Editor
+          <Button size="lg" className="bg-brand text-black hover:bg-brand-hover gap-2 shadow-lg">
+            <Paintbrush className="h-5 w-5" /> Open visual editor
           </Button>
         </Link>
       </div>

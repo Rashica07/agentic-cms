@@ -1,10 +1,13 @@
 import { withAuth } from 'next-auth/middleware';
 import { NextResponse } from 'next/server';
 
+/**
+ * Auth gate for the dashboard (Next.js 16 `proxy` convention — the renamed
+ * `middleware`). `withAuth` redirects unauthenticated requests to /login;
+ * everything else falls through untouched.
+ */
 export default withAuth(
-  function middleware(req) {
-    // If we have an error refreshing the token, we can catch it here or in a client component
-    // But for now, withAuth handles the basic unauthenticated redirects.
+  function proxy() {
     return NextResponse.next();
   },
   {
@@ -18,7 +21,7 @@ export default withAuth(
     pages: {
       signIn: '/login',
     },
-  }
+  },
 );
 
 export const config = {

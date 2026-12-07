@@ -18,7 +18,7 @@ const DropdownMenuContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        'anim-scale-in z-50 min-w-40 overflow-hidden rounded-xl border border-border-strong bg-surface-2 p-1.5 shadow-xl',
+        'anim-scale-in z-50 min-w-40 overflow-hidden rounded-xl border border-border-strong bg-surface-2 p-1.5 shadow-lg',
         className
       )}
       {...props}
@@ -36,10 +36,10 @@ const DropdownMenuItem = React.forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      'cursor-pointer rounded-md px-2 py-1.5 text-sm outline-none transition-colors',
+      'cursor-pointer rounded-lg px-2 py-1.5 text-sm outline-none transition-colors',
       variant === 'destructive'
         ? 'text-red-400 hover:bg-red-500/10 hover:text-red-300'
-        : 'text-neutral-200 hover:bg-brand/10 hover:text-brand-fg',
+        : 'text-neutral-200 hover:bg-surface-2 hover:text-foreground',
       'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className
     )}

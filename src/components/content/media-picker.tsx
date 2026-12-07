@@ -65,7 +65,7 @@ export function MediaPicker({
       {/* Selected previews */}
       <div className="flex flex-wrap items-center gap-2">
         {selected.map((url) => (
-          <div key={url} className="group relative h-20 w-20 overflow-hidden rounded-lg border border-border-strong bg-surface-2">
+          <div key={url} className="group relative h-20 w-20 overflow-hidden rounded-xl border border-border-strong bg-surface-2">
             {/* Media URLs are arbitrary/remote — <img> avoids next/image host config. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetSrc(url)} alt="" className="h-full w-full object-cover" />
@@ -83,10 +83,10 @@ export function MediaPicker({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border-strong bg-surface-2/50 text-neutral-500 transition-colors hover:border-brand/50 hover:text-brand-fg"
+            className="flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border-strong bg-surface-2/50 text-neutral-500 transition-colors hover:border-brand/50 hover:text-foreground"
           >
             <Plus className="h-4 w-4" />
-            <span className="text-[10px]">Select</span>
+            <span className="text-[11px]">Select</span>
           </button>
         )}
       </div>
@@ -94,7 +94,7 @@ export function MediaPicker({
       {open && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="relative flex max-h-[70vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-2xl">
+          <div className="relative flex max-h-[70vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-lg">
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div className="flex min-w-0 items-center gap-2">
                 {folderId && (
@@ -145,9 +145,9 @@ export function MediaPicker({
                           key={folder.id}
                           type="button"
                           onClick={() => { setFolderId(folder.id); setFolderName(folder.name); }}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface-2 px-2.5 py-1.5 text-xs text-neutral-300 transition-colors hover:border-brand/40 hover:text-foreground"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-border-strong bg-surface-2 px-2.5 py-1.5 text-xs text-neutral-300 transition-colors hover:border-brand/40 hover:text-foreground"
                         >
-                          <Folder className="h-3.5 w-3.5 shrink-0 text-brand-fg" />
+                          <Folder className="h-3.5 w-3.5 shrink-0 text-foreground" />
                           {folder.name}
                         </button>
                       ))}
@@ -163,18 +163,18 @@ export function MediaPicker({
                           type="button"
                           onClick={() => pick(asset.url)}
                           className={cn(
-                            'group relative aspect-square overflow-hidden rounded-lg border-2 bg-surface-2 transition-all',
+                            'group relative aspect-square overflow-hidden rounded-xl border-2 bg-surface-2 transition-[color,background-color,border-color,opacity,transform]',
                             active ? 'border-brand' : 'border-transparent hover:border-border-strong',
                           )}
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={assetSrc(asset.url)} alt={asset.altText ?? ''} className="h-full w-full object-cover" />
                           {!asset.altText && (
-                            <span className="absolute left-1 top-1 rounded bg-amber-500/90 px-1 text-[8px] font-bold text-black" title="Missing alt text">
+                            <span className="absolute left-1 top-1 rounded bg-amber-500/90 px-1 text-[8px] font-semibold text-black" title="Missing alt text">
                               ALT
                             </span>
                           )}
-                          <span className="absolute inset-x-0 bottom-0 truncate bg-black/70 px-1 py-0.5 text-[9px] text-neutral-300">
+                          <span className="absolute inset-x-0 bottom-0 truncate bg-black/70 px-1 py-0.5 text-[11px] text-neutral-300">
                             {asset.filename}
                           </span>
                         </button>

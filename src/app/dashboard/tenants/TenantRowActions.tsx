@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { approveTenant, denyTenant } from './actions';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { Check, X, Loader2, LogIn, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,7 +42,7 @@ export function TenantRowActions({ tenantId, status, slug, name }: { tenantId: s
     setLoading('deny');
     try {
       await denyTenant(tenantId);
-      toast.success('Tenant denied successfully!');
+      toast.success('Tenant denied');
     } catch (err: any) {
       toast.error(err.message || 'Failed to deny tenant');
     } finally {
@@ -67,7 +67,7 @@ export function TenantRowActions({ tenantId, status, slug, name }: { tenantId: s
           variant="outline"
           size="sm"
           onClick={handleSwitchCMS}
-          className="text-blue-400 hover:text-blue-500 hover:bg-blue-500/10 border-blue-500/20"
+          className="text-neutral-300 hover:text-neutral-300 hover:bg-surface-2 border-border-strong"
           title="Login to this Tenant's CMS"
         >
           <LogIn className="w-4 h-4 mr-1" />
@@ -108,7 +108,7 @@ export function TenantRowActions({ tenantId, status, slug, name }: { tenantId: s
             </Button>
           </>
         ) : (
-          <span className="text-xs text-neutral-500 ml-2 uppercase tracking-wider font-semibold">
+          <span className="text-xs text-neutral-500 ml-2 font-semibold">
             {status.replace('_', ' ')}
           </span>
         )}
@@ -116,9 +116,9 @@ export function TenantRowActions({ tenantId, status, slug, name }: { tenantId: s
 
       {isApproveModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-card border border-border rounded-xl p-6 shadow-xl space-y-6">
+          <div className="w-full max-w-md bg-card border border-border rounded-xl p-6 shadow-lg space-y-6">
             <div>
-              <h3 className="text-xl font-bold text-foreground">Approve Tenant</h3>
+              <h3 className="text-xl font-semibold text-foreground">Approve tenant</h3>
               <p className="text-sm text-muted-foreground mt-1">
                 Enter the tenant owner's email address. An account will be created if they don't exist.
               </p>
@@ -138,7 +138,7 @@ export function TenantRowActions({ tenantId, status, slug, name }: { tenantId: s
                 />
               </div>
 
-              <div className="flex items-center space-x-2 mt-4 p-3 bg-green-500/10 border border-green-500/20 rounded-lg">
+              <div className="flex items-center space-x-2 mt-4 p-3 bg-green-500/10 border border-green-500/20 rounded-xl">
                 <input
                   type="checkbox"
                   id="cash-payment"
@@ -164,7 +164,7 @@ export function TenantRowActions({ tenantId, status, slug, name }: { tenantId: s
                 <Button
                   type="submit"
                   disabled={loading !== null}
-                  className="bg-brand text-brand-foreground hover:bg-brand/90 font-semibold"
+                  className="bg-brand text-black hover:bg-brand/90 font-semibold"
                 >
                   {loading === 'approve' ? 'Approving...' : (paidInCash ? 'Approve Cash Payment' : 'Confirm Approval')}
                 </Button>

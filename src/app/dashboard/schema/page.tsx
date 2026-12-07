@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 
 type ContentField = {
   id: string;
@@ -136,7 +136,7 @@ export default function SchemaBuilderPage() {
       {/* LEFT PANEL - Types List */}
       <div className="w-64 border-r border-border bg-surface flex flex-col shrink-0">
         <div className="p-4 border-b border-border flex items-center justify-between">
-          <h2 className="font-semibold text-sm">Content Types</h2>
+          <h2 className="font-semibold text-sm">Content types</h2>
           <Button size="sm" variant="ghost" className="h-7 w-7 p-0" onClick={() => setTypeModalOpen(true)}>
             <Plus className="h-4 w-4" />
           </Button>
@@ -146,8 +146,8 @@ export default function SchemaBuilderPage() {
             <button
               key={type.id}
               onClick={() => setSelectedType(type)}
-              className={`w-full flex items-center gap-2 px-3 py-2 text-sm rounded-md transition-colors ${
-                selectedType?.id === type.id ? 'bg-brand/10 text-brand-fg font-medium' : 'text-neutral-400 hover:text-neutral-200 hover:bg-surface-2'
+              className={`w-full flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-colors ${
+                selectedType?.id === type.id ? 'bg-surface-2 text-foreground font-medium' : 'text-neutral-400 hover:text-neutral-200 hover:bg-surface-2'
               }`}
             >
               <Database className="h-4 w-4" />
@@ -167,11 +167,11 @@ export default function SchemaBuilderPage() {
             <div className="p-6 border-b border-border bg-surface/50">
               <div className="flex items-center justify-between">
                 <div>
-                  <h1 className="text-xl font-bold text-white">{selectedType.name}</h1>
+                  <h1 className="text-[32px] leading-tight font-medium text-foreground">{selectedType.name}</h1>
                   <p className="text-sm text-neutral-400 mt-1 font-mono">{selectedType.apiId}</p>
                 </div>
                 <Button onClick={() => setFieldModalOpen(true)} className="gap-2">
-                  <Plus className="h-4 w-4" /> Add Field
+                  <Plus className="h-4 w-4" /> Add field
                 </Button>
               </div>
             </div>
@@ -179,18 +179,18 @@ export default function SchemaBuilderPage() {
             <div className="flex-1 p-6 overflow-y-auto custom-scrollbar">
               <div className="space-y-3 max-w-3xl">
                 {selectedType.fields.map(field => (
-                  <div key={field.id} className="flex items-center gap-4 p-4 rounded-lg border border-border bg-surface group hover:border-border-strong transition-colors">
+                  <div key={field.id} className="flex items-center gap-4 p-4 rounded-xl border border-border bg-surface group hover:border-border-strong transition-colors">
                     <GripVertical className="h-4 w-4 text-neutral-600 cursor-move" />
                     
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         <span className="font-medium text-sm text-neutral-200">{field.label}</span>
-                        {field.required && <span className="text-[10px] uppercase font-bold text-red-400 bg-red-400/10 px-1.5 py-0.5 rounded">Required</span>}
+                        {field.required && <span className="text-[11px] font-semibold text-red-400 bg-red-400/10 px-1.5 py-0.5 rounded">Required</span>}
                       </div>
                       <div className="text-xs text-neutral-500 font-mono mt-1">{field.apiId}</div>
                     </div>
                     
-                    <div className="px-3 py-1 bg-surface-2 rounded-md border border-border/50 text-xs text-neutral-400 capitalize">
+                    <div className="px-3 py-1 bg-surface-2 rounded-lg border border-border/50 text-xs text-neutral-400 capitalize">
                       {field.type}
                     </div>
                     
@@ -210,7 +210,7 @@ export default function SchemaBuilderPage() {
                     <Database className="h-12 w-12 text-neutral-600 mx-auto mb-3" />
                     <h3 className="text-sm font-medium text-neutral-300">No fields yet</h3>
                     <p className="text-xs text-neutral-500 mt-1 mb-4">Add your first field to define the structure for {selectedType.name}.</p>
-                    <Button onClick={() => setFieldModalOpen(true)} variant="outline" size="sm">Add Field</Button>
+                    <Button onClick={() => setFieldModalOpen(true)} variant="outline" size="sm">Add field</Button>
                   </div>
                 )}
               </div>
@@ -227,10 +227,10 @@ export default function SchemaBuilderPage() {
       {/* Create Type Modal */}
       <Dialog open={isTypeModalOpen} onOpenChange={setTypeModalOpen}>
         <DialogContent className="max-w-md">
-          <DialogTitle className="mb-4">Create Content Type</DialogTitle>
+          <DialogTitle className="mb-4">Create content type</DialogTitle>
           <form onSubmit={handleCreateType} className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="name">Display Name</Label>
+              <Label htmlFor="name">Display name</Label>
               <Input id="name" required value={newTypeName} onChange={e => {
                 setNewTypeName(e.target.value);
                 setNewTypeApiId(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
@@ -255,7 +255,7 @@ export default function SchemaBuilderPage() {
           <DialogTitle className="mb-4">Add Field to {selectedType?.name}</DialogTitle>
           <form onSubmit={handleCreateField} className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="fieldLabel">Field Label</Label>
+                <Label htmlFor="fieldLabel">Field label</Label>
                 <Input id="fieldLabel" required value={newFieldLabel} onChange={e => {
                   setNewFieldLabel(e.target.value);
                   setNewFieldApiId(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
@@ -272,10 +272,10 @@ export default function SchemaBuilderPage() {
                     id="fieldType"
                     value={newFieldType}
                     onChange={e => setNewFieldType(e.target.value)}
-                    className="w-full h-9 rounded-md border border-input bg-surface-2 px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                    className="w-full h-9 rounded-lg border border-input bg-surface-2 px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <option value="text">Text (Short)</option>
-                    <option value="richtext">Rich Text</option>
+                    <option value="richtext">Rich text</option>
                     <option value="number">Number</option>
                     <option value="boolean">Boolean</option>
                     <option value="date">Date</option>
@@ -287,12 +287,12 @@ export default function SchemaBuilderPage() {
               </div>
               {newFieldType === 'reference' && (
                 <div className="space-y-1.5">
-                  <Label htmlFor="referenceTarget">Reference Target</Label>
+                  <Label htmlFor="referenceTarget">Reference target</Label>
                   <select
                     id="referenceTarget"
                     value={newFieldConfig.targetApiId || ''}
                     onChange={e => setNewFieldConfig({ ...newFieldConfig, targetApiId: e.target.value })}
-                    className="w-full h-9 rounded-md border border-input bg-surface-2 px-3 py-1 text-sm shadow-sm transition-colors"
+                    className="w-full h-9 rounded-lg border border-input bg-surface-2 px-3 py-1 text-sm shadow-sm transition-colors"
                     required
                   >
                     <option value="">Select a content type...</option>
@@ -309,7 +309,7 @@ export default function SchemaBuilderPage() {
               
             <div className="flex justify-end gap-3 mt-6">
               <Button type="button" variant="ghost" onClick={() => setFieldModalOpen(false)}>Cancel</Button>
-              <Button type="submit">Add Field</Button>
+              <Button type="submit">Add field</Button>
             </div>
           </form>
         </DialogContent>

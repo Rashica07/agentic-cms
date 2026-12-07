@@ -36,20 +36,20 @@ import { useEnabledModules } from '@/hooks/useModules';
  */
 const SETTINGS_SECTIONS: { id: string; name: string; icon: any; commerce?: boolean }[] = [
   { id: 'general', name: 'General', icon: SettingsIcon },
-  { id: 'site', name: 'Site Connection', icon: RadioTower },
+  { id: 'site', name: 'Site connection', icon: RadioTower },
   { id: 'modules', name: 'Modules', icon: ToggleLeft },
-  { id: 'plan-billing', name: 'Plan & Billing', icon: CreditCard },
-  { id: 'team', name: 'Team & Permissions', icon: Users },
-  { id: 'audit', name: 'Activity Log', icon: ScrollText },
+  { id: 'plan-billing', name: 'Plan and billing', icon: CreditCard },
+  { id: 'team', name: 'Team and permissions', icon: Users },
+  { id: 'audit', name: 'Activity log', icon: ScrollText },
   { id: 'webhooks', name: 'Webhooks', icon: Webhook },
-  { id: 'api-keys', name: 'API Keys', icon: KeyRound },
-  { id: 'apps', name: 'Apps & Integrations', icon: Blocks },
+  { id: 'api-keys', name: 'API keys', icon: KeyRound },
+  { id: 'apps', name: 'Apps and integrations', icon: Blocks },
   { id: 'notifications', name: 'Notifications', icon: Bell },
   { id: 'policies', name: 'Policies', icon: ScrollText },
-  { id: 'privacy-security', name: 'Privacy & Security', icon: ShieldCheck },
+  { id: 'privacy-security', name: 'Privacy and security', icon: ShieldCheck },
   { id: 'checkout', name: 'Checkout', icon: ShoppingCart, commerce: true },
-  { id: 'sales-channels', name: 'Sales Channels', icon: Store, commerce: true },
-  { id: 'shipping', name: 'Shipping & Fulfillment', icon: Package, commerce: true },
+  { id: 'sales-channels', name: 'Sales channels', icon: Store, commerce: true },
+  { id: 'shipping', name: 'Shipping and fulfilment', icon: Package, commerce: true },
   { id: 'taxes', name: 'Taxes', icon: Percent, commerce: true },
 ];
 
@@ -66,13 +66,16 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
       {/* ─── HEADER ────────────────────────────────────────────── */}
       <div className="mb-6 shrink-0 flex items-center justify-between">
         <div>
-          <h1 className="text-[19px] font-semibold tracking-[-0.01em] text-foreground">Settings</h1>
+          <h1 className="text-[32px] leading-tight font-medium tracking-tight text-foreground">Settings</h1>
           <div className="flex items-center text-sm text-neutral-400 mt-1 space-x-2">
             <Link href="/dashboard" className="hover:text-foreground transition-colors">Home</Link>
             <span>›</span>
             <span className="text-neutral-300">Settings</span>
           </div>
         </div>
+        <button className="text-neutral-400 hover:text-foreground flex items-center gap-2 text-sm font-medium transition-colors">
+          <HelpCircle className="h-4 w-4" /> Help
+        </button>
       </div>
 
       <div className="flex flex-col md:flex-row gap-8 flex-1 min-h-0">
@@ -82,7 +85,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
           <div className="relative">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-neutral-500" />
             <Input 
-              placeholder="Search settings..." 
+              placeholder="Search settings" 
               className="pl-8 h-9 bg-surface-2 border-border-strong text-sm text-foreground focus-visible:ring-brand"
             />
           </div>
@@ -95,16 +98,16 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                   key={s.id}
                   href={`/dashboard/settings/${s.id}`}
                   className={cn(
-                    'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all',
+                    'group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-[color,background-color,border-color,opacity,transform]',
                     isActive
-                      ? 'bg-brand/10 text-brand-fg border-l-2 border-brand rounded-l-none pl-2.5'
+                      ? 'bg-surface-2 text-foreground border-l-2 border-brand rounded-l-none pl-2.5'
                       : 'text-neutral-400 hover:bg-surface-2/80 hover:text-foreground border-l-2 border-transparent pl-2.5'
                   )}
                 >
                   <s.icon 
                     className={cn(
                       'h-4 w-4 shrink-0 transition-colors', 
-                      isActive ? 'text-brand-fg' : 'text-neutral-500 group-hover:text-foreground'
+                      isActive ? 'text-foreground' : 'text-neutral-500 group-hover:text-foreground'
                     )} 
                   />
                   {s.name}

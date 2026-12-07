@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { ScrollText, Loader2, Lock, Save } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { useSettings, useUpdateSettings, type PolicySettings } from '@/hooks/useSettings';
 
 const FIELDS: { key: keyof PolicySettings; label: string; placeholder: string }[] = [
@@ -46,8 +46,8 @@ export default function PoliciesSettingsPage() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="pb-4 border-b border-border/50">
           <div className="flex items-center gap-3">
-            <div className="bg-brand/10 w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
-              <ScrollText className="h-5 w-5 text-brand-fg" />
+            <div className="bg-surface-2 w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+              <ScrollText className="h-5 w-5 text-foreground" />
             </div>
             <div>
               <CardTitle className="text-lg font-semibold">Policies</CardTitle>
@@ -60,7 +60,7 @@ export default function PoliciesSettingsPage() {
 
         <CardContent className="pt-6 space-y-5">
           {!canManage && (
-            <div className="flex items-center gap-2 rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-xs text-neutral-400">
+            <div className="flex items-center gap-2 rounded-xl border border-border-strong bg-surface-2 px-3 py-2 text-xs text-neutral-400">
               <Lock className="h-3.5 w-3.5 shrink-0" /> Only admins can edit policies.
             </div>
           )}
@@ -79,7 +79,7 @@ export default function PoliciesSettingsPage() {
                   disabled={!canManage || isPending}
                   onChange={(e) => { setForm({ ...form, [f.key]: e.target.value }); setDirty(true); }}
                   placeholder={f.placeholder}
-                  className="min-h-[140px] w-full resize-y rounded-lg border border-border bg-surface-2 p-3 text-sm text-neutral-200 outline-none focus:border-brand/50 disabled:opacity-60"
+                  className="min-h-[140px] w-full resize-y rounded-xl border border-border bg-surface-2 p-3 text-sm text-neutral-200 outline-none focus:border-brand/50 disabled:opacity-60"
                 />
               </div>
             ))

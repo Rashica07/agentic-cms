@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Mail, Plus, Loader2, X, Send, CalendarClock, AlertTriangle } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import { useCampaigns, useCampaignMutations, CAMPAIGN_STATUS_TONE, type Campaign, type CampaignStatus } from '@/hooks/useEmail';
 
@@ -27,7 +27,8 @@ export default function EmailPage() {
     <div className="max-w-6xl space-y-6 pb-10 anim-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.01em] text-foreground"> Email campaigns
+          <h1 className="flex items-center gap-2 text-[32px] leading-tight font-medium tracking-tight text-foreground">
+            Email campaigns
           </h1>
           <p className="mt-1 text-sm text-neutral-400">Newsletters and announcements to your CRM contacts.</p>
         </div>
@@ -36,13 +37,13 @@ export default function EmailPage() {
         </Button>
       </div>
 
-      <div className="flex gap-1 rounded-lg border border-border bg-surface-2 p-1 w-fit">
+      <div className="flex gap-1 rounded-xl border border-border bg-surface-2 p-1 w-fit">
         {STATUS_FILTERS.map((s) => (
           <button
             key={s}
             onClick={() => setStatus(s)}
             className={cn(
-              'rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors',
+              'rounded-lg px-2.5 py-1 text-xs font-medium capitalize transition-colors',
               status === s ? 'bg-brand text-foreground' : 'text-neutral-400 hover:text-neutral-200',
             )}
           >
@@ -87,14 +88,14 @@ function CampaignRow({ campaign: c }: { campaign: Campaign }) {
       href={`/dashboard/email/${c.id}`}
       className="group flex flex-wrap items-center gap-4 p-4 transition-colors hover:bg-surface-2/30"
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-neutral-300">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-neutral-300">
         {c.status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
       </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <p className="truncate text-sm font-medium text-foreground">{c.name}</p>
-          <span className={cn('shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase', CAMPAIGN_STATUS_TONE[c.status])}>
+          <span className={cn('shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ', CAMPAIGN_STATUS_TONE[c.status])}>
             {c.status}
           </span>
         </div>
@@ -156,7 +157,7 @@ function NewCampaignModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-2xl">
+      <form onSubmit={submit} className="relative w-full max-w-lg space-y-4 rounded-xl border border-border-strong bg-surface p-6 shadow-lg">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold text-foreground">New campaign</h3>
           <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={onClose}><X className="h-4 w-4" /></Button>
@@ -169,7 +170,7 @@ function NewCampaignModal({ onClose }: { onClose: () => void }) {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="subject">Email subject</Label>
-            <Input id="subject" required value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} placeholder="What's new this month ✨" className="bg-surface-2" />
+            <Input id="subject" required value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} placeholder="What's new this month" className="bg-surface-2" />
           </div>
         </div>
 

@@ -136,8 +136,8 @@ export function PageForm({ defaultValues, onSubmit, isLoading }: PageFormProps) 
                   <textarea
                     id="content"
                     rows={12}
-                    className="flex w-full rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground placeholder:text-neutral-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand font-mono"
-                    placeholder="Enter raw content..."
+                    className="flex w-full rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground placeholder:text-neutral-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand font-mono"
+                    placeholder="Enter raw content"
                     {...register('content')}
                   />
                   {errors.content && <p className="text-xs text-red-500">{errors.content.message}</p>}
@@ -182,7 +182,7 @@ export function PageForm({ defaultValues, onSubmit, isLoading }: PageFormProps) 
                     <input
                       type="checkbox"
                       id="inStock"
-                      className="h-4 w-4 rounded border-border-strong bg-surface-2 text-brand-fg focus:ring-brand accent-brand cursor-pointer"
+                      className="h-4 w-4 rounded border-border-strong bg-surface-2 text-foreground focus:ring-brand accent-brand cursor-pointer"
                       {...register('inStock')}
                     />
                     <Label htmlFor="inStock" className="font-normal cursor-pointer text-neutral-200">
@@ -209,7 +209,7 @@ export function PageForm({ defaultValues, onSubmit, isLoading }: PageFormProps) 
                   <button
                     type="button"
                     onClick={() => appendVariant({ name: 'Size', value: '', stock: 0 })}
-                    className="flex items-center gap-1 text-sm text-brand-fg font-medium hover:text-brand-hover transition-colors"
+                    className="flex items-center gap-1 text-sm text-foreground font-medium hover:text-brand-hover transition-colors"
                   >
                     <Plus className="h-4 w-4" /> Add options like size or color
                   </button>
@@ -221,13 +221,13 @@ export function PageForm({ defaultValues, onSubmit, isLoading }: PageFormProps) 
                     </p>
                   )}
                   {variantFields.map((field, i) => (
-                    <div key={field.id} className="flex flex-col sm:flex-row items-start sm:items-center gap-3 rounded-lg border border-border-strong bg-surface-2 p-3">
+                    <div key={field.id} className="flex flex-col sm:flex-row items-start sm:items-center gap-3 rounded-xl border border-border-strong bg-surface-2 p-3">
                       <div className="flex-1 w-full space-y-1">
-                        <Label className="text-xs text-neutral-500">Option Name</Label>
+                        <Label className="text-xs text-neutral-500">Option name</Label>
                         <Input placeholder="Size" className="h-8 text-sm" {...register(`variants.${i}.name` as const)} />
                       </div>
                       <div className="flex-1 w-full space-y-1">
-                        <Label className="text-xs text-neutral-500">Option Value</Label>
+                        <Label className="text-xs text-neutral-500">Option value</Label>
                         <Input placeholder="M" className="h-8 text-sm" {...register(`variants.${i}.value` as const)} />
                       </div>
                       <div className="w-full sm:w-24 space-y-1">
@@ -235,7 +235,7 @@ export function PageForm({ defaultValues, onSubmit, isLoading }: PageFormProps) 
                         <Input type="number" placeholder="0" className="h-8 text-sm" {...register(`variants.${i}.stock` as const)} />
                       </div>
                       <div className="pt-5 sm:pt-0 pl-1">
-                        <button type="button" onClick={() => removeVariant(i)} className="p-1.5 text-neutral-500 hover:text-red-400 transition-colors bg-neutral-800 rounded-md mt-4 sm:mt-0">
+                        <button type="button" onClick={() => removeVariant(i)} className="p-1.5 text-neutral-500 hover:text-red-400 transition-colors bg-neutral-800 rounded-lg mt-4 sm:mt-0">
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
@@ -282,14 +282,14 @@ export function PageForm({ defaultValues, onSubmit, isLoading }: PageFormProps) 
               <CardTitle className="text-base font-semibold">Status</CardTitle>
             </CardHeader>
             <CardContent className="p-6 space-y-4">
-              <div className="flex items-center justify-between p-3 rounded-lg border border-border-strong bg-surface-2">
+              <div className="flex items-center justify-between p-3 rounded-xl border border-border-strong bg-surface-2">
                 <div className="flex items-center gap-3">
                   <span className={cn('h-2.5 w-2.5 rounded-full', isPublished ? 'bg-green-500' : 'bg-amber-500')} />
                   <span className="font-semibold text-sm text-foreground">{isPublished ? 'Active' : 'Draft'}</span>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" className="sr-only peer" {...register('published')} />
-                  <div className="w-9 h-5 bg-neutral-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+                  <div className="w-9 h-5 bg-neutral-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-[color,background-color,border-color,opacity,transform] peer-checked:bg-brand"></div>
                 </label>
               </div>
               <p className="text-xs text-neutral-400">
@@ -305,10 +305,10 @@ export function PageForm({ defaultValues, onSubmit, isLoading }: PageFormProps) 
             </CardHeader>
             <CardContent className="p-6 space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="type" className="text-sm font-medium text-neutral-300">Content Type</Label>
+                <Label htmlFor="type" className="text-sm font-medium text-neutral-300">Content type</Label>
                 <select
                   id="type"
-                  className="flex h-10 w-full items-center rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none"
+                  className="flex h-10 w-full items-center rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand appearance-none"
                   {...register('type')}
                 >
                   {CONTENT_TYPES.map(([value, label]) => (
@@ -335,7 +335,7 @@ export function PageForm({ defaultValues, onSubmit, isLoading }: PageFormProps) 
               <CardTitle className="text-base font-semibold">Theme template</CardTitle>
             </CardHeader>
             <CardContent className="p-6">
-              <div className="flex items-center gap-3 text-sm text-neutral-300 p-3 bg-surface-2 rounded-lg border border-border-strong">
+              <div className="flex items-center gap-3 text-sm text-neutral-300 p-3 bg-surface-2 rounded-xl border border-border-strong">
                 <LayoutTemplate className="h-4 w-4 text-neutral-500" />
                 <span>Default {type}</span>
               </div>

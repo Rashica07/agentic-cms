@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ShieldCheck, Loader2, Lock, Save } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { useSettings, useUpdateSettings, type PrivacySettings } from '@/hooks/useSettings';
 
 const DEFAULTS: Required<PrivacySettings> = {
@@ -57,11 +57,11 @@ export default function PrivacySecuritySettingsPage() {
       <Card className="bg-surface border-border shadow-sm">
         <CardHeader className="pb-4 border-b border-border/50">
           <div className="flex items-center gap-3">
-            <div className="bg-brand/10 w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-5 w-5 text-brand-fg" />
+            <div className="bg-surface-2 w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-5 w-5 text-foreground" />
             </div>
             <div>
-              <CardTitle className="text-lg font-semibold">Privacy & Security</CardTitle>
+              <CardTitle className="text-lg font-semibold">Privacy and security</CardTitle>
               <CardDescription className="mt-0.5">
                 Control how visitor data is handled and how members sign in to this workspace.
               </CardDescription>
@@ -71,7 +71,7 @@ export default function PrivacySecuritySettingsPage() {
 
         <CardContent className="pt-6">
           {!canManage && (
-            <div className="mb-5 flex items-center gap-2 rounded-lg border border-border-strong bg-surface-2 px-3 py-2 text-xs text-neutral-400">
+            <div className="mb-5 flex items-center gap-2 rounded-xl border border-border-strong bg-surface-2 px-3 py-2 text-xs text-neutral-400">
               <Lock className="h-3.5 w-3.5 shrink-0" /> Only admins can change privacy & security settings.
             </div>
           )}

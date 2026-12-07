@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 import {
   Search,
@@ -28,7 +28,8 @@ export default function SeoPage() {
     <PlanGate feature="seo">
       <div className="space-y-6">
         <div>
-          <h1 className="text-[19px] font-semibold tracking-[-0.01em] flex items-center gap-2"> SEO & Meta Tags
+          <h1 className="text-[32px] leading-tight font-medium tracking-tight flex items-center gap-3">
+            SEO and meta tags
           </h1>
           <p className="text-sm text-neutral-400 mt-1">
             Optimize every page for search engines and social sharing.
@@ -40,6 +41,12 @@ export default function SeoPage() {
             {[1, 2, 3].map((i) => (
               <div key={i} className="h-20 animate-pulse rounded-xl bg-muted" />
             ))}
+          </div>
+        ) : (pages ?? []).length === 0 ? (
+          <div className="rounded-2xl border border-border bg-surface px-6 py-14 text-center">
+            <FileText className="mx-auto h-6 w-6 text-neutral-500" />
+            <p className="mt-3 text-sm font-medium">No pages yet</p>
+            <p className="mt-1 text-xs text-neutral-500">Create a page in the visual editor and it will show up here for SEO.</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -68,11 +75,11 @@ export default function SeoPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       {hasData ? (
-                        <span className="flex items-center gap-1 text-[10px] font-semibold text-green-400 bg-green-500/10 px-2 py-1 rounded-full">
+                        <span className="flex items-center gap-1 text-[11px] font-medium text-green-400 bg-green-500/10 px-2 py-1 rounded-full">
                           <Check className="h-3 w-3" /> Optimized
                         </span>
                       ) : (
-                        <span className="text-[10px] text-neutral-600">No SEO data</span>
+                        <span className="text-[11px] text-neutral-600">No SEO data</span>
                       )}
                       <Button variant="outline" size="sm" className="gap-1.5">
                         Edit SEO
@@ -116,7 +123,7 @@ function SeoEditor({ page, onClose }: { page: any; onClose: () => void }) {
           },
         },
       });
-      toast.success('SEO data saved!');
+      toast.success('SEO data saved');
       onClose();
     } catch (err: any) {
       toast.error(err.message || 'Failed to save');
@@ -128,10 +135,10 @@ function SeoEditor({ page, onClose }: { page: any; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative w-full max-w-lg bg-background border-l border-border flex flex-col h-full max-h-screen shadow-2xl">
+      <div className="relative w-full max-w-lg bg-background border-l border-border flex flex-col h-full max-h-screen shadow-lg">
         <div className="shrink-0 bg-background border-b border-border px-6 py-4 flex items-center justify-between">
           <div>
-            <h2 className="font-bold text-lg">SEO Settings</h2>
+            <h2 className="font-semibold text-lg">SEO Settings</h2>
             <p className="text-xs text-neutral-500 font-mono">/{page.slug}</p>
           </div>
           <Button variant="ghost" size="icon" onClick={onClose}>
@@ -144,8 +151,8 @@ function SeoEditor({ page, onClose }: { page: any; onClose: () => void }) {
           {/* Title */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs text-neutral-400">Meta Title</Label>
-              <span className={cn('text-[10px] font-mono', title.length > 60 ? 'text-red-400' : 'text-neutral-600')}>
+              <Label className="text-xs text-neutral-400">Meta title</Label>
+              <span className={cn('text-[11px] font-mono', title.length > 60 ? 'text-red-400' : 'text-neutral-600')}>
                 {title.length}/60
               </span>
             </div>
@@ -159,17 +166,17 @@ function SeoEditor({ page, onClose }: { page: any; onClose: () => void }) {
           {/* Description */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs text-neutral-400">Meta Description</Label>
-              <span className={cn('text-[10px] font-mono', description.length > 160 ? 'text-red-400' : 'text-neutral-600')}>
+              <Label className="text-xs text-neutral-400">Meta description</Label>
+              <span className={cn('text-[11px] font-mono', description.length > 160 ? 'text-red-400' : 'text-neutral-600')}>
                 {description.length}/160
               </span>
             </div>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="A compelling description of this page..."
+              placeholder="A compelling description of this page"
               rows={3}
-              className="flex w-full rounded-md border border-border bg-input px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand resize-none"
+              className="flex w-full rounded-lg border border-border bg-input px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand resize-none"
             />
           </div>
 
@@ -187,12 +194,12 @@ function SeoEditor({ page, onClose }: { page: any; onClose: () => void }) {
 
           {/* Google Preview */}
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Google Search Preview</p>
+            <p className="text-xs font-semibold text-neutral-400">Google search preview</p>
             <div className="rounded-xl border border-border bg-white p-4 space-y-1">
               <p className="text-xs text-green-700 font-mono truncate">
                 yoursite.com › {page.slug}
               </p>
-              <p className="text-blue-700 text-base font-medium truncate hover:underline cursor-default">
+              <p className="text-neutral-300 text-base font-medium truncate hover:underline cursor-default">
                 {title || page.title}
               </p>
               <p className="text-sm text-gray-600 line-clamp-2">
@@ -203,7 +210,7 @@ function SeoEditor({ page, onClose }: { page: any; onClose: () => void }) {
 
           {/* Social Preview */}
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Social Share Preview</p>
+            <p className="text-xs font-semibold text-neutral-400">Social share preview</p>
             <div className="rounded-xl border border-border overflow-hidden">
               {ogImage ? (
                 <div className="aspect-[1.91/1] bg-neutral-800 flex items-center justify-center">
@@ -215,7 +222,7 @@ function SeoEditor({ page, onClose }: { page: any; onClose: () => void }) {
                 </div>
               )}
               <div className="p-3 border-t border-border bg-neutral-950">
-                <p className="text-[10px] text-neutral-500 uppercase">yoursite.com</p>
+                <p className="text-[11px] text-neutral-500 ">yoursite.com</p>
                 <p className="text-sm font-semibold truncate mt-0.5">{title || page.title}</p>
                 <p className="text-xs text-neutral-400 truncate">{description || 'No description'}</p>
               </div>

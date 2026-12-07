@@ -21,7 +21,7 @@ function Counter({ value, limit }: { value: string; limit: number }) {
   const len = value.length;
   const over = len > limit;
   return (
-    <span className={cn('text-[10px] tabular-nums', over ? 'text-amber-400' : 'text-neutral-500')}>
+    <span className={cn('text-[11px] tabular-nums', over ? 'text-amber-400' : 'text-neutral-500')}>
       {len}/{limit}
     </span>
   );
@@ -53,10 +53,10 @@ export function SeoPanel({
         className="flex w-full items-center justify-between px-6 py-4 text-left"
       >
         <div className="flex items-center gap-2">
-          <SearchCheck className="h-4 w-4 text-cyan-400" />
+          <SearchCheck className="h-4 w-4 text-neutral-300" />
           <h3 className="font-semibold text-foreground">SEO</h3>
           {filled > 0 && (
-            <span className="rounded bg-cyan-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-cyan-400">
+            <span className="rounded bg-surface-2 px-1.5 py-0.5 text-[11px] font-semibold text-neutral-300">
               {filled} set
             </span>
           )}
@@ -90,7 +90,7 @@ export function SeoPanel({
               value={value?.metaDescription ?? ''}
               onChange={(e) => set('metaDescription', e.target.value)}
               placeholder="A one-sentence summary for search results"
-              className="min-h-[70px] w-full rounded-md border border-input bg-surface px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="min-h-[70px] w-full rounded-lg border border-input bg-surface px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             />
           </div>
 
@@ -122,7 +122,7 @@ export function SeoPanel({
               id="robots"
               value={value?.robots ?? 'index'}
               onChange={(e) => set('robots', e.target.value)}
-              className="flex h-9 w-full rounded-md border border-border-strong bg-surface px-3 py-1 text-sm shadow-sm focus-visible:outline-none"
+              className="flex h-9 w-full rounded-lg border border-border-strong bg-surface px-3 py-1 text-sm shadow-sm focus-visible:outline-none"
             >
               <option value="index">Index — show in search results</option>
               <option value="noindex">No index — hide from search results</option>

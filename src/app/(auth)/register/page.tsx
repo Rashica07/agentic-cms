@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -29,7 +29,9 @@ const registerSchema = z.object({
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
-function RegisterForm() {
+export default function RegisterPage() {
+  /** Demo mode has no backend to register against: go straight into the demo workspace. */
+  if (process.env.NEXT_PUBLIC_DEMO_MODE !== 'false') return <DemoEnter />;
   const [isLoading, setIsLoading] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
 
@@ -88,7 +90,7 @@ function RegisterForm() {
           <p className="text-xs">Didn&apos;t get it? Check spam, or the link may take a minute to arrive.</p>
         </CardContent>
         <CardFooter className="border-t border-border pt-4">
-          <Link href="/login" className="text-sm text-brand-fg hover:underline">
+          <Link href="/login" className="text-sm text-brand hover:underline">
             Back to log in
           </Link>
         </CardFooter>
@@ -106,12 +108,12 @@ function RegisterForm() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="firstName">First Name</Label>
+              <Label htmlFor="firstName">First name</Label>
               <Input id="firstName" placeholder="Jane" {...register('firstName')} />
               {errors.firstName && <p className="text-xs text-red-500">{errors.firstName.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="lastName">Last Name</Label>
+              <Label htmlFor="lastName">Last name</Label>
               <Input id="lastName" placeholder="Doe" {...register('lastName')} />
               {errors.lastName && <p className="text-xs text-red-500">{errors.lastName.message}</p>}
             </div>
@@ -136,24 +138,18 @@ function RegisterForm() {
           </div>
 
           <Button type="submit" className="w-full" isLoading={isLoading}>
-            Create Account
+            Create account
           </Button>
         </form>
       </CardContent>
       <CardFooter className="flex justify-center border-t border-border pt-4">
         <p className="text-sm text-neutral-400">
           Already have an account?{' '}
-          <Link href="/login" className="text-brand-fg hover:underline">
-            Log In
+          <Link href="/login" className="text-brand hover:underline">
+            Log in
           </Link>
         </p>
       </CardFooter>
     </Card>
   );
-}
-
-/** Demo mode has no backend to register against — go straight into the demo workspace. */
-export default function RegisterPage() {
-  if (process.env.NEXT_PUBLIC_DEMO_MODE !== 'false') return <DemoEnter />;
-  return <RegisterForm />;
 }

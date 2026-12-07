@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import {
   FolderTree, Plus, Trash2, Check, X, ChevronRight, ChevronDown, Tag as TagIcon, Loader2, CornerDownRight,
 } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { cn } from '@/lib/utils';
 
 type TaxEntry = {
@@ -51,7 +51,8 @@ export default function TaxonomyPage() {
   return (
     <div className="space-y-6 max-w-5xl pb-10 anim-fade-in">
       <div>
-        <h1 className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.01em] text-foreground"> Taxonomy
+        <h1 className="flex items-center gap-2 text-[32px] leading-tight font-medium tracking-tight text-foreground">
+          Taxonomy
         </h1>
         <p className="mt-1 text-sm text-neutral-400">
           Built-in <span className="font-mono text-xs">category</span> and <span className="font-mono text-xs">tag</span> content types — reference them from any other type.
@@ -66,7 +67,7 @@ export default function TaxonomyPage() {
             onClick={() => setTab(t)}
             className={cn(
               'relative px-4 py-2 text-sm font-medium capitalize transition-colors',
-              tab === t ? 'text-brand-fg' : 'text-neutral-400 hover:text-neutral-200',
+              tab === t ? 'text-foreground' : 'text-neutral-400 hover:text-neutral-200',
             )}
           >
             {t}
@@ -177,7 +178,7 @@ function CategoryTree({ entries, reload }: { entries: TaxEntry[]; reload: () => 
     return (
       <div key={entry.id}>
         <div
-          className="group flex items-center gap-2 rounded-lg px-2 py-2 transition-colors hover:bg-surface-2/50"
+          className="group flex items-center gap-2 rounded-xl px-2 py-2 transition-colors hover:bg-surface-2/50"
           style={{ paddingLeft: `${depth * 20 + 8}px` }}
         >
           {children.length > 0 ? (
@@ -209,11 +210,11 @@ function CategoryTree({ entries, reload }: { entries: TaxEntry[]; reload: () => 
               <button
                 type="button"
                 onClick={() => { setEditingId(entry.id); setEditName(nameOf(entry)); }}
-                className="flex-1 truncate text-left text-sm font-medium text-foreground hover:text-brand-fg"
+                className="flex-1 truncate text-left text-sm font-medium text-foreground hover:text-foreground"
               >
                 {nameOf(entry)}
               </button>
-              <span className="hidden shrink-0 font-mono text-[10px] text-neutral-600 sm:inline">{entry.slug}</span>
+              <span className="hidden shrink-0 font-mono text-[11px] text-neutral-600 sm:inline">{entry.slug}</span>
               <div className="flex shrink-0 gap-1 opacity-0 transition-opacity group-hover:opacity-100">
                 <Button size="icon" variant="ghost" className="h-7 w-7 text-neutral-400 hover:text-foreground" title="Add sub-category" onClick={() => { setAddingUnder(entry.id); setChildName(''); }}>
                   <Plus className="h-3.5 w-3.5" />
@@ -256,7 +257,7 @@ function CategoryTree({ entries, reload }: { entries: TaxEntry[]; reload: () => 
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') create(newName); }}
-          placeholder="New top-level category…"
+          placeholder="New top-level category"
           className="max-w-sm bg-surface-2 border-border-strong text-sm"
         />
         <Button disabled={busy} onClick={() => create(newName)} className="gap-1.5">
@@ -327,7 +328,7 @@ function TagGrid({ entries, reload }: { entries: TaxEntry[]; reload: () => Promi
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') create(); }}
-          placeholder="New tag…"
+          placeholder="New tag"
           className="max-w-xs bg-surface-2 border-border-strong text-sm"
         />
         <Button disabled={busy} onClick={create} className="gap-1.5">
@@ -337,7 +338,7 @@ function TagGrid({ entries, reload }: { entries: TaxEntry[]; reload: () => Promi
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter tags…"
+            placeholder="Filter tags"
             className="ml-auto max-w-[180px] bg-surface-2 border-border-strong text-sm"
           />
         )}
@@ -354,13 +355,13 @@ function TagGrid({ entries, reload }: { entries: TaxEntry[]; reload: () => Promi
         ) : (
           <div className="flex flex-wrap gap-2">
             {visible.map((tag) => (
-              <span key={tag.id} className="group inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface-2 py-1.5 pl-3 pr-1.5 text-sm text-foreground">
-                <TagIcon className="h-3 w-3 shrink-0 text-brand-fg" />
+              <span key={tag.id} className="group inline-flex items-center gap-1.5 rounded-xl border border-border-strong bg-surface-2 py-1.5 pl-3 pr-1.5 text-sm text-foreground">
+                <TagIcon className="h-3 w-3 shrink-0 text-foreground" />
                 {nameOf(tag)}
                 <button
                   type="button"
                   onClick={() => remove(tag)}
-                  className="rounded p-0.5 text-neutral-500 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100"
+                  className="rounded p-0.5 text-neutral-500 opacity-0 transition-[color,background-color,border-color,opacity,transform] hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100"
                 >
                   <X className="h-3 w-3" />
                 </button>

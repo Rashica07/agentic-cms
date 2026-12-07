@@ -24,7 +24,7 @@ import { PlanGate } from '@/components/plan-gate';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import {
   Monitor,
   Tablet,
@@ -51,7 +51,7 @@ import { useUIStore } from '@/store/useStore';
 import { DEVICES, MSG, applyTextEdit, canvasUrl, findBlockForType, fitScale, originOf, readSiteMessage, type Device, type EditorBlock } from '@/lib/editor-bridge';
 
 const DEFAULT_THEME = {
-  colors: { primary: '#ff8c00', background: '#0a0a0a', surface: '#121212', accent: '#ff6b00' },
+  colors: { primary: '#ee5a6b', background: '#0a0a0a', surface: '#121212', accent: '#d94a5c' },
   fonts: { body: 'Inter', heading: 'Outfit' },
   borderRadius: '12px',
 };
@@ -256,7 +256,14 @@ function PageWorkspace({
   const [activeTab, setActiveTab] = useState<'sections' | 'theme'>('sections');
   const { siteUrl, isLoading: siteUrlLoading } = useSiteInfo();
   const activeTenantName = useUIStore((s) => s.activeTenantName);
-  const previewUrl = siteSchema?.siteUrl ?? siteUrl ?? null;
+
+  // Where to actually point the preview iframe. The backend's site discovery
+  // (configured production domain, or a dev-scanned localhost port for the
+  // ACTIVE tenant) is authoritative; the schema's own `siteUrl` is only a
+  // last-resort constant for its canonical dev port. Never trust the schema
+  // constant over a real discovered URL — that's what pinned every super_admin
+  // to kiqa-dev's localhost:21113 regardless of which workspace was selected.
+  const previewUrl = siteUrl ?? siteSchema?.siteUrl ?? null;
   const {
     state: blocks,
     set: setBlocks,
@@ -778,7 +785,7 @@ function NewPageModal({
   return (
     <div className="fixed inset-0 z-[95] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <form onSubmit={submit} className="relative w-full max-w-md space-y-4 rounded-xl border border-neutral-800 bg-neutral-950 p-6 shadow-2xl">
+      <form onSubmit={submit} className="relative w-full max-w-md space-y-4 rounded-xl border border-neutral-800 bg-neutral-950 p-6 shadow-lg">
         <h3 className="font-semibold text-white">New page</h3>
         <div className="space-y-1.5">
           <Label htmlFor="np-title">Title</Label>
@@ -852,14 +859,14 @@ function ColorPicker({ label, value, onChange }: { label: string; value: string;
   return (
     <div className="flex items-center justify-between group">
       <Label className="text-sm text-neutral-300 font-medium">{label}</Label>
-      <div className="flex items-center gap-2 bg-neutral-950 p-1 rounded-md border border-neutral-800 ring-1 ring-transparent focus-within:ring-brand/50 transition-all">
+      <div className="flex items-center gap-2 bg-neutral-950 p-1 rounded-lg border border-neutral-800 ring-1 ring-transparent focus-within:ring-brand/50 transition-[color,background-color,border-color,opacity,transform]">
         <Input
           type="color"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="p-0 border-0 w-6 h-6 rounded cursor-pointer [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:border-none [&::-webkit-color-swatch]:rounded-sm"
         />
-        <Input value={value} onChange={(e) => onChange(e.target.value)} className="h-6 w-20 border-0 bg-transparent text-xs uppercase font-mono p-0 focus-visible:ring-0 text-neutral-400" />
+        <Input value={value} onChange={(e) => onChange(e.target.value)} className="h-6 w-20 border-0 bg-transparent text-xs font-mono p-0 focus-visible:ring-0 text-neutral-400" />
       </div>
     </div>
   );

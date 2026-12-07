@@ -56,7 +56,7 @@ export function SortableBlockRow({
       ref={setNodeRef}
       style={style}
       className={cn(
-        'rounded-md border bg-neutral-950 overflow-hidden transition-colors',
+        'rounded-lg border bg-neutral-950 overflow-hidden transition-colors',
         block.hidden && 'opacity-50',
         isDropTarget ? 'border-brand ring-1 ring-brand' : 'border-neutral-800',
       )}

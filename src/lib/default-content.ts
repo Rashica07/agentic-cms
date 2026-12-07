@@ -143,7 +143,7 @@ export const defaultPortfolioContent = {
     skills: [
       { name: "Mobile", items: ["React Native", "Expo", "iOS / Android", "EAS Build", "App Store Deployment"] },
       { name: "Frontend", items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS"] },
-      { name: "Backend & Data", items: ["Supabase", "PostgreSQL", "Node.js", "REST APIs", "Real-time sync"] },
+      { name: "Backend and data", items: ["Supabase", "PostgreSQL", "Node.js", "REST APIs", "Real-time sync"] },
       { name: "Tools", items: ["Git", "Vercel", "Cloudflare", "Figma", "Stream Chat"] }
     ],
     experience: [

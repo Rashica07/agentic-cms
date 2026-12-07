@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { createPulseClient } from '@/lib/novus-pulse-client';
 import type { ProposedContentChange, ContentChangeLogEntry } from '@rashica07/novus-pulse';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { formatDistanceToNow } from 'date-fns';
 import {
   Send,
@@ -132,7 +132,7 @@ export default function PortalPage() {
         ...prev,
         {
           kind: 'bot',
-          text: `✅ Done — ${result.applied} change${result.applied === 1 ? '' : 's'} ${result.revalidated ? 'live on your site now.' : 'published. Your site updates within seconds.'}`,
+          text: `Done — ${result.applied} change${result.applied === 1 ? '' : 's'} ${result.revalidated ? 'live on your site now.' : 'published. Your site updates within seconds.'}`,
         },
       ]);
       toast.success('Change published');
@@ -144,7 +144,7 @@ export default function PortalPage() {
           kind: 'bot',
           text:
             err instanceof Error && err.message.includes('changed since')
-              ? `⚠️ ${err.message}`
+              ? `${err.message}`
               : 'Something went wrong applying that change. Nothing was modified — please try again.',
         },
       ]);
@@ -165,12 +165,12 @@ export default function PortalPage() {
       {/* Header */}
       <header className="flex shrink-0 items-center justify-between border-b border-neutral-800 px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/20 text-brand-fg">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/20 text-brand">
             <Sparkles className="h-4 w-4" />
           </div>
           <div>
             <p className="text-sm font-semibold leading-tight">OMNI Assistant</p>
-            <p className="text-[10px] text-neutral-500 leading-tight">
+            <p className="text-xs text-neutral-500 leading-tight">
               {session?.user?.name ?? 'Your website'}
             </p>
           </div>
@@ -191,7 +191,7 @@ export default function PortalPage() {
           if (item.kind === 'user') {
             return (
               <div key={i} className="flex justify-end">
-                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-sm text-brand-foreground">
+                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-sm text-black">
                   {item.text}
                 </div>
               </div>
@@ -212,10 +212,10 @@ export default function PortalPage() {
               key={i}
               className={cn(
                 'rounded-2xl border p-4 space-y-3 transition-opacity',
-                item.state === 'pending' ? 'border-brand/40 bg-surface-2/50' : 'border-neutral-800 bg-neutral-900/50 opacity-70',
+                item.state === 'pending' ? 'border-brand/40 bg-brand/5' : 'border-neutral-800 bg-neutral-900/50 opacity-70',
               )}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-brand-fg">
+              <p className="text-xs font-medium text-brand">
                 Preview — not live yet
               </p>
               {item.changes.map((c, j) => (
@@ -224,13 +224,13 @@ export default function PortalPage() {
                     {c.label} <span className="text-neutral-600">· {c.pageTitle}</span>
                   </p>
                   <div className="flex flex-col gap-1.5 text-sm">
-                    <div className="rounded-lg bg-red-500/10 border border-red-500/20 px-3 py-2 text-red-300 line-through decoration-red-400/50">
+                    <div className="rounded-xl bg-red-500/10 border border-red-500/20 px-3 py-2 text-red-300 line-through decoration-red-400/50">
                       {String(c.oldValue)}
                     </div>
                     <div className="flex items-center gap-1.5 text-neutral-600 pl-1">
                       <ArrowRight className="h-3 w-3" />
                     </div>
-                    <div className="rounded-lg bg-green-500/10 border border-green-500/20 px-3 py-2 text-green-300">
+                    <div className="rounded-xl bg-green-500/10 border border-green-500/20 px-3 py-2 text-green-300">
                       {String(c.newValue)}
                     </div>
                   </div>
@@ -242,7 +242,7 @@ export default function PortalPage() {
                     type="button"
                     onClick={() => confirm(i)}
                     disabled={busy}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand py-2.5 text-sm font-semibold text-brand-foreground hover:bg-brand/90 transition-colors disabled:opacity-50"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand py-2.5 text-sm font-semibold text-black hover:bg-brand/90 transition-colors disabled:opacity-50"
                   >
                     <Check className="h-4 w-4" /> Confirm & publish
                   </button>
@@ -286,7 +286,7 @@ export default function PortalPage() {
                 key={q}
                 type="button"
                 onClick={() => ask(q)}
-                className="rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-300 hover:border-brand/40 hover:text-brand-fg transition-colors"
+                className="rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-xs text-neutral-300 hover:border-brand/40 hover:text-brand transition-colors"
               >
                 {q}
               </button>
@@ -313,12 +313,12 @@ export default function PortalPage() {
               <p className="text-xs text-neutral-600 pb-2">No changes yet.</p>
             )}
             {history.map((entry) => (
-              <div key={entry.id} className="rounded-lg bg-neutral-900/70 px-3 py-2 text-xs">
+              <div key={entry.id} className="rounded-xl bg-neutral-900/70 px-3 py-2 text-xs">
                 <p className="text-neutral-300">
                   {entry.label}: <span className="text-red-400/80 line-through">{String(entry.oldValue)}</span>{' '}
                   → <span className="text-green-400/90">{String(entry.newValue)}</span>
                 </p>
-                <p className="text-[10px] text-neutral-600 mt-0.5">
+                <p className="text-xs text-neutral-600 mt-0.5">
                   {formatDistanceToNow(new Date(entry.createdAt), { addSuffix: true })} · via {entry.source}
                 </p>
               </div>
@@ -345,7 +345,7 @@ export default function PortalPage() {
         <button
           type="submit"
           disabled={!input.trim() || busy}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-foreground hover:bg-brand/90 transition-colors disabled:opacity-40"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-black hover:bg-brand/90 transition-colors disabled:opacity-40"
           aria-label="Send"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
